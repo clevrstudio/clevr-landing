@@ -41,6 +41,18 @@ for(const cfg of configs)test('full portal '+cfg.id+': navigation, charts and su
  }});
  try{
   await delay(30);const w=dom.window,d=w.document;
+  assert.equal(d.body.dataset.syntheticDemo,'v3');
+  const state=JSON.parse(w.eval(cfg.id==='licitaciones'?'JSON.stringify({LICS,USERS,PROVEEDORES,R,HISTORICO})':'JSON.stringify(D)'));
+  const inspect=(value,key='')=>{
+   if(typeof value==='string'){
+    for(const email of value.match(/[\w.+%-]+@[\w.-]+\.[a-z]{2,}/gi)||[])assert.match(email,/@(?:[\w-]+\.)*example\.com$/i,'reserved demo email domain');
+    if(/^(phone|telefono|fono|mobile)$/.test(key)&&value)assert.equal(value.replace(/\D/g,''),'56900000000','non-dialable demo phone');
+    if(/^(rut|rutBody|taxId)$/.test(key))assert.match(value,/^0[0.\-]*$/,'placeholder tax identifier');
+    if(/^(address|direccion|dir)$/.test(key)&&value)assert.match(value,/Demo|Ejemplo/,'fictional address');
+   }else if(Array.isArray(value))value.forEach(v=>inspect(v));
+   else if(value&&typeof value==='object')Object.entries(value).forEach(([k,v])=>inspect(v,k));
+  };
+  inspect(state);
   assert.ok(d.querySelector('#root').textContent.length>500,'dashboard content');
   assert.ok(d.querySelectorAll('#root svg').length>5,'SVG interface and charts');
   assert.ok(d.querySelector('.clevr-mobile-view'),'mobile navigation');
@@ -64,5 +76,8 @@ test('published portal sources omit original client names and contacts',()=>{
   const source=fs.readFileSync(path.join(__dirname,'../demos',cfg.id,'index.html'),'utf8');
   assert.doesNotMatch(source,/Meridium|Tripfy|Litoral Austral|Linnaeus|ABL Energía|@litoralaustral|@meridium|@dlm\.|Natalia Claveria|Francisco Contreras/i);
   assert.ok(source.includes(cfg.name));
+  assert.doesNotMatch(source,/data:image\/(png|jpeg|webp);base64/i,'no embedded original photos');
+  for(const match of source.matchAll(/data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)/g))assert.match(Buffer.from(match[1],'base64').toString(),/Clev|Vehículo ilustrativo/,'Clevr illustrations only');
+  assert.doesNotMatch(source,/fetch\s*\(|XMLHttpRequest|supabase\.co|firebaseio\.com/,'portals have no live data backend');
  }
 });

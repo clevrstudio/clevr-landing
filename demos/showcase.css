@@ -6,3 +6,39 @@ body{padding-top:51px!important}.clevr-demo-ribbon{position:fixed;z-index:9000;i
 @media(max-width:900px){.clevr-demo-ribbon{padding:0 14px}.clevr-demo-name{font-size:10px;max-width:145px;white-space:normal;line-height:1.25}.clevr-demo-links{gap:12px}.clevr-demo-sample{display:none}.clevr-demo-contact{display:none!important}.clevr-agent-shortcut{bottom:14px;right:14px;font-size:11px;padding:10px 14px}.sb,.sidebar{height:auto!important;min-height:0}.clevr-demo-brand{gap:10px}.clevr-demo-name{padding-left:10px}}
 @media print{.clevr-demo-ribbon,.clevr-agent-shortcut{display:none!important}body{padding-top:0!important}}
 @media(prefers-reduced-motion:reduce){.ch-sug button,.suggestions button{transition:none}}
+/* Keep wide operational data scrollable inside its panel on touch screens. */
+.tw,.table-wrap,.tbl-wrap,.gantt,.doc-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:900px){
+ .app,.app.coll,.app.collapsed,.shell{grid-template-columns:minmax(0,1fr)!important}
+ .sb,.sidebar,.side{display:none!important}
+ .main,.content,.page,.card,.cb,.panel{min-width:0;max-width:100%;box-sizing:border-box}
+ .main{margin-left:0!important}.content,.page{padding:16px!important;padding-bottom:76px!important}
+ .grid[style*="grid-template-columns"],.mapgrid,.mayorg,.calc,.inbox{grid-template-columns:minmax(0,1fr)!important}
+ .top,.topbar{padding-left:16px!important;padding-right:16px!important;gap:8px;flex-wrap:wrap;height:auto;min-height:56px}
+ .top .search,.topbar .search{max-width:100%;min-width:0}
+ .ph,.page-head,.toolbar,.filters,.ch,.card-head{flex-wrap:wrap;gap:10px}
+ .ph>*,.page-head>*,.toolbar>*,.filters>*{min-width:0;max-width:100%}
+ .modal,.md,.md-box{max-width:calc(100vw - 24px)!important;box-sizing:border-box}
+ .modal-backdrop,.overlay,.md-overlay{padding:12px!important}
+ .grid.g5,.grid.g6,.vgrid,.fc,.rep-meta,.rep-kpis,.stds,.rhero,.hero-r{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .zs{grid-template-columns:repeat(2,minmax(0,1fr))}.zcard{grid-template-columns:minmax(0,1fr)}
+ .arch{display:flex;flex-direction:column;align-items:stretch}
+ .doc,.paper{min-width:0!important;max-width:100%;box-sizing:border-box;padding:18px!important;overflow-x:auto}
+ .doc .kv,.xfield,.cl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .chat,.ch-msg,.msg{overflow-wrap:anywhere}.ch-sug,.suggestions{flex-wrap:wrap}
+ .howto,.howflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{max-width:100%;box-sizing:border-box;font-size:16px}
+ button,.btn,.sel{min-height:40px}svg,img{max-width:100%}
+ .flow,.tabs,.kb,.cal,.calendar{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ .flow{flex-wrap:wrap}.flow-s{flex-basis:120px}
+}
+@media(max-width:520px){
+ .clevr-demo-ribbon{padding:0 10px!important;gap:6px!important}
+ .clevr-demo-brand>b{font-size:22px!important}.clevr-mobile-view{width:135px;min-width:0;padding:7px 4px;max-width:40vw}
+ .clevr-demo-links{gap:4px!important;font-size:9px!important}.clevr-demo-links>a:first-of-type{max-width:66px;line-height:1.25}
+ .grid.g4,.grid.g5,.grid.g6,.g2,.g3,.g4,.g5,.g6,.vgrid,.fc,.fc-stats,.rep-kpis,.rep-meta,.stds,.form-grid{grid-template-columns:minmax(0,1fr)!important}
+ .content,.page{padding:12px!important;padding-bottom:76px!important}
+ .clevr-agent-shortcut{font-size:10px;bottom:12px;right:12px;padding:10px 12px}
+ .dl{grid-template-columns:minmax(0,1fr)!important;gap:4px}.dl dd{margin:0 0 10px}
+ .ph h1,.page-head h1{font-size:24px}.howto{grid-template-columns:minmax(0,1fr)}
+}
