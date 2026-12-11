@@ -1,6 +1,6 @@
 (function(){
   var V = (window.CLEVR_UNIVERSE_DATA || []).slice();
-  V.push({id:'otros', name:'Otros', short:'Otros', dur:50, mods:[], catalog:true});
+  var defaultHint = 'HAZ CLIC EN UN PLANETA PARA EXPLORAR SUS PROCESOS';
   var pad = function(n){ return (n<10?'0':'')+n; };
   var esc = function(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
 
@@ -28,7 +28,7 @@
     v.satSpeed = 1;
     var p = document.createElement('button');
     p.type = 'button'; p.className = 'uni-node uni-planet';
-    p.setAttribute('aria-label',v.catalog ? 'Otras industrias, ver todas las soluciones' : 'Área '+v.name);
+    p.setAttribute('aria-label',v.name+', explorar procesos');
     p.setAttribute('aria-controls','uni-panel');
     p.innerHTML = '<span class="n">'+esc(v.short)+'</span>';
     p.addEventListener('click', function(){ if (v.catalog) window.location.href='/soluciones/'; else select(i,null); });
@@ -171,7 +171,7 @@
         b.classList.toggle('uni-on', on && selM === n);
       });
     });
-    hint.textContent = sel === null ? 'CADA ESTRELLA ES UNA SOLUCIÓN · PASA EL CURSOR PARA PAUSAR' : 'TOCA UNA ESTRELLA PARA VER SU SOLUCIÓN · TOCA CLEVR PARA VOLVER';
+    hint.textContent = sel === null ? defaultHint : 'TOCA UNA ESTRELLA PARA VER SU PROCESO · TOCA CLEVR PARA VOLVER';
     renderPanel();
     if (sel !== null && isMobile()) requestAnimationFrame(function(){ panel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); });
   }
@@ -179,28 +179,38 @@
   function renderPanel(){
     var h;
     if (sel === null){
-      h = '<div class="uni-card"><div class="uni-kicker">CLEVR · SOLUCIONES</div><h2>Elige un área y explora sus soluciones.</h2>'+
-          '<p>Agentes, automatizaciones y herramientas conectadas a los sistemas que ya usa tu equipo.</p><div class="uni-list">'+
-          V.map(function(v, i){ return v.catalog ? '' : '<button type="button" class="uni-row" data-v="'+i+'">Soluciones para '+esc(v.name)+'</button>'; }).join('')+
-          '<a class="uni-row uni-other" href="/soluciones/">Soluciones para otras industrias</a>'+
-          '</div></div>';
+      h = '<div class="uni-card"><div class="uni-kicker">CLEVR · PROCESOS CONECTADOS</div><h2>Experiencia que se conecta.</h2>'+
+          '<p>Explora procesos trabajados en nuestros proyectos, desarrollos y demos. Cada solución se adapta a la operación.</p>'+
+          '<label class="uni-search"><span>Busca un proceso</span><input id="uni-process-search" type="search" placeholder="Calidad, facturas, contratos…" autocomplete="off"></label><div id="uni-search-results" aria-live="polite"></div><div class="uni-list uni-area-list">'+
+          V.map(function(v, i){ return '<button type="button" class="uni-row" data-v="'+i+'"><span>'+esc(v.name)+'</span></button>'; }).join('')+
+          '</div><a class="uni-cta" href="/demos/">Explorar los portales de Clevr →</a></div>';
     } else {
       var v = V[sel];
       h = '<div class="uni-card"><button type="button" class="uni-back" data-core="1">← TODAS LAS SOLUCIONES</button>'+
           '<div class="uni-kicker" style="margin-top:6px">ÁREA · '+esc(v.name)+'</div><h2>Soluciones para '+esc(v.name)+'</h2><p>'+esc(v.desc)+'</p><div class="uni-list">'+
           v.mods.map(function(m, j){ return '<button type="button" class="uni-row uni-mrow'+(selM===j?' uni-on':'')+'" aria-pressed="'+(selM===j)+'" data-m="'+j+'"><span class="m">'+pad(j+1)+'</span>'+esc(m[0])+'</button>'; }).join('')+
-          '</div>'+(selM !== null ? '<div class="uni-detail"><b>'+esc(v.mods[selM][0])+'</b><span>'+esc(v.mods[selM][1])+'</span></div>' : '')+
-          '<a class="uni-cta" href="#agendar">Conversemos →</a></div>';
+          '</div>'+(selM !== null ? '<div class="uni-detail"><small class="uni-process-state">'+esc(v.mods[selM][2] || 'Desarrollo')+'</small><b>'+esc(v.mods[selM][0])+'</b><span>'+esc(v.mods[selM][1])+'</span></div>' : '')+
+          '<a class="uni-cta" href="/agenda/">Conversemos →</a></div>';
     }
     panel.innerHTML = h;
   }
   panel.addEventListener('click', function(e){
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.core) select(null,null);
-    else if (b.dataset.v !== undefined) select(+b.dataset.v, null);
+    else if (b.dataset.v !== undefined) select(+b.dataset.v, b.dataset.m !== undefined ? +b.dataset.m : null);
     else if (b.dataset.m !== undefined) select(sel, +b.dataset.m);
   });
+  panel.addEventListener('input', function(e){
+    if(e.target.id !== 'uni-process-search') return;
+    var normalize = function(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); };
+    var query = normalize(e.target.value.trim()), results = document.getElementById('uni-search-results');
+    if(!query){ results.innerHTML=''; return; }
+    var matches=[];
+    V.forEach(function(v,i){ v.mods.forEach(function(m,j){ if(normalize(m[0]+' '+m[1]+' '+v.name).indexOf(query)!==-1) matches.push({v:i,m:j,name:m[0],area:v.name}); }); });
+    results.innerHTML = matches.length ? '<div class="uni-search-matches">'+matches.map(function(m){return '<button type="button" class="uni-row" data-v="'+m.v+'" data-m="'+m.m+'"><span>'+esc(m.name)+'<small>'+esc(m.area)+'</small></span></button>';}).join('')+'</div>' : '<p class="uni-search-empty">No aparece con ese término. Cuéntanos tu proceso y lo revisamos contigo.</p>';
+  });
 
+  hint.textContent=defaultHint;
   renderPanel();
   if ('IntersectionObserver' in window) {
     var visibilityObserver = new IntersectionObserver(function(entries){

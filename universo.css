@@ -1,7 +1,7 @@
 /* Universo Clevr: estilos locales para no alterar las demás secciones. */
 /* Layout: centered orbital stage (canvas + DOM nodes) beside a detail panel; single dark "space" look by design */
 #universo-clevr{
-  --space:#121822; --space-2:#1a2230; --navy:#3f4e65; --orange:#e76a3a; --orange-l:#ffaa84;
+  --space:#121822; --space-2:#1a2230; --navy:#3f4e65; --orange:#E8622C; --orange-l:#ffaa84;
   --ink:#ffffff; --ink-soft:#c9d2dd; --ink-faint:#8693a4; --line:rgba(223,229,236,.14);
   --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   color-scheme:dark;

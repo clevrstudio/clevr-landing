@@ -5,6 +5,7 @@ scripts
 tests
 docs
 CLAUDE.md
+WEB-REFRESH-REVIEW.md
 
 # Frozen preview excludes editorial sources and internal tools.
 preview/contenido
