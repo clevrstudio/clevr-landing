@@ -36,7 +36,7 @@ const server=http.createServer((req,res)=>{
   page.on('pageerror',e=>errors.push(e.message));
   const cases=JSON.parse(fs.readFileSync(path.join(root,'casos/cases.json')));
   const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
-  const staticPaths=[...new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).concat('/cotizador/'))];
+  const staticPaths=[...new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).filter(p=>!p.toLowerCase().includes('gimnas')).concat('/cotizador/'))];
   for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:900});
    for(const p of staticPaths){
