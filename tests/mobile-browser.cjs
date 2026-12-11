@@ -7,7 +7,9 @@ const root=path.resolve(__dirname,'..'),out=process.env.CLEVR_QA_OUTPUT||'/tmp/c
 fs.mkdirSync(out,{recursive:true});
 const mime={'.html':'text/html','.css':'text/css','.js':'application/javascript','.svg':'image/svg+xml','.json':'application/json'};
 const server=http.createServer((req,res)=>{
- let p=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));
+ let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+ if(['/talleres/','/cotizador/'].includes(pathname))pathname=pathname.slice(0,-1)+'.html';
+ let p=path.join(root,pathname);
  if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(403).end();return;}
  try{if(fs.statSync(p).isDirectory())p=path.join(p,'index.html');res.setHeader('Content-Type',mime[path.extname(p)]||'application/octet-stream');res.end(fs.readFileSync(p));}catch{res.writeHead(404).end();}
 });
@@ -33,7 +35,8 @@ const server=http.createServer((req,res)=>{
   const context=await browser.newContext({reducedMotion:'reduce'}),page=await context.newPage();
   page.on('pageerror',e=>errors.push(e.message));
   const cases=JSON.parse(fs.readFileSync(path.join(root,'casos/cases.json')));
-  const staticPaths=['/','/demos/','/agenda/',...cases.map(c=>'/casos/'+c.slug+'/')];
+  const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+  const staticPaths=[...new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).concat('/cotizador/'))];
   for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:900});
    for(const p of staticPaths){await page.goto('http://127.0.0.1:8097'+p,{waitUntil:'networkidle'});await check(page,p,width);if(width===390)await page.screenshot({path:path.join(out,('page'+p).replace(/\//g,'_')+'.png'),fullPage:true});}
