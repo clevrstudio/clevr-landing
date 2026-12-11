@@ -59,15 +59,16 @@
     S = stage.clientWidth;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cvs.width = Math.round(S*dpr); cvs.height = Math.round(S*dpr);
-    var coreD = Math.max(76, S*.19);
+    var coreD = Math.max(64, S*.19);
     core.style.width = coreD+'px'; core.style.height = coreD+'px';
     core.querySelector('.w').style.fontSize = Math.max(18, S*.04)+'px';
     core.querySelector('.c').style.fontSize = (S < 400 ? Math.max(5.5, S*.02) : Math.max(8, S*.012))+'px';
-    var P = Math.max(64, Math.min(132, S*.16));
+    var P = Math.max(44, Math.min(132, S*.16));
     V.forEach(function(v){
       v.el.style.width = P+'px'; v.el.style.height = P+'px';
       v.el.querySelector('.n').style.fontSize = Math.max(11, P*.12)+'px';
     });
+    requestAnimationFrame(function(){ if (!inView || reduce) frame(performance.now()); });
   }
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize', resize);
   resize();

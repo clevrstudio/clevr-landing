@@ -9,6 +9,16 @@ body{padding-top:51px!important}.clevr-demo-ribbon{position:fixed;z-index:9000;i
 /* Keep wide operational data scrollable inside its panel on touch screens. */
 .tw,.table-wrap,.tbl-wrap,.gantt,.doc-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 @media(max-width:900px){
+ .tb{height:auto;min-height:60px;flex-wrap:wrap;gap:8px;padding:10px 12px;top:51px}
+ .tb>*{min-width:0;max-width:100%}.tb>.sp{display:none}
+ .tb-search{min-width:0;flex:1 1 220px}.tb-search kbd,.tb-meta,.tb-sync{display:none}
+ .tb .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .tb .seg button{white-space:normal;justify-content:center;font-size:11px;padding:6px}
+ .tb>.sel{flex:1;min-width:0}.tb .uchip .small{display:none}
+ .acts,.row,.fc-top,.step-dots{flex-wrap:wrap}
+ .chat-input{padding:12px;min-width:0}.chat-input input{min-width:0}.chat-input button{flex:none}
+ table.t,table.lt{display:block;max-width:100%;min-width:0!important;overflow-x:auto;overscroll-behavior-x:contain}
+ .cyb{min-width:120px}.cycle,.cyc8{flex-wrap:wrap}.cyc8 .cya{display:none}
  .app,.app.coll,.app.collapsed,.shell{grid-template-columns:minmax(0,1fr)!important}
  .sb,.sidebar,.side{display:none!important}
  .main,.content,.page,.card,.cb,.panel{min-width:0;max-width:100%;box-sizing:border-box}

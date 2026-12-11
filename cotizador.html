@@ -231,6 +231,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-h
   @page{margin:14mm 16mm;size:A4}
 }
 @media(max-width:640px){
+  #devs-c{grid-template-columns:minmax(0,1fr)!important}
+  .mc,.mch{min-width:0;max-width:100%}.mch input{min-width:0}
+  .mc input,.mc textarea{width:100%;box-sizing:border-box;max-width:100%;font:inherit;padding:10px;border:1px solid var(--border);border-radius:8px;background:#fff}
   .fr2,.fr3,.condg,.qmg,.qpg,.qcgrid,.qsigg,.qcond-g{grid-template-columns:1fr}
   .fcont{padding:16px 12px 80px}
   .fsec{padding:18px 14px}

@@ -39,7 +39,16 @@ const server=http.createServer((req,res)=>{
   const staticPaths=[...new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).concat('/cotizador/'))];
   for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:900});
-   for(const p of staticPaths){await page.goto('http://127.0.0.1:8097'+p,{waitUntil:'networkidle'});await check(page,p,width);if(width===390)await page.screenshot({path:path.join(out,('page'+p).replace(/\//g,'_')+'.png'),fullPage:true});}
+   for(const p of staticPaths){
+    await page.goto('http://127.0.0.1:8097'+p,{waitUntil:'networkidle'});
+    if(p==='/'){
+     await page.locator('#uni-stage').scrollIntoViewIfNeeded();await page.waitForTimeout(100);
+     const positions=await page.locator('.uni-planet').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y)];}));
+     if(new Set(positions.map(JSON.stringify)).size!==9)throw Error('Planets must have distinct positions');
+     await page.evaluate(()=>scrollTo(0,0));
+    }
+    await check(page,p,width);if(width===390)await page.screenshot({path:path.join(out,('page'+p).replace(/\//g,'_')+'.png'),fullPage:true});
+   }
   }
   const ids=['ordenes-de-trabajo','inversionistas','licitaciones','gestion-ambiental','transporte','energia'];
   for(const id of ids){
