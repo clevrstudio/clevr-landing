@@ -542,20 +542,20 @@ a.lk{cursor:pointer;color:inherit;text-decoration:none}a.lk:hover{color:var(--or
 <div id="root"></div><div id="modal"></div><div id="cmd"></div><div class="toasts" id="toasts"></div>
 <script>var LOGO_WHITE = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTAwIj48dGV4dCB4PSI1IiB5PSI3OCIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9Ijg4IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iLTYiIGZpbGw9IiNGRkZGRkYiPkNsZXY8dHNwYW4gZmlsbD0iI0U4NjIyQyI+cjwvdHNwYW4+PC90ZXh0Pjwvc3ZnPg=="; var LOGO_NAVY = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTAwIj48dGV4dCB4PSI1IiB5PSI3OCIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9Ijg4IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iLTYiIGZpbGw9IiMzRjRFNjUiPkNsZXY8dHNwYW4gZmlsbD0iI0U4NjIyQyI+cjwvdHNwYW4+PC90ZXh0Pjwvc3ZnPg==";</script>
 <script>
- 
- 
 
- 
+
+
+
 var CASO_REAL = (typeof location !== 'undefined' && /[?&]real=1/.test(location.search)) || false;
 
- 
+
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 var rnd = mulberry32(20261207);
 function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
 function pick(arr) { return arr[Math.floor(rnd() * arr.length)]; }
 function chance(p) { return rnd() < p; }
 
- 
+
 function dayOf(s) { var p = s.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }
 function dateOf(d) { return new Date(d * 86400000); }
 function iso(d) { return dateOf(d).toISOString().slice(0, 10); }
@@ -567,19 +567,19 @@ function ymAdd(k, n) { var y = Math.floor(k / 100), m = k % 100 - 1 + n; y += Ma
 var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 var MES3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 function ymLabel(k, short) { var m = k % 100 - 1, y = Math.floor(k / 100); return short ? MES3[m] + '-' + String(y).slice(2) : MESES[m] + ' ' + y; }
-function weekday(d) { return (dateOf(d).getUTCDay() + 6) % 7; }  
+function weekday(d) { return (dateOf(d).getUTCDay() + 6) % 7; }
 var DIAS = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'];
- 
- 
+
+
 var TODAY = (function () {
   var d = new Date(), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  if (typeof window === 'undefined') return dayOf('2026-12-07');  
+  if (typeof window === 'undefined') return dayOf('2026-12-07');
   try { var m = typeof location !== 'undefined' && location.search.match(/hoy=(\d{4}-\d{2}-\d{2})/); if (m) iso = m[1]; } catch (e) { }
   return Math.max(dayOf('2026-12-07'), Math.min(dayOf('2026-12-31'), dayOf(iso)));
 })();
 var CUR_YM = ym(TODAY);
 
- 
+
 function sep(n) { var s = String(Math.abs(Math.round(n))); return (n < 0 ? '-' : '') + s.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 function clp(n) { return '$' + sep(n); }
 function clpM(n) { var a = Math.abs(n); if (a >= 1e9) return '$' + (n / 1e9).toFixed(2).replace('.', ',') + ' mil M'; if (a >= 1e6) return '$' + (n / 1e6).toFixed(1).replace('.', ',') + ' M'; return clp(n); }
@@ -589,12 +589,12 @@ function ufInt(n) { return 'UF ' + sep(n); }
 function pctf(x, d) { return (x * 100).toFixed(d == null ? 0 : d).replace('.', ',') + '%'; }
 function round2(n) { return Math.round(n * 100) / 100; }
 
- 
+
 function rutDV(body) { var s = 0, m = 2, b = String(body); for (var i = b.length - 1; i >= 0; i--) { s += +b[i] * m; m = m === 7 ? 2 : m + 1; } var r = 11 - (s % 11); return r === 11 ? '0' : r === 10 ? 'K' : String(r); }
 function rutFmt(body) { return sep(body) + '-' + rutDV(body); }
 function rutValid(str) { var c = String(str).replace(/[.\s]/g, '').toUpperCase(); var m = c.match(/^(\d+)-([\dK])$/); return !!m && rutDV(m[1]) === m[2]; }
 
- 
+
 var UF_ANCHORS = [['2025-09-01', 40210.00], ['2025-12-01', 40388.60], ['2026-04-10', 40590.12], ['2026-08-05', 40845.00], ['2026-11-27', 41419.22], ['2027-02-28', 41560.40]];
 var UF_TABLE = {};
 (function buildUF() {
@@ -603,13 +603,13 @@ var UF_TABLE = {};
     for (var d = a; d <= b; d++) UF_TABLE[d] = round2(va + (vb - va) * (d - a) / (b - a));
   }
 })();
- 
+
 var UfProvider = { valueAt: function (d) { return UF_TABLE[d] != null ? UF_TABLE[d] : UF_TABLE[TODAY]; } };
 function ufAt(d) { return UfProvider.valueAt(d); }
 function ufToClp(ufAmount, d) { return Math.round(ufAmount * ufAt(d)); }
 function iva(neto) { return Math.round(neto * 0.19); }
 
- 
+
 var COMPANIES = {
   LA: { key: 'LA', name: "Elena Rivera", short: "Clevr Operaciones", rut: "76.000.000-0", color: '#3F4E65', giro: 'Asesorías y servicios ambientales', role: 'Emite cotizaciones' },
   LL: { key: 'LL', name: "Clevr Laboratorio SpA", short: "Clevr Laboratorio", rut: "76.000.000-0", color: '#2F8F9D', giro: 'Prestación de servicios de laboratorio en asuntos ambientales y marinos', role: 'Laboratorio acreditado INN (LE 758 / LE 759)' }
@@ -679,7 +679,7 @@ var USERS_SEED = [
 var VENDEDORES = ["Sofía Andrade", "Sofía Andrade", "Tomás Rivera", "Valentina Ríos"];
 
 var CLIENTS_SEED = [
-   
+
   ['Salmones Fiordo Azul S.A.', 'LA', 'Salmonicultura', ['X', 'XI'], 'Rocío Mancilla', 30],
   ['Acuícola Seno Reloncaví S.A.', 'LA', 'Salmonicultura', ['X'], "Elena Navarro Ruiz-Tagle", 45],
   ['Pisciculturas del Llaima SpA', 'LA', 'Salmonicultura', ['IX'], 'Ximena Riquelme', 30],
@@ -722,7 +722,7 @@ var PLACES = {
   XI: { comunas: ['Aysén', 'Cisnes', 'Guaitecas', 'Coyhaique', 'Río Ibáñez'], names: ['Jacaf', 'Puyuhuapi', 'Magdalena', 'Midhurst', 'Chacabuco', 'Ñirehuao', 'Moraleda', 'Aguirre', 'Bajo Pisagua', 'Dring', 'Tuamapu', 'Melimoyu'] }
 };
 
- 
+
 function buildSeed() {
   rnd = mulberry32(20261207);
   var D = { companies: COMPANIES };
@@ -736,7 +736,7 @@ function buildSeed() {
   D.vehicles = VEHIC_SEED.map(function (v) { return { id: v[0], name: v[1], code: v[2], region: v[3], type: 'vehiculo' }; });
   D.users = USERS_SEED.map(function (u) { return Object.assign({}, u); });
 
-   
+
   D.clients = []; D.sites = [];
   var usedRut = {};
   function newRut(lo, hi) { var b; do { b = ri(lo, hi); } while (usedRut[b]); usedRut[b] = 1; return b; }
@@ -774,14 +774,14 @@ function buildSeed() {
       if (type === 'Piscicultura') lastPredio = s;
     }
   });
-   
+
   var espejo = { id: 'C99', name: ESPEJO_CLIENT.name, emp: 'LA', rubro: 'Salmonicultura', regions: ['IX'], contacto: ESPEJO_CLIENT.contacto, email: ESPEJO_CLIENT.email, fono: ESPEJO_CLIENT.fono, dir: ESPEJO_CLIENT.dir, pago: 30, condPago: '50% contado y 50% contra entrega del informe', portalOC: 'Correo a adquisiciones', rutBody: ESPEJO_CLIENT.rutBody, espejo: true };
   D.clients.push(espejo);
   var eS = [];
   eS[0] = addSite(espejo, 'IX', 'Piscicultura', ESPEJO_SITES[0]); eS[1] = addSite(espejo, 'IX', 'Piscicultura', ESPEJO_SITES[1], eS[0].predio);
   eS[2] = addSite(espejo, 'IX', 'Piscicultura', ESPEJO_SITES[2]); eS[3] = addSite(espejo, 'IX', 'Piscicultura', ESPEJO_SITES[3], eS[2].predio);
   eS[4] = addSite(espejo, 'IX', 'Piscicultura', ESPEJO_SITES[4]);
-   
+
   var interno = { id: 'C00', name: "Elena Rivera", emp: 'LL', rubro: 'Entre empresas', regions: ['X'], contacto: "Isabel Navarro", email: "equipo.003@example.com", fono: '+56 65 2 480 000', pago: 30, condPago: 'Crédito 30 días', portalOC: 'Interno', rutBody: 76477555, interno: true };
   D.clients.push(interno);
   var sInt = addSite(interno, 'X', 'Efluente', 'Muestras derivadas Litoral');
@@ -801,7 +801,7 @@ function buildSeed() {
   }
   function billingEmp(quoteEmp, svcCode) { return quoteEmp === 'LL' ? 'LL' : (D.svc[svcCode].lab ? 'LL' : 'LA'); }
 
-   
+
   var quotes = [];
   var startQ = dayOf('2025-09-01');
   for (var d = startQ; d <= TODAY; d++) {
@@ -830,7 +830,7 @@ function buildSeed() {
       quotes.push({ fecha: d, cl: cl.id, emp: cl.emp, items: items, vend: pick(VENDEDORES) });
     }
   }
-   
+
   quotes.forEach(function (q) {
     var age = TODAY - q.fecha;
     var r = rnd();
@@ -841,12 +841,12 @@ function buildSeed() {
     if (q.estado === 'aceptada') q.fechaEstado = Math.min(TODAY - 1, q.fecha + ri(2, Math.min(25, Math.max(2, age - 1))));
     else if (q.estado === 'rechazada') q.fechaEstado = Math.min(TODAY - 1, q.fecha + ri(4, 28));
     else if (q.estado === 'vencida') q.fechaEstado = q.fecha + 30;
-     
+
     if (q.estado === 'enviada' && age >= 24) { q.estado = 'rechazada'; q.fechaEstado = q.fecha + 20; }
   });
   quotes = quotes.filter(function (q) { return !(q.estado === 'aceptada' && q.fechaEstado > TODAY - 2 && q.fechaEstado >= TODAY - 7); });
 
-   
+
   var qEspejo = { fecha: dayOf('2026-08-05'), cl: 'C99', emp: 'LA', vend: "Sofía Andrade", estado: 'aceptada', fechaEstado: dayOf('2026-08-18'), espejo: true,
     items: [
       { svc: 'ASC827', site: eS[0].id, qty: 1, price: 42, desc: 0, nota: '' },
@@ -855,7 +855,7 @@ function buildSeed() {
       { svc: 'ASC827', site: eS[3].id, qty: 1, price: 32, desc: 0, nota: 'Se aplica descuento por ubicarse en mismo predio que ' + eS[2].name + '.' },
       { svc: 'ASC827', site: eS[4].id, qty: 1, price: 42, desc: 0, nota: '' }],
     obs: 'Valor considera ejecución de muestreo de macroinvertebrados ASC para las pisciculturas detalladas, ubicadas en la IX Región, según Indicador 8.27 del estándar ASC. Considera prospección de 6 transectas con 4 estaciones cada una (apéndice VIII-3). Total 24 muestras por efluente. Valor incluye logística, extracción de muestras, su análisis e informe respectivo.' };
-   
+
   var cPV = D.clients.find(function (c) { return c.name === 'Salmones Golfo Corcovado S.A.'; });
   var sPV = sitesBy[cPV.id];
   var xSites = sPV.filter(function (s) { return s.region === 'X'; });
@@ -863,17 +863,17 @@ function buildSeed() {
   var qPorVencer = { fecha: TODAY - 27, cl: cPV.id, emp: 'LA', vend: "Sofía Andrade", estado: 'enviada', planted: 'porvencer',
     items: [{ svc: 'INFA', site: xSites[0].id, qty: 1, price: 110, desc: 0, nota: '' }, { svc: 'SED', site: xSites[1].id, qty: 1, price: 80, desc: 0, nota: '' }, { svc: 'FILM', site: xSites[0].id, qty: 1, price: 70, desc: 0, nota: '' }],
     obs: 'Campaña de verano. Incluye embarcación propia, buzo y filmación submarina. Plazo de informe 30 días desde la recepción de la OC.' };
-   
+
   var cSO = D.clients.find(function (c) { return c.name === 'Acuícola Canal Moraleda SpA'; });
   var qSinOT = { fecha: TODAY - 14, cl: cSO.id, emp: 'LA', vend: "Tomás Rivera", estado: 'aceptada', fechaEstado: TODAY - 6, planted: 'sinot',
     items: [{ svc: 'INFA', site: sitesBy[cSO.id][0].id, qty: 1, price: 118, desc: 0, nota: '' }, { svc: 'CPS', site: sitesBy[cSO.id][1 % sitesBy[cSO.id].length].id, qty: 1, price: 136, desc: 0, nota: '' }] };
-   
+
   var qInt1 = { fecha: dayOf('2026-09-28'), cl: 'C00', emp: 'LL', vend: "Javier Navarro", estado: 'aceptada', fechaEstado: dayOf('2026-09-29'), planted: 'interco', items: [{ svc: 'LABNUT', site: sInt.id, qty: 60, price: 0.95, desc: 0, nota: 'Análisis de muestras derivadas desde campañas de Litoral.' }] };
   var qInt2 = { fecha: dayOf('2026-10-26'), cl: 'C00', emp: 'LL', vend: "Javier Navarro", estado: 'aceptada', fechaEstado: dayOf('2026-10-27'), planted: 'interco', items: [{ svc: 'LABMAC', site: sInt.id, qty: 48, price: 1.35, desc: 0, nota: 'Análisis de muestras derivadas desde campañas de Litoral.' }] };
   quotes.push(qEspejo, qPorVencer, qSinOT, qInt1, qInt2);
   quotes.sort(function (a, b) { return a.fecha - b.fecha || (a.espejo ? 1 : 0) - (b.espejo ? 1 : 0); });
   var idxE = quotes.indexOf(qEspejo);
-   
+
   var base = 10406 - idxE;
   quotes.forEach(function (q, i) {
     q.num = base + i;
@@ -885,7 +885,7 @@ function buildSeed() {
   });
   D.quotes = quotes;
 
-   
+
   var ots = [];
   quotes.forEach(function (q) {
     if (q.estado !== 'aceptada' || q.planted === 'sinot' || q.espejo) return;
@@ -901,13 +901,13 @@ function buildSeed() {
       o.entrega = o.start + 30;
       o.ocDate = o.created + ri(0, Math.max(1, o.fin - o.created - 1));
       o.facDate = o.fin + ri(2, 13);
-      if (o.facDate >= dayOf('2026-10-30') && o.facDate <= dayOf('2026-10-31')) o.facDate += 6;  
+      if (o.facDate >= dayOf('2026-10-30') && o.facDate <= dayOf('2026-10-31')) o.facDate += 6;
       if (q.planted === 'interco') { o.approved = o.created; o.start = o.created + 1; o.fin = o.start + 16; o.ocDate = o.created; o.facDate = q.num === qInt1.num ? dayOf('2026-10-20') : dayOf('2026-11-18'); o.interco = true; }
       o.anul = chance(0.025) && !o.interco;
       ots.push(o);
     });
   });
-   
+
   var espejoOTs = [];
   var eDates = [
     { st: 'facturada', created: dayOf('2026-08-20'), approved: dayOf('2026-08-20'), start: dayOf('2026-08-21'), fin: dayOf('2026-09-30'), ocDate: dayOf('2026-09-21'), ocNum: 323241, facDate: dayOf('2026-11-10') },
@@ -916,7 +916,7 @@ function buildSeed() {
     { st: 'en_ejecucion', created: dayOf('2026-08-20'), approved: dayOf('2026-08-20'), start: dayOf('2026-11-16'), fin: dayOf('2026-12-18'), ocDate: dayOf('2026-11-12'), ocNum: 323997 },
     { st: 'por_ejecutar', created: dayOf('2026-08-20'), approved: dayOf('2026-08-24'), start: dayOf('2026-12-14'), fin: dayOf('2027-01-15') }
   ];
-   
+
   var eOrder = [0, 1, 3, 2, 4];
   eOrder.forEach(function (itemIdx, k) {
     var x = eDates[k];
@@ -925,15 +925,15 @@ function buildSeed() {
     espejoOTs.push(o); ots.push(o);
   });
 
-   
+
   ots.sort(function (a, b) { return a.created - b.created || (a.espejo != null ? 1 : 0) - (b.espejo != null ? 1 : 0) || (a.espejo || 0) - (b.espejo || 0); });
   var i80 = ots.indexOf(espejoOTs[2]);
   var otBase = 10480 - i80;
   ots.forEach(function (o, i) { o.num = otBase + i; });
 
-   
+
   var activeGeneric = function (o) { return o.espejo == null && !o.interco && !o.anul; };
-   
+
   var trapped = [[96, 34], [104, 41], [80, 31], [48, 27], [74, 22], [62, 19], [56, 16], [70, 13], [42, 11], [64, 9], [58, 7], [66, 5], [50, 3]];
   var candidates = ots.filter(function (o) { return activeGeneric(o) && o.fin < TODAY - 2 && o.facDate > TODAY - 20 && !D.svc[o.svc].perSample; });
   var used2 = {};
@@ -941,14 +941,14 @@ function buildSeed() {
     var o = candidates[(k * 7 + 3) % candidates.length]; while (used2[o.num]) o = candidates[(candidates.indexOf(o) + 1) % candidates.length]; used2[o.num] = 1;
     o.fin = TODAY - t[1]; o.start = o.fin - ri(14, 24); o.ocDate = null; o.facDate = null; o.forced = 'esperando_oc'; o.trapped = true; o.ufOverride = t[0];
   });
-   
+
   var late = ots.filter(function (o) { return activeGeneric(o) && !o.forced && o.start < TODAY - 10 && o.fin > TODAY + 3 && D.svc[o.svc].est * D.svc[o.svc].rep === 24; })[0]
     || ots.filter(function (o) { return activeGeneric(o) && !o.forced && o.start < TODAY - 10 && o.fin > TODAY; })[0];
   late.fin = TODAY - 5; late.start = TODAY - 30; late.forced = 'en_ejecucion'; late.atrasada = true; late.muestrasOverride = { total: 24, resultado: 9, analisis: 6, recibida: 9, terreno: 0 }; late.facDate = null;
-   
+
   var unl = ots.filter(function (o) { return activeGeneric(o) && !o.forced && o.emp === 'LL' && o.fin < TODAY - 4 && o.facDate > TODAY + 1 && !D.svc[o.svc].perSample; })[0];
   unl.forced = 'lista_facturar'; unl.enviada = true; unl.facDate = null; unl.unlinkedTarget = true; unl.enviadaDate = TODAY - 5;
-   
+
   var nextOTs = ots.filter(function (o) { return activeGeneric(o) && !o.forced && o.approved < TODAY && o.start > TODAY && o.start <= TODAY + 12 && D.svc[o.svc].boat; });
   var inX = nextOTs.filter(function (o) { return D.site[o.site].region === 'X'; });
   var inXI = nextOTs.filter(function (o) { return D.site[o.site].region === 'XI'; });
@@ -957,7 +957,7 @@ function buildSeed() {
   var ctdOT = inX.filter(function (o) { return o !== confA; })[0];
   ctdOT.start = TODAY + 8; ctdOT.terrenoDays = 2; ctdOT.ctd = true;
 
-   
+
   var qByNum = {}; quotes.forEach(function (q) { qByNum[q.num] = q; });
   ots.forEach(function (o) {
     var q = qByNum[o.q]; var it = q.items[o.item];
@@ -971,7 +971,7 @@ function buildSeed() {
     o.cond = { shoa: sv.boat && D.site[o.site].type === 'CES', esquema: true, embarcacion: sv.boat ? (chance(0.3) ? 'cliente' : 'propia') : null, derivacion: sv.lab || chance(0.3) };
     o.plan = { tipo: sv.tipo, capa: sv.capa, est: sv.est, rep: sv.rep, total: sv.est * sv.rep, an: sv.an };
     if (o.espejo != null) { o.plan = { tipo: 'Muestras de sedimentos', capa: 'med', est: 6, rep: 4, total: 24, an: 'Macroinvertebrados', tipos: 2 }; o.cond = { shoa: false, esquema: true, embarcacion: null, derivacion: true }; }
-     
+
     var ms = {};
     var anulD = o.created + 6;
     if (o.anul && anulD <= TODAY) { ms.por_aprobar = o.created; ms.anulada = anulD; o.st = 'anulada'; o.ms = ms; return; }
@@ -993,7 +993,7 @@ function buildSeed() {
   });
   D.ots = ots;
 
-   
+
   D.ocs = [];
   var ocSeq = {};
   ots.forEach(function (o) {
@@ -1006,12 +1006,12 @@ function buildSeed() {
     D.ocs.push(oc); o.oc = oc.id;
   });
 
-   
+
   var invs = [];
   var byQuoteDay = {};
   ots.forEach(function (o) {
     if (o.st !== 'facturada') return;
-     
+
     var key = o.emp === 'LL' ? 'LL|' + o.cl + '|' + ym(o.ms.facturada) : o.q + '|' + o.emp + '|' + o.ms.facturada;
     if (o.espejo == null && byQuoteDay[key] && byQuoteDay[key].ots.length < (o.emp === 'LL' ? 12 : 3) && (o.emp === 'LL' || chance(0.85))) { var g = byQuoteDay[key]; g.ots.push(o.num); if (o.ms.facturada > g.fecha) g.fecha = o.ms.facturada; return; }
     var inv = { emp: o.emp, fecha: o.ms.facturada, cl: o.cl, ots: [o.num], q: o.q };
@@ -1020,11 +1020,11 @@ function buildSeed() {
   });
   var otByNum = {}; ots.forEach(function (o) { otByNum[o.num] = o; });
   invs.forEach(function (x) { x.ots.forEach(function (n) { otByNum[n].ms.facturada = x.fecha; }); });
-   
+
   var invUnl = { emp: 'LL', fecha: TODAY - 3, cl: unl.cl, ots: [], q: null, unlinked: true, suggest: unl.num, ufUnl: unl.uf };
   invs.push(invUnl);
   invs.sort(function (a, b) { return a.fecha - b.fecha || (a.emp < b.emp ? -1 : 1); });
-   
+
   var llInvs = invs.filter(function (x) { return x.emp === 'LL'; });
   var laInvs = invs.filter(function (x) { return x.emp === 'LA'; });
   var i417 = llInvs.findIndex(function (x) { return x.ots[0] === 10480; });
@@ -1052,7 +1052,7 @@ function buildSeed() {
       x.ots.forEach(function (n) { otByNum[n].inv = x.id; });
     }
     if (x.ots[0] === 10480) { x.glosa = 'ASC INDICADOR 8.27 ' + D.site[o0.site].name.replace('Pisc.', 'PISCICULTURA').toUpperCase() + ', SEGÚN COT 10406, OT 10480'; x.pagoForma = 'Crédito'; }
-     
+
     var delay = c.interno ? 25 : ri(12, c.pago + 40);
     if (x.ots[0] === 10480) delay = 5;
     x.pagada = x.fecha + delay <= TODAY ? x.fecha + delay : null;
@@ -1060,12 +1060,12 @@ function buildSeed() {
   });
   D.invoices = invs;
 
-   
+
   ots.forEach(function (o) { computeSamples(D, o); });
   var lab = D.people.filter(function (p) { return p.area === 'Consultoría'; });
   ots.forEach(function (o) { o.resp = lab[o.num % lab.length].id; });
 
-   
+
   D.assign = [];
   var win0 = TODAY - 21, win1 = TODAY + 28;
   ots.forEach(function (o) {
@@ -1081,18 +1081,18 @@ function buildSeed() {
     var veh = D.vehicles.filter(function (v) { return v.region === reg; }); if (veh.length) res.push(veh[o.num % veh.length].id);
     res.forEach(function (r) { for (var d = o.start; d <= o.terrenoEnd; d++) D.assign.push({ res: r, ot: o.num, d: d }); });
   });
-   
+
   function assignAll(o, r) { for (var d = o.start; d <= o.terrenoEnd; d++) D.assign.push({ res: r, ot: o.num, d: d }); }
   assignAll(confA, 'B01'); assignAll(confB, 'B01');
   var e5 = espejoOTs[4]; assignAll(e5, 'B02'); assignAll(e5, 'P01'); assignAll(e5, "Nicolás Rivera"); assignAll(e5, 'E01');
   var eExec = espejoOTs[3]; assignAll(eExec, 'P01'); assignAll(eExec, "Paula Rivera"); assignAll(eExec, 'E04');
   assignAll(ctdOT, 'E06');
-   
+
   D.histAssign = { 10480: ['P01', "Nicolás Rivera", 'E01', 'E12', 'V01'], 10478: ['P01', "Paula Rivera", 'E04', 'V01'] };
-   
+
   var seen = {}; D.assign = D.assign.filter(function (a) { var k = a.res + '|' + a.ot + '|' + a.d; if (seen[k]) return false; seen[k] = 1; return true; });
 
-   
+
   D.budget = {};
   var m0 = 202512;
   for (var m = 0; m < 13; m++) {
@@ -1145,11 +1145,11 @@ function indexData(D) {
   D.st = {}; D.states.forEach(function (s, i) { D.st[s.key] = s; s.order = i; });
 }
 
- 
+
 function inEmp(emp, scope) { return scope === 'ALL' || emp === scope; }
 function otValueClp(o, d) { return ufToClp(o.uf, d == null ? TODAY : d); }
 
- 
+
 function porFacturar(D, scope) {
   var r = { uf: 0, clp: 0, n: 0, esperando: { uf: 0, n: 0 }, lista: { uf: 0, n: 0 } };
   D.ots.forEach(function (o) {
@@ -1165,7 +1165,7 @@ function porFacturar(D, scope) {
 function cartera(D, scope) { var r = { uf: 0, n: 0, porEjecutar: 0, enEjecucion: 0 }; D.ots.forEach(function (o) { if (!inEmp(o.emp, scope)) return; if (o.st === 'por_ejecutar') r.porEjecutar += o.uf; else if (o.st === 'en_ejecucion') r.enEjecucion += o.uf; else return; r.uf += o.uf; r.n++; }); r.uf = round2(r.uf); return r; }
 function sumState(D, scope, st) { var r = { uf: 0, n: 0 }; D.ots.forEach(function (o) { if (inEmp(o.emp, scope) && o.st === st) { r.uf += o.uf; r.n++; } }); r.uf = round2(r.uf); return r; }
 
- 
+
 function facturadoMes(D, scope, k, excludeInterco) {
   return D.invoices.reduce(function (s, x) {
     if (!inEmp(x.emp, scope) || ym(x.fecha) !== k) return s;
@@ -1175,7 +1175,7 @@ function facturadoMes(D, scope, k, excludeInterco) {
 }
 function facturasMes(D, scope, k, excludeInterco) { return D.invoices.filter(function (x) { return inEmp(x.emp, scope) && ym(x.fecha) === k && !(scope === 'ALL' && excludeInterco && x.interco); }); }
 
- 
+
 function quoteBalance(D, q) {
   var total = quoteUF(q); var ots = D.otsByQuote[q.num] || [];
   var fact = 0, ejec = 0, gen = 0;
@@ -1185,7 +1185,7 @@ function quoteBalance(D, q) {
 
 function diasEsperandoOC(o) { return o.st === 'esperando_oc' ? TODAY - (o.ms.esperando_oc != null ? o.ms.esperando_oc : o.fin) : null; }
 
- 
+
 function canMove(D, o, to) {
   var from = o.st;
   if (from === to) return { ok: false, why: 'La OT ya está en ese estado.' };
@@ -1200,7 +1200,7 @@ function canMove(D, o, to) {
   var fi = order.indexOf(from), ti = order.indexOf(to);
   if (ti < 0) return { ok: false, why: 'Estado desconocido.' };
   if (ti > fi + 1) {
-     
+
     var between = order.slice(fi + 1, ti).filter(function (k) { return BASE_FLOW.indexOf(k) >= 0; });
     if (between.length) return { ok: false, why: 'No se puede saltar etapas: primero pasa por "' + D.st[between[0]].name + '".' };
   }
@@ -1210,7 +1210,7 @@ function canMove(D, o, to) {
 
 function assignedTo(D, otNum) { var s = {}; D.assign.forEach(function (a) { if (a.ot === otNum) s[a.res] = 1; }); return Object.keys(s); }
 
- 
+
 function conflicts(D) {
   var by = {};
   D.assign.forEach(function (a) { var k = a.res + '|' + a.d; (by[k] = by[k] || []).push(a.ot); });
@@ -1265,7 +1265,7 @@ function aging(D, scope) {
   b.forEach(function (x) { x.uf = round2(x.uf); x.clp = ufToClp(x.uf, TODAY); });
   return b;
 }
- 
+
 function cashProjection(D, scope) {
   var b = [{ k: 'Próximos 15 días', uf: 0, n: 0 }, { k: '16–30 días', uf: 0, n: 0 }, { k: 'Más de 30 días', uf: 0, n: 0 }];
   D.ots.forEach(function (o) {
@@ -1317,7 +1317,7 @@ function alerts(D, scope) {
   return A;
 }
 
- 
+
 function stName(D, k) { return D.st[k] ? D.st[k].name : k; }
 function logEv(D, o, text, user) { (o.log = o.log || []).push({ d: TODAY, t: text, u: user }); }
 
@@ -1414,17 +1414,17 @@ var REDUCERS = {
 };
 function applyAction(D, a) { var f = REDUCERS[a.type]; if (f) f(D, a); }
 
- 
+
 if (typeof module !== 'undefined') module.exports = { buildSeed: buildSeed, applyAction: applyAction, porFacturar: porFacturar, cartera: cartera, facturadoMes: facturadoMes, quoteBalance: quoteBalance, quoteUF: quoteUF, itemUF: itemUF, canMove: canMove, conflicts: conflicts, calibWarnings: calibWarnings, diasEsperandoOC: diasEsperandoOC, ufAt: ufAt, ufToClp: ufToClp, iva: iva, dayOf: dayOf, ym: ym, TODAY: TODAY, rutValid: rutValid, rutFmt: rutFmt, piedata: piedata, alerts: alerts, aging: aging, receivables: receivables, monthlySales: monthlySales, sumState: sumState, clp: clp, uf: uf, fd: fd, last12: last12 };
 
- 
- 
+
+
 var SUR_MAP = {"W":238,"H":621,"lon0":-76.2,"lat0":-37.5,"s":58,"k":0.7313537016191706,"regs":[{"r":"IX","d":"M145.4,5.3L147.3,7.4L150.4,7.0L151.3,9.8L157.2,8.4L157.9,14.3L161.1,19.9L164.6,22.1L167.8,22.0L172.7,26.2L173.8,28.9L176.1,29.8L179.6,28.7L183.3,33.6L187.6,30.8L189.5,31.5L191.0,33.9L189.9,37.5L191.1,38.8L190.2,41.2L191.3,43.6L190.5,44.5L193.1,47.2L194.7,42.9L197.1,43.3L198.0,40.8L202.1,39.3L203.0,35.3L204.5,34.0L208.6,35.4L217.0,34.2L220.7,38.9L219.2,43.4L220.7,45.9L221.3,54.0L227.3,60.2L227.8,63.6L224.7,67.7L225.5,69.7L223.8,73.3L216.5,72.8L212.7,76.3L210.5,75.5L208.0,79.6L202.2,82.9L202.0,85.7L203.7,89.7L202.8,95.8L204.7,103.4L203.6,107.3L201.1,108.6L201.6,113.1L200.6,115.6L197.9,117.6L199.2,119.4L200.8,119.3L199.3,124.0L194.7,123.4L194.1,121.4L191.1,119.7L190.8,116.1L188.3,116.5L184.8,114.3L184.0,112.2L181.4,111.4L173.1,116.6L169.1,117.8L166.7,116.6L168.8,114.1L163.6,116.6L159.5,114.5L156.2,114.7L155.5,112.2L150.3,113.7L148.9,112.1L144.7,112.1L144.5,110.5L142.6,111.0L141.8,110.0L140.1,112.1L140.0,109.1L142.8,105.3L141.8,103.7L139.7,103.8L138.0,105.3L134.8,104.3L132.1,109.5L128.9,111.2L125.5,109.6L127.1,108.8L126.2,101.7L122.2,86.3L115.1,67.1L113.7,57.0L115.7,56.5L119.5,52.1L122.2,54.4L122.1,57.0L124.1,57.4L124.2,54.3L122.7,52.9L122.7,50.8L121.3,50.3L121.8,48.9L126.3,44.7L127.2,42.4L129.9,41.5L130.1,39.7L132.4,39.3L132.3,34.5L127.0,31.4L127.9,28.2L130.7,26.6L130.5,21.8L133.7,20.0L134.7,17.8L134.7,12.8L132.7,12.1L131.4,13.2L130.5,11.0L132.3,10.2L132.7,7.1L135.2,7.6L145.4,5.3Z"},{"r":"XIV","d":"M141.6,103.7L142.8,105.3L139.9,109.0L140.1,112.1L141.8,110.1L150.2,113.7L155.5,112.1L156.2,114.6L163.7,116.6L168.7,114.1L166.8,116.6L169.0,117.9L181.2,111.5L188.2,116.6L190.8,116.1L191.8,119.9L190.1,124.6L192.3,126.6L190.4,129.0L192.3,133.9L191.3,135.9L195.4,139.9L191.3,147.0L192.0,151.2L185.6,150.3L186.8,152.9L185.6,154.9L186.8,155.8L185.3,157.6L188.7,162.5L190.1,161.1L191.6,162.0L192.8,166.0L189.2,170.5L187.0,168.7L185.6,169.4L184.1,177.1L182.9,176.9L183.1,178.7L179.3,181.8L175.9,181.6L174.7,183.3L169.7,184.0L166.1,182.4L163.9,184.2L159.6,182.9L152.4,184.4L150.2,181.3L144.9,179.6L140.4,174.5L139.7,170.5L132.5,164.9L129.3,166.0L118.5,164.7L116.4,160.7L110.3,162.5L105.1,158.7L107.9,152.7L105.8,145.4L107.0,143.0L114.0,140.1L115.9,136.3L117.8,137.4L118.0,141.2L118.8,140.3L119.7,141.6L119.7,139.0L123.6,144.1L122.8,141.9L124.8,139.4L126.4,141.4L124.8,137.6L128.4,138.5L130.3,141.0L130.0,138.3L127.6,136.8L127.2,138.7L125.5,136.5L124.5,137.6L124.3,135.9L127.6,132.5L128.8,133.6L127.6,132.3L126.4,134.5L125.0,133.4L125.7,129.4L131.3,127.0L132.2,127.9L132.0,126.8L127.9,127.2L130.8,124.3L128.8,125.4L130.5,122.6L128.8,125.4L128.1,123.9L130.3,121.5L127.6,123.2L128.1,125.9L125.7,125.7L127.2,126.6L126.4,128.8L125.5,127.2L123.1,130.3L124.8,131.0L123.6,136.8L123.3,135.2L121.9,136.5L120.9,133.9L121.6,136.8L118.8,137.6L118.5,127.2L120.7,126.1L125.0,118.3L124.5,113.7L126.7,111.9L125.5,109.7L128.8,111.0L132.0,109.5L134.9,104.4L138.0,105.5L141.6,103.7Z"},{"r":"X","d":"M142.1,231.7L138.2,230.3L133.9,233.2L134.4,235.7L131.5,237.4L134.1,243.9L133.2,244.8L131.5,243.6L130.0,246.8L129.3,243.9L128.4,246.1L130.3,247.2L127.6,248.3L128.8,249.0L125.7,249.4L126.0,247.9L118.5,247.4L120.9,250.3L117.8,248.3L115.4,249.4L103.4,246.1L105.1,245.4L106.3,239.7L107.2,240.1L108.2,237.9L112.3,240.1L111.3,238.8L114.0,238.1L115.4,233.4L120.0,233.4L118.5,232.3L120.9,233.4L121.9,232.1L121.4,231.0L120.9,233.2L118.0,231.7L115.4,232.8L113.2,237.2L110.1,238.1L107.9,237.0L105.8,231.7L107.2,237.9L103.9,235.4L102.2,237.0L101.9,232.3L99.5,229.9L100.5,222.4L96.7,211.5L95.7,202.2L99.8,198.4L98.1,194.9L101.7,186.7L100.5,183.8L105.3,177.1L102.7,171.4L104.1,170.7L103.9,161.6L106.0,158.7L110.3,162.5L116.4,160.7L118.5,164.7L129.3,166.0L132.5,164.9L139.7,170.5L140.4,174.5L144.9,179.6L150.2,181.3L152.4,184.4L159.6,182.9L163.9,184.2L166.1,182.4L174.0,183.5L175.9,181.6L179.3,181.8L183.1,177.8L184.3,179.3L185.6,178.4L179.5,188.2L181.9,194.6L184.1,196.2L184.3,200.6L182.4,200.6L182.2,202.2L185.8,206.6L185.1,211.7L182.9,212.4L185.3,218.8L182.4,217.9L183.4,220.8L181.9,223.7L185.1,228.1L184.3,233.0L185.8,236.3L184.6,235.9L182.9,238.1L188.7,248.5L188.7,250.7L186.8,251.9L187.0,258.7L189.6,263.6L189.9,267.4L181.7,272.0L180.0,269.2L175.9,267.6L175.2,269.6L170.7,269.2L172.6,283.3L176.9,284.7L176.2,287.3L177.6,289.3L175.7,294.0L173.3,296.0L174.0,298.2L170.7,301.3L172.8,303.5L171.1,307.3L173.3,315.3L178.1,321.3L181.0,322.2L181.0,324.8L189.6,330.6L188.4,332.1L189.4,337.2L187.2,336.1L185.1,338.3L182.2,337.7L182.7,341.2L181.0,341.4L181.0,345.4L183.1,345.2L184.6,347.0L182.7,348.5L183.4,350.8L187.7,350.3L188.4,352.8L190.6,353.0L190.8,355.2L194.0,355.2L195.9,356.8L195.2,359.4L192.5,359.9L188.7,364.7L188.2,367.8L190.6,368.5L193.0,373.8L189.4,380.9L187.0,380.3L185.6,376.9L186.3,374.5L184.3,372.9L179.5,372.7L179.1,375.2L176.2,373.4L175.0,374.5L173.5,373.2L174.7,370.9L173.1,369.8L170.4,370.9L169.9,367.8L166.3,367.4L168.0,365.8L165.4,364.3L166.6,363.2L163.9,358.1L157.9,361.6L157.0,365.2L152.2,362.7L145.7,363.6L144.2,361.9L145.7,358.7L144.0,356.1L141.8,361.9L138.5,359.4L133.7,361.9L138.0,355.9L141.1,354.5L140.6,352.5L139.4,354.1L135.8,353.4L133.7,349.9L132.0,346.1L133.7,341.9L133.2,337.7L141.3,332.6L139.4,326.6L141.8,320.6L144.9,320.6L148.8,325.0L143.5,316.2L144.0,315.1L147.3,317.3L147.8,313.9L142.8,309.5L141.8,305.5L142.5,302.0L144.2,301.5L141.8,296.9L143.7,290.7L149.5,291.1L154.8,294.7L157.4,294.4L157.0,292.7L156.7,294.2L151.4,290.7L148.5,284.7L145.7,282.9L144.9,278.9L143.3,279.8L142.5,278.0L145.7,275.1L146.9,275.8L146.9,274.0L153.6,272.0L156.2,275.1L159.1,289.8L161.5,289.3L158.2,278.5L162.5,275.4L159.1,275.8L158.6,272.7L159.4,270.5L163.4,270.9L158.4,269.4L160.1,259.6L157.2,259.2L155.5,263.6L153.4,263.6L152.6,261.4L152.2,263.4L151.4,261.8L149.3,261.2L149.0,262.7L143.7,259.4L144.0,257.6L140.9,256.1L150.7,245.4L153.4,246.3L158.4,245.0L164.6,241.0L166.1,232.3L164.9,231.7L166.6,225.7L164.6,224.4L165.4,227.5L161.8,241.4L154.1,244.5L150.7,243.4L146.9,233.9L146.1,235.2L143.3,231.2L142.1,231.7ZM98.3,248.3L97.1,249.2L99.5,251.2L98.3,252.7L97.6,251.0L96.7,252.5L94.5,250.5L93.5,252.5L99.5,254.3L101.2,252.7L102.2,254.1L107.5,249.4L109.4,251.0L110.8,249.0L115.6,251.2L113.2,253.8L115.9,255.4L113.5,254.7L114.2,256.5L111.8,258.3L113.7,258.1L118.3,265.2L117.3,267.6L115.2,267.4L115.2,270.5L120.4,273.1L120.4,274.9L118.5,276.0L119.7,275.1L121.4,276.5L120.7,280.7L117.3,280.2L117.3,278.9L115.6,280.9L112.7,280.5L107.5,283.3L108.7,286.2L106.7,288.9L111.3,292.0L109.1,291.3L105.3,294.0L102.4,292.0L105.1,287.8L105.1,285.6L103.6,285.8L104.1,288.4L101.7,292.2L103.9,293.1L102.4,296.4L107.7,299.5L106.7,301.3L108.9,301.8L109.9,304.4L115.2,307.1L116.1,312.2L115.2,313.3L114.9,311.1L115.2,312.4L111.5,312.4L109.9,307.5L107.9,310.2L110.1,310.4L110.8,312.6L107.9,310.6L103.9,310.4L109.6,314.2L108.4,315.7L110.6,316.4L109.6,317.7L112.5,317.5L114.2,323.0L111.5,320.8L109.4,322.2L113.7,323.3L115.4,326.6L112.7,324.8L112.7,326.1L108.9,325.9L109.1,327.5L106.0,327.7L104.8,324.4L103.9,330.8L107.7,337.5L101.9,337.2L98.6,335.2L101.9,339.5L102.2,342.8L100.7,342.3L99.8,343.9L96.4,340.6L94.2,339.9L93.0,341.7L92.3,339.2L89.0,341.7L87.3,339.2L80.6,337.9L76.0,334.1L78.6,327.7L80.3,326.8L79.6,323.5L83.7,320.6L82.0,318.6L84.6,317.1L83.7,314.2L86.1,313.5L86.8,310.6L86.1,305.5L88.2,298.4L84.9,290.9L87.3,280.2L86.1,276.5L91.1,269.4L92.1,264.9L90.9,259.2L92.3,258.1L90.9,257.4L93.5,255.4L91.1,249.6L93.3,247.9L95.2,249.2L97.6,247.4L98.3,248.3ZM61.8,349.0L70.0,355.4L63.7,356.3L60.6,358.5L57.7,351.7L61.8,351.9L61.8,349.0Z"},{"r":"XI","d":"M75.0,592.9L76.2,591.4L74.5,590.9L72.1,594.0L76.0,591.6L71.2,595.4L66.4,593.8L68.8,594.3L67.1,593.2L69.7,590.7L66.1,593.4L64.2,592.3L67.1,586.7L69.7,587.2L67.3,588.5L70.9,587.4L67.6,585.0L71.2,581.2L73.6,581.2L74.1,586.3L74.5,581.4L77.0,581.6L78.6,586.1L73.3,590.3L71.2,589.4L71.9,587.2L69.3,588.1L71.4,588.3L70.2,590.3L75.7,590.3L81.3,587.6L82.0,592.1L86.8,594.7L87.3,593.4L90.6,592.9L84.2,592.9L82.5,591.4L82.7,588.1L89.2,589.2L92.3,587.8L85.1,588.1L82.7,586.7L88.7,585.4L94.7,586.1L95.7,584.7L91.8,586.1L89.4,584.1L97.6,579.6L96.2,577.9L97.4,579.4L92.3,580.7L88.5,584.5L85.8,583.6L82.5,585.2L80.6,582.7L81.3,580.7L88.0,579.4L90.9,575.9L87.5,579.2L80.8,580.5L78.6,579.2L77.4,580.1L80.1,580.7L79.4,581.8L75.3,578.7L75.5,577.2L80.3,577.2L84.6,573.6L83.2,574.1L83.7,573.0L79.8,576.7L76.0,576.1L75.5,573.6L74.1,577.9L72.6,575.0L82.2,562.1L83.4,564.1L84.6,563.0L83.2,561.9L85.6,563.4L85.1,571.4L87.3,572.1L85.4,570.3L85.6,567.0L87.0,565.7L88.7,567.2L85.1,561.9L89.0,562.3L89.9,567.7L88.2,568.8L89.9,568.8L91.6,573.0L89.4,562.1L92.3,560.1L93.0,563.9L92.6,560.1L94.5,559.5L96.7,565.0L96.4,563.7L99.1,561.9L96.4,563.4L94.7,559.7L93.0,559.5L97.1,552.8L92.8,559.0L92.6,557.7L89.4,560.8L89.0,559.5L87.3,560.3L87.8,559.2L84.9,556.8L87.8,550.8L90.4,551.2L91.1,553.9L92.8,549.9L96.7,551.2L98.1,548.4L100.0,549.0L99.5,547.7L96.7,551.2L92.6,549.9L94.7,548.8L93.5,547.9L90.6,550.1L85.6,543.3L88.0,540.8L90.6,540.6L85.6,543.0L82.5,539.7L77.9,538.2L84.2,539.0L83.9,536.8L88.5,534.4L91.8,535.3L89.0,533.9L91.6,532.4L83.7,537.1L81.5,534.6L83.4,536.8L81.3,537.5L80.8,535.7L80.6,537.7L79.8,536.4L76.5,537.1L73.3,535.5L73.6,534.4L69.3,534.6L75.3,537.9L68.5,537.9L66.4,541.7L60.4,538.6L62.8,536.2L59.7,539.9L58.0,537.7L52.2,536.2L49.1,529.3L55.8,518.2L53.4,518.9L51.0,524.0L50.0,522.4L49.6,526.2L44.3,530.0L43.1,525.7L42.8,530.0L37.8,530.0L39.0,531.3L37.3,532.2L35.6,529.1L30.3,532.0L29.4,534.8L26.3,533.5L29.1,535.7L26.5,539.9L28.4,538.2L29.9,538.6L28.7,537.5L30.6,534.4L36.3,534.6L36.3,536.2L34.7,534.8L35.4,536.6L33.2,539.5L35.9,537.3L34.9,539.3L37.1,538.2L38.3,540.2L34.2,543.9L37.5,542.4L39.7,543.7L39.0,540.4L40.2,542.4L40.2,545.3L32.3,549.2L29.4,547.7L29.6,545.5L26.5,544.4L26.3,540.8L23.6,539.9L23.1,534.6L24.6,534.4L23.9,532.6L25.3,533.3L23.9,532.2L26.0,532.6L24.1,530.8L25.8,530.4L26.3,526.6L31.5,529.1L30.3,526.0L33.0,526.9L29.6,523.5L32.7,523.7L32.7,522.6L33.9,524.6L34.4,521.7L37.3,521.7L36.1,518.2L39.0,521.1L39.0,519.3L36.6,518.2L38.0,516.2L40.2,517.1L41.6,514.7L43.8,515.1L43.1,517.1L45.0,519.1L43.6,510.7L50.3,514.7L56.3,514.7L46.7,511.8L46.9,509.6L51.0,509.8L47.9,508.9L49.3,506.0L50.8,505.3L57.0,510.4L54.4,506.4L56.3,502.2L59.9,502.7L61.8,506.0L62.1,504.0L66.6,502.9L61.6,503.1L60.6,500.2L61.8,495.8L70.2,495.8L69.0,494.5L68.3,496.0L63.3,494.9L65.2,493.4L64.9,487.4L63.3,490.9L62.1,490.7L63.7,491.4L62.5,493.6L59.2,496.2L57.2,494.9L58.2,497.1L56.0,499.6L50.3,499.6L48.4,496.5L48.6,495.4L53.6,493.8L57.0,494.5L58.9,492.7L56.5,494.0L50.8,493.4L49.3,492.5L51.5,492.5L52.2,490.5L54.6,491.1L52.2,490.3L51.2,492.3L48.4,491.4L49.6,489.8L47.9,489.1L47.6,485.8L50.5,484.9L52.4,488.3L53.2,486.5L54.6,488.3L60.4,490.3L53.4,485.4L57.7,487.4L57.7,485.6L61.6,485.6L60.1,486.3L59.4,483.4L62.8,482.5L64.7,482.9L63.5,487.4L66.6,483.2L69.5,483.6L69.0,485.8L70.2,483.8L71.2,485.4L70.2,483.6L71.9,484.3L72.6,486.7L70.9,488.0L73.8,487.6L72.9,490.7L75.0,488.3L75.5,489.6L73.1,494.3L75.0,496.0L76.7,490.3L79.6,491.6L74.1,484.9L74.3,483.6L77.4,485.4L74.8,481.6L76.0,482.7L78.4,481.4L79.4,482.7L78.9,481.2L81.3,482.1L82.0,485.8L82.0,483.4L84.4,482.3L88.7,481.8L90.6,484.0L90.2,482.1L90.9,484.9L82.5,487.4L89.0,487.2L89.7,488.5L86.3,489.8L91.8,487.8L93.0,491.4L83.0,494.9L80.3,493.6L83.0,495.4L90.9,493.8L90.9,499.1L88.0,501.1L79.1,500.0L80.6,501.6L87.5,501.8L91.1,500.0L92.8,498.5L91.4,498.7L91.4,494.0L93.0,492.3L93.3,494.3L95.7,494.9L94.0,501.6L81.0,507.6L76.2,504.9L75.0,501.8L74.3,504.2L80.8,508.2L93.3,503.6L91.6,506.7L93.0,506.4L93.5,508.9L93.8,506.4L95.7,506.0L96.4,509.3L94.5,508.0L94.2,509.3L100.5,513.3L95.9,506.0L93.8,506.2L95.5,501.3L99.3,500.9L101.2,504.7L104.8,506.4L103.4,514.2L99.1,519.3L100.0,523.5L98.3,521.3L97.1,522.4L95.0,528.2L97.1,524.2L99.1,527.3L101.5,526.4L103.1,521.5L105.1,521.3L107.9,524.4L110.6,522.0L107.9,524.2L106.0,523.5L103.4,520.4L105.1,517.1L103.6,516.2L105.8,516.6L111.5,510.4L117.8,511.3L119.2,514.4L122.1,513.3L125.7,517.8L123.1,513.8L119.2,514.2L117.8,510.2L113.0,510.2L112.0,508.7L115.2,502.0L117.3,502.0L116.1,500.5L119.2,495.6L124.3,495.1L120.9,494.9L121.9,494.3L127.4,492.9L119.2,493.8L122.4,487.2L126.2,486.5L129.1,483.2L132.5,485.8L135.3,486.0L129.1,482.5L125.7,486.3L120.0,486.7L113.7,484.3L113.2,482.9L120.0,475.4L126.7,473.6L125.7,474.3L127.6,475.0L130.3,472.7L124.0,472.5L125.7,469.0L124.0,469.4L115.9,478.1L111.8,480.3L114.9,462.1L119.0,458.5L119.2,463.4L119.5,457.4L121.9,455.2L122.8,459.0L121.9,455.0L127.4,451.9L131.3,457.9L136.1,461.2L141.1,462.8L142.3,461.6L142.8,463.0L145.2,458.5L143.5,457.0L138.9,459.4L135.3,457.9L126.9,448.8L124.3,449.2L121.9,452.1L114.7,449.2L114.2,446.6L116.1,447.0L117.1,450.1L117.6,445.9L123.1,446.1L121.4,444.6L124.0,443.7L122.1,440.8L124.3,439.0L121.4,440.4L120.4,438.8L120.7,432.4L126.4,432.8L130.5,431.0L131.7,432.2L146.6,420.4L147.8,420.2L149.5,422.6L149.3,421.5L152.9,420.8L155.0,417.3L161.3,415.1L155.0,417.3L152.9,420.8L150.7,422.2L149.3,421.3L149.5,422.6L147.8,421.1L149.3,419.3L147.8,415.5L150.0,413.1L150.5,408.2L153.4,406.2L158.6,409.5L152.9,405.3L153.6,403.8L152.4,404.4L152.6,399.3L154.6,396.0L150.7,400.9L149.8,406.4L147.8,406.0L146.6,403.8L148.3,402.9L144.0,400.2L145.9,399.1L139.4,398.4L140.4,394.7L142.5,394.0L139.4,395.6L133.7,392.7L132.9,390.5L132.0,392.9L127.9,391.3L128.6,389.4L130.5,388.5L131.5,390.5L131.7,387.8L134.4,387.4L131.7,387.6L132.0,386.2L131.0,387.8L132.0,384.0L127.4,388.9L126.2,387.4L125.5,388.5L124.3,387.8L124.3,385.8L125.5,386.5L124.0,384.0L128.1,385.8L126.7,382.9L127.9,380.0L130.3,383.1L132.2,382.3L129.8,378.0L131.5,375.4L132.7,378.7L131.0,374.5L134.4,372.1L133.4,369.8L135.8,370.1L133.9,368.1L135.8,367.8L136.5,363.4L138.7,368.9L137.7,366.3L139.2,366.7L141.1,364.7L143.0,366.7L148.3,367.8L143.5,365.8L143.5,357.0L142.5,363.6L139.2,363.2L138.7,364.7L138.2,362.5L133.9,361.9L134.6,360.7L138.5,359.4L141.8,361.9L144.0,356.1L145.7,358.7L144.2,361.9L145.7,363.6L152.2,362.7L157.0,365.2L157.9,361.6L163.9,358.1L166.6,363.2L165.4,364.3L168.0,365.8L166.3,367.2L169.9,367.8L170.4,370.9L173.1,369.8L174.7,370.9L173.5,373.2L175.0,374.5L176.2,373.4L179.8,374.9L179.5,372.7L186.3,374.5L185.8,377.6L189.4,381.1L188.0,383.1L184.6,383.6L187.5,389.6L185.3,392.5L187.2,396.2L184.8,397.3L186.0,401.3L190.4,399.1L192.3,400.7L204.1,399.3L205.7,401.5L210.3,401.3L215.1,404.4L213.7,406.0L216.8,407.8L216.5,411.1L212.0,411.3L210.5,414.2L212.5,416.9L212.0,420.6L208.1,424.2L203.8,422.8L200.7,419.7L192.5,422.6L187.2,420.6L184.3,423.5L175.5,421.1L176.9,423.7L175.2,426.4L176.4,429.3L179.1,429.5L183.4,432.6L186.0,430.4L187.5,431.7L188.7,430.8L189.2,432.6L196.8,433.7L196.8,436.8L199.2,439.3L198.3,441.0L202.8,444.1L206.9,451.9L201.6,456.3L201.9,457.9L198.3,457.7L197.8,460.1L200.7,463.6L196.8,465.4L191.6,464.8L188.2,467.2L189.9,468.5L186.8,473.6L187.7,475.4L186.5,476.7L189.2,481.6L188.0,484.0L192.8,486.3L194.4,491.6L190.4,498.2L181.7,501.1L184.1,504.2L187.5,504.5L189.6,508.9L188.4,513.1L192.3,523.7L193.2,532.6L185.3,539.3L180.0,540.4L180.0,549.5L183.1,551.7L180.0,555.5L184.1,558.6L182.7,563.4L183.9,564.3L177.4,562.6L178.3,568.1L176.2,570.8L172.6,570.1L169.7,575.2L167.8,574.5L163.7,577.4L165.8,580.7L164.9,585.6L160.3,589.4L159.4,594.3L156.0,594.0L158.2,598.0L155.8,605.4L160.1,607.1L159.4,612.7L163.0,613.1L165.1,617.1L164.4,621.5L168.5,627.8L166.3,630.0L162.0,629.3L163.4,631.5L161.0,633.1L162.2,635.1L159.4,638.8L153.1,637.5L155.8,655.3L151.0,659.2L149.0,659.2L144.5,665.2L138.0,663.9L135.6,670.8L129.6,679.2L94.0,649.7L92.3,650.8L86.6,648.8L83.0,650.6L82.2,648.6L85.8,646.2L83.2,648.2L82.7,645.3L82.0,647.7L79.6,647.7L80.3,645.5L78.2,643.1L83.4,638.8L85.8,640.2L83.7,638.4L87.0,636.0L97.6,644.6L97.1,641.5L93.3,638.8L94.2,634.0L102.9,632.2L94.5,632.6L89.0,629.1L84.6,629.5L87.0,627.3L97.1,626.9L89.2,626.6L83.7,628.2L85.4,625.5L82.0,622.4L82.5,620.2L81.8,621.3L77.7,619.8L73.3,614.0L77.4,612.2L75.5,612.2L78.2,609.1L76.5,609.1L73.3,613.6L74.5,611.8L70.7,614.2L67.8,612.2L67.6,608.9L72.6,604.9L81.0,608.9L84.6,618.0L84.2,623.8L85.1,619.3L87.5,622.7L90.9,620.0L87.0,622.0L82.2,608.9L84.2,608.5L84.9,610.2L84.6,608.7L87.0,608.0L88.5,613.3L87.3,608.0L90.2,609.3L88.7,607.8L90.4,607.1L94.2,607.6L94.0,609.6L92.6,609.1L94.0,610.5L94.5,609.3L97.1,611.3L101.0,610.2L100.3,615.3L101.9,612.0L105.5,610.5L104.1,617.6L104.1,615.3L106.7,614.0L112.5,616.9L113.0,619.6L110.6,623.5L113.0,620.0L114.0,623.1L116.8,623.3L114.9,621.3L117.3,618.7L124.3,623.1L128.6,622.4L130.0,618.4L132.2,618.9L131.0,614.7L130.3,614.0L131.0,617.8L128.1,622.4L121.6,622.0L126.0,617.6L126.2,609.8L125.2,616.4L122.4,619.1L116.6,616.2L112.3,610.7L115.6,607.6L110.6,608.9L110.1,600.9L114.4,602.3L114.4,604.7L118.3,607.1L128.1,606.5L135.8,611.1L128.4,606.5L123.6,605.1L117.6,605.8L115.4,604.2L116.8,599.8L115.4,600.9L113.2,597.2L111.5,597.8L106.7,594.9L106.7,589.2L110.8,586.7L107.0,587.2L108.4,582.3L105.3,582.1L105.5,583.2L108.9,583.0L107.0,584.5L107.7,587.8L104.6,590.9L105.5,595.6L98.3,599.1L93.5,597.8L93.0,594.5L87.0,596.3L83.0,594.3L80.1,596.0L77.9,594.5L82.5,594.7L80.1,593.2L75.3,594.0L73.1,596.0L71.9,595.6L75.0,592.9ZM136.8,398.0L140.1,402.9L136.5,410.4L141.3,401.8L145.2,402.9L149.0,408.2L144.0,414.4L139.9,413.5L137.3,410.9L137.3,413.5L144.5,415.7L143.3,419.5L137.7,422.8L133.9,427.9L126.7,431.3L124.5,431.0L119.2,424.4L121.9,424.6L124.0,422.8L128.8,424.2L124.5,422.2L124.5,420.2L120.4,423.3L119.2,421.1L120.9,419.5L117.6,419.5L116.6,414.0L119.2,410.0L119.0,411.8L120.9,410.9L120.7,413.7L122.6,412.0L126.9,413.7L124.0,408.4L129.8,410.9L130.8,410.0L125.2,406.0L125.2,402.2L128.8,400.2L131.5,403.5L130.8,401.1L132.7,401.1L135.6,405.8L134.1,401.1L131.5,399.8L136.8,398.0ZM37.5,608.9L39.5,611.1L36.6,612.9L38.5,612.9L37.3,617.8L40.2,612.9L40.9,614.5L38.0,618.7L39.0,616.7L39.0,617.8L42.1,616.4L40.7,622.9L42.4,620.9L41.9,623.3L43.1,622.7L44.3,624.9L42.4,626.6L44.5,625.8L44.8,628.4L47.2,630.6L44.3,634.0L47.6,631.3L50.0,636.4L48.4,635.1L46.7,639.1L48.8,636.4L50.5,639.7L50.5,643.3L43.6,649.0L41.9,645.7L46.4,643.5L41.6,645.1L41.4,643.7L44.0,641.7L41.2,642.8L40.9,639.3L43.1,637.7L41.2,638.8L39.9,636.2L43.8,632.0L42.4,631.3L41.4,632.9L39.7,632.0L40.7,630.9L39.2,631.5L41.9,627.1L39.7,628.0L38.7,631.1L35.6,630.9L33.0,633.1L29.6,630.9L31.8,628.6L37.5,628.0L36.1,628.0L38.3,624.2L35.6,627.5L37.5,621.1L35.4,627.3L32.5,628.0L34.2,626.6L32.7,627.1L33.7,622.7L36.3,619.3L31.8,623.1L30.1,621.5L31.8,619.6L29.9,619.8L28.4,614.2L31.3,611.6L31.1,613.3L32.3,611.3L33.0,612.7L33.2,610.9L33.9,613.6L34.9,611.6L33.2,616.0L37.5,608.9ZM64.0,615.8L66.4,618.9L64.5,620.0L65.9,621.5L64.9,624.2L66.6,621.5L66.6,625.1L70.2,628.9L70.0,632.6L68.5,631.7L65.9,632.9L69.7,635.7L69.3,640.2L70.7,642.0L69.7,642.8L70.9,642.4L73.3,645.3L72.6,641.7L74.8,643.1L74.1,647.9L70.2,649.0L68.5,647.1L65.9,647.1L64.7,644.6L62.8,645.7L55.8,644.8L55.6,641.1L54.8,644.2L52.7,642.0L52.2,636.6L57.5,631.7L58.4,632.9L60.9,630.9L60.9,638.4L61.8,635.5L63.3,640.6L65.4,636.0L64.9,633.3L62.3,632.0L60.9,626.4L63.7,621.3L64.0,615.8ZM101.5,434.1L106.7,441.5L107.2,445.2L105.1,446.1L107.0,446.3L105.1,448.6L106.5,451.7L104.6,451.0L103.6,452.6L101.5,448.8L94.2,449.9L93.0,447.2L94.2,446.3L100.7,447.0L92.8,446.8L90.4,445.2L91.6,442.8L88.0,444.6L87.0,437.9L87.0,444.4L84.2,444.8L84.6,440.4L83.4,439.5L85.8,436.8L91.8,437.7L101.5,434.1ZM43.8,612.9L47.9,613.6L46.7,615.1L49.3,614.5L53.2,615.8L48.8,613.6L51.7,613.8L56.0,617.1L53.4,618.2L57.7,618.2L56.0,622.0L54.1,620.4L56.0,622.4L58.2,620.4L55.1,624.0L62.1,618.9L62.1,621.3L60.1,620.9L61.1,622.9L59.7,622.4L57.5,626.0L60.6,622.9L59.2,624.2L60.4,624.7L60.4,630.2L58.2,631.1L58.4,628.9L52.7,635.1L48.8,628.2L50.5,627.5L47.9,628.2L46.2,624.2L48.8,622.9L47.2,623.1L49.1,620.7L46.4,623.1L45.5,622.2L46.9,621.1L44.8,621.8L46.2,619.6L44.3,620.0L47.9,617.8L44.5,619.6L44.0,618.0L46.2,617.1L44.0,618.0L44.5,615.6L43.6,616.4L41.9,613.3L43.8,612.9ZM89.0,411.3L92.8,411.8L93.0,413.3L93.5,411.8L96.4,412.4L100.0,417.5L94.5,418.2L95.2,415.1L94.0,418.8L90.4,421.3L83.2,423.7L78.9,422.0L78.4,418.4L88.7,419.3L85.6,419.5L81.5,417.3L77.0,418.0L76.2,412.9L81.3,413.5L80.8,411.8L89.0,411.3ZM91.8,601.6L94.7,599.1L92.8,597.8L99.5,601.4L101.7,599.8L104.1,600.9L102.9,604.9L97.9,605.4L99.1,602.7L95.0,605.8L89.4,604.7L82.2,606.9L78.9,603.4L79.8,604.5L73.3,602.5L75.3,600.9L78.6,602.7L75.5,600.5L79.4,597.8L86.6,602.5L80.1,597.6L83.2,596.0L93.8,599.4L87.3,602.3L90.4,601.1L91.1,604.9L91.8,601.6ZM37.8,637.1L39.9,633.3L39.9,638.0L37.3,639.3L40.4,638.8L40.9,643.1L39.7,641.5L39.7,643.3L31.3,648.6L27.0,646.4L28.2,644.8L33.5,645.5L32.5,645.3L37.1,641.5L32.3,644.8L30.1,644.4L37.3,639.3L30.1,644.2L26.5,643.5L25.5,635.1L27.2,635.5L28.7,633.3L30.8,636.2L35.9,632.6L36.3,635.3L36.3,633.3L38.5,632.4L37.8,636.2L36.3,636.6L37.8,637.1ZM113.2,484.9L122.1,487.2L117.6,496.5L110.1,505.8L111.5,506.4L111.3,508.0L107.2,512.0L108.2,505.8L109.9,505.8L108.7,491.6L112.0,489.8L110.6,488.5L113.2,484.9ZM76.7,461.0L82.2,463.4L78.4,465.2L82.5,463.9L84.4,467.4L78.2,467.9L84.6,468.3L85.8,471.4L84.6,475.2L79.4,474.3L80.1,475.4L78.6,474.1L79.8,475.8L75.5,475.2L81.0,477.0L77.0,477.8L78.9,478.5L77.9,479.8L74.3,480.5L72.6,477.4L74.5,477.6L73.6,476.1L75.3,475.0L72.9,470.3L75.0,470.5L73.8,466.8L76.7,461.0ZM107.2,460.3L111.5,461.2L112.7,463.0L110.6,469.9L112.0,472.5L107.2,470.3L111.1,474.7L109.1,479.6L106.5,475.6L102.2,473.8L102.4,471.0L101.2,472.5L107.2,460.3ZM87.5,427.1L95.2,428.8L97.9,433.0L92.8,434.6L91.4,432.2L91.8,433.5L89.7,432.4L92.3,434.8L85.4,434.8L82.0,437.3L77.7,436.1L77.0,434.4L87.5,427.1ZM51.7,601.4L53.9,608.0L61.1,610.2L58.2,613.8L49.6,610.9L58.0,614.9L57.0,616.2L59.7,614.9L58.2,618.2L51.0,612.7L46.9,612.9L49.1,610.5L48.6,608.9L52.0,609.8L49.1,608.5L50.0,607.6L54.1,609.8L52.2,608.0L47.6,607.8L48.6,608.9L41.6,610.7L43.3,608.7L47.6,607.8L47.2,606.0L42.4,608.0L44.0,605.8L48.6,605.1L50.3,602.9L51.5,604.5L51.7,601.4ZM103.4,455.7L96.4,456.3L98.1,455.2L94.0,456.8L89.2,453.0L89.7,456.3L87.8,454.1L88.7,453.2L86.6,449.9L88.2,448.1L87.0,448.1L92.3,446.8L94.0,450.3L101.7,449.5L103.4,455.7ZM106.7,407.8L109.9,409.3L108.9,410.6L106.7,409.1L110.1,412.2L110.8,411.1L110.8,413.1L105.3,419.3L109.4,416.0L111.8,418.0L104.1,420.6L98.3,411.3L100.7,411.3L102.2,415.3L101.7,409.5L106.7,407.8Z"}]};
 
- 
- 
 
- 
+
+
+
 function sha1(bytes) {
   var ml = bytes.length * 8, w = new Array(80), H = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
   var l = ((bytes.length + 9 + 63) >> 6) << 6, m = new Uint8Array(l); m.set(bytes); m[bytes.length] = 0x80;
@@ -1460,11 +1460,11 @@ function totp(secretB32, timeMs, step) {
 }
 function totpVerify(secret, code) { var now = Date.now(); for (var w = -1; w <= 1; w++) if (totp(secret, now + w * 30000) === code) return true; return false; }
 function totpRemaining() { return 30 - Math.floor(Date.now() / 1000) % 30; }
- 
+
 function userSecret(u) { var src = 'LITORAL-' + u.id + '-' + u.email; var h = sha1(new TextEncoder().encode(src)); var s = ''; for (var i = 0; i < 16; i++) s += B32[h[i] & 31]; return s; }
 function otpauthURI(u) { return 'otpauth://totp/' + encodeURIComponent("Clevr Operaciones:" + u.email) + '?secret=' + userSecret(u) + '&issuer=' + encodeURIComponent("Clevr Operaciones") + '&digits=6&period=30'; }
 
- 
+
 var QR = (function () {
   var ECC_CW = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26];
   var NUM_BLOCKS = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16];
@@ -1482,13 +1482,13 @@ var QR = (function () {
     var capBits = dataCW(v) * 8; app(0, Math.min(4, capBits - bb.length)); app(0, (8 - bb.length % 8) % 8);
     for (var pad = 0xEC; bb.length < capBits; pad ^= 0xEC ^ 0x11) app(pad, 8);
     var data = []; for (var i = 0; i < bb.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bb[i + j]; data.push(b); }
-     
+
     var nb = NUM_BLOCKS[v], ec = ECC_CW[v], raw = Math.floor(rawModules(v) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
     var blocks = [], div = rsDivisor(ec);
     for (i = 0, k = 0; i < nb; i++) { var dl = shortLen - ec + (i < nShort ? 0 : 1); var dat = data.slice(k, k + dl); k += dl; var e = rsRem(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(e)); }
     var k;
     var res = []; for (i = 0; i < blocks[0].length; i++) blocks.forEach(function (blk, j) { if (i !== shortLen - ec || j >= nShort) res.push(blk[i]); });
-     
+
     var size = v * 4 + 17, M = [], F = [];
     for (i = 0; i < size; i++) { M.push(new Array(size).fill(false)); F.push(new Array(size).fill(false)); }
     function set(x, y, d) { M[y][x] = d; F[y][x] = true; }
@@ -1497,7 +1497,7 @@ var QR = (function () {
     finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
     var ap = alignPos(v); ap.forEach(function (ax, ii) { ap.forEach(function (ay, jj) { if ((ii === 0 && jj === 0) || (ii === 0 && jj === ap.length - 1) || (ii === ap.length - 1 && jj === 0)) return; for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }); });
     function drawFormat(mask) {
-      var data = (0 << 3) | mask;  
+      var data = (0 << 3) | mask;
       var rem = data; for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537); var bits = ((data << 10) | rem) ^ 0x5412;
       for (i = 0; i <= 5; i++) set(8, i, ((bits >>> i) & 1) !== 0);
       set(8, 7, ((bits >>> 6) & 1) !== 0); set(8, 8, ((bits >>> 7) & 1) !== 0); set(7, 8, ((bits >>> 8) & 1) !== 0);
@@ -1508,10 +1508,10 @@ var QR = (function () {
     }
     function drawVersion() { if (v < 7) return; var rem = v; for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25); var bits = v << 12 | rem; for (i = 0; i < 18; i++) { var bt = ((bits >>> i) & 1) !== 0, a = size - 11 + i % 3, b2 = Math.floor(i / 3); set(a, b2, bt); set(b2, a, bt); } }
     drawFormat(0); drawVersion();
-     
+
     var bi = 0;
     for (var right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (var vert = 0; vert < size; vert++) for (var jj = 0; jj < 2; jj++) { var x = right - jj, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert; if (!F[y][x] && bi < res.length * 8) { M[y][x] = ((res[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; } } }
-     
+
     for (var yy = 0; yy < size; yy++) for (var xx = 0; xx < size; xx++) if (!F[yy][xx] && (xx + yy) % 2 === 0) M[yy][xx] = !M[yy][xx];
     drawFormat(0);
     return { size: size, m: M };
@@ -1526,9 +1526,9 @@ var QR = (function () {
 
 if (typeof module !== 'undefined') module.exports = { totp: totp, sha1: sha1, hmacSha1: hmacSha1, base32Decode: base32Decode, QR: QR };
 
- 
- 
-var D;  
+
+
+var D;
 var LS_ACT = 'la_demo_actions_v1', LS_UI = 'la_demo_ui_v1', LS_SES = 'la_demo_session_v1';
 var S = { user: null, role: "Sofía Costa", emp: 'ALL', excl: true, coll: false, route: { parts: [], q: {} }, tbl: {}, ui: {}, login: { step: 'cred', uid: 'U02', showPhone: true, setup: false } };
 var ACTIONS_LOG = [];
@@ -1557,7 +1557,7 @@ function dispatch(a, msg) {
 }
 function resetDemo() { try { localStorage.removeItem(LS_ACT); } catch (e) { } ACTIONS_LOG = []; D = buildSeed(); S.tbl = {}; S.ui = {}; toast('Demo reiniciada al estado inicial'); pres.broadcast({ t: 'data' }); render(); }
 
- 
+
 function parseRoute() {
   var h = location.hash.replace(/^#\/?/, ''); var qi = h.indexOf('?'); var path = qi >= 0 ? h.slice(0, qi) : h; var qs = qi >= 0 ? h.slice(qi + 1) : '';
   var q = {}; qs.split('&').filter(Boolean).forEach(function (p) { var kv = p.split('='); q[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || ''); });
@@ -1566,7 +1566,7 @@ function parseRoute() {
 function go(h) { if (location.hash === h) { parseRoute(); render(); } else location.hash = h; }
 function setQ(k, v) { var q = Object.assign({}, S.route.q); if (v == null || v === '') delete q[k]; else q[k] = v; var s = Object.keys(q).map(function (x) { return encodeURIComponent(x) + '=' + encodeURIComponent(q[x]); }).join('&'); history.replaceState(null, '', '#/' + S.route.parts.join('/') + (s ? '?' + s : '')); S.route.q = q; render(); }
 
- 
+
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 var IC = {
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', file: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
@@ -1607,13 +1607,13 @@ function ph(title, sub, acts, crumb) { return (crumb ? '<div class="crumb">' + c
 function sw(on, a, extra) { return '<button class="switch ' + (on ? 'on' : '') + '" role="switch" aria-checked="' + !!on + '" data-a="' + a + '" ' + (extra || '') + '></button>'; }
 function ufclp(u, d) { return '<b>' + uf(u) + '</b><span class="sm">' + clp(ufToClp(u, d == null ? TODAY : d)) + '</span>'; }
 
- 
+
 function toast(msg, err) { var el = document.createElement('div'); el.className = 'toast' + (err ? ' err' : ''); el.innerHTML = ic(err ? 'alert' : 'ok', 17) + '<span>' + msg + '</span>'; document.getElementById('toasts').appendChild(el); setTimeout(function () { el.style.transition = 'opacity .3s'; el.style.opacity = 0; setTimeout(function () { el.remove(); }, 300); }, 3200); }
 function modal(html, cls, keep) { var m = document.getElementById('modal'); var prev = keep && m.querySelector('.md-b') ? m.querySelector('.md-b').scrollTop : null; var cur = m.querySelector('.md'); if (cur && (keep || cur.dataset.same === html.slice(0, 60))) { cur.className = 'md ' + (cls || ''); cur.style.animation = 'none'; cur.innerHTML = html; if (prev != null && cur.querySelector('.md-b')) cur.querySelector('.md-b').scrollTop = prev; return; } m.innerHTML = '<div class="ov" data-a="ov-close"><div class="md ' + (cls || '') + '" role="dialog" aria-modal="true">' + html + '</div></div>'; if (prev != null) { m.querySelector('.md-b').scrollTop = prev; return; } var f = m.querySelector('input:not([type=hidden]),select,textarea,button.btn-p'); if (f) setTimeout(function () { f.focus(); }, 30); }
 function closeModal() { document.getElementById('modal').innerHTML = ''; }
 function mdHead(t, sub) { return '<div class="md-h"><div><h3>' + t + '</h3>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div><button class="icon-btn" style="margin-left:auto" data-a="ov-close" aria-label="Cerrar">' + ic('close', 15) + '</button></div>'; }
 
- 
+
 function table(id, cols, rows, opts) {
   opts = opts || {};
   var st = S.tbl[id] = S.tbl[id] || { sort: opts.sort || null, dir: opts.dir || -1, page: 0, q: '' };
@@ -1632,7 +1632,7 @@ function table(id, cols, rows, opts) {
 }
 function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
- 
+
 function donut(rows, opts) {
   opts = opts || {}; var size = opts.size || 210, r = size / 2, ir = r * 0.6, tot = rows.reduce(function (s, x) { return s + x.v; }, 0), a0 = -Math.PI / 2, out = '';
   rows.forEach(function (x) {
@@ -1666,7 +1666,7 @@ function hbars(rows, opts) {
 }
 function stackProg(parts, cls) { var tot = parts.reduce(function (s, p) { return s + p.v; }, 0) || 1; return '<div class="prog ' + (cls || '') + '">' + parts.map(function (p) { return '<span title="' + esc(p.name || '') + '" style="width:' + (p.v / tot * 100) + '%;background:' + p.color + '"></span>'; }).join('') + '</div>'; }
 
- 
+
 var XLSX_LITE = (function () {
   var crcT = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
   function crc(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
@@ -1706,7 +1706,7 @@ var XLSX_LITE = (function () {
   return { download: function (filename, sheets) { var b = book(sheets); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); } };
 })();
 
- 
+
 var LOGIN_USERS = ['U02', 'U03', 'U01'];
 var totpTimer = null;
 function loginView() {
@@ -1776,7 +1776,7 @@ var LOGIN_ACTIONS = {
   'lg-fill': function () { var u = D.users.find(function (x) { return x.id === S.login.uid; }); var c = totp(userSecret(u)); var ins = [].slice.call(document.querySelectorAll('[data-otp]')); c.split('').forEach(function (ch, i) { setTimeout(function () { ins[i].value = ch; if (i === 5) doVerify(); }, 85 * i); }); }
 };
 
- 
+
 var NAV = [
   ['Gestión', [['', 'home', 'Inicio'], ['clientes', 'users', 'Clientes y sitios'], ['cotizaciones', 'file', 'Cotizaciones'], ['ot', 'ot', 'Órdenes de trabajo'], ['recursos', 'cal', 'Recursos y programación'], ['ordenes-compra', 'check', 'Órdenes de compra'], ['facturacion', 'bill', 'Facturación'], ['trazabilidad', 'link', 'Trazabilidad']]],
   ['Análisis', [['reportes', 'report', 'Reportes'], ['cierre', 'target', 'Cierre del mes'], ['asistente', 'bot', 'Asistente IA']]],
@@ -1801,7 +1801,7 @@ function shell(inner) {
   return '<div class="app ' + (S.coll ? 'coll' : '') + '">' + sb + '<div class="main">' + tb + '<main class="content" id="main">' + inner + "</main><footer class=\"foot\">Demo con datos ficticios · Clevr<span>·</span><span>Gestión de OT Clevr Operaciones</span></footer></div></div>";
 }
 
- 
+
 var VIEWS = {};
 var AFTER = [];
 function render() {
@@ -1820,7 +1820,7 @@ function render() {
 }
 var ROLE_HOME = { Gerencia: '#/', Operaciones: '#/ot?vista=kanban', Laboratorio: '#/ot?vista=tabla&st=en_ejecucion&rol=lab', 'Consultoría': '#/ot?vista=tabla&rol=cons', 'Administración': '#/facturacion?tab=esperando' };
 
- 
+
 var ACT = {};
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-a],[data-go],[data-ts],[data-tp]');
@@ -1864,7 +1864,7 @@ document.addEventListener('keydown', function (e) {
   else if (pres.on && (e.key === 'ArrowLeft' || e.key === 'PageUp')) { pres.step(-1); }
 });
 
- 
+
 var CMD = { sel: 0, items: [] };
 function openCmd() { var c = document.getElementById('cmd'); c.innerHTML = '<div class="cmd" data-a="cmd-close"><div class="cmd-b"><input data-cmd placeholder="Busca &quot;10406&quot;, &quot;OT 10480&quot;, &quot;factura 417&quot;, una OC o un cliente…" aria-label="Buscar"><div class="cmd-r" id="cmd-r"></div></div></div>'; var i = c.querySelector('input'); i.focus(); cmdRender(''); i.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { CMD.sel = Math.min(CMD.items.length - 1, CMD.sel + 1); paintCmd(); e.preventDefault(); } if (e.key === 'ArrowUp') { CMD.sel = Math.max(0, CMD.sel - 1); paintCmd(); e.preventDefault(); } if (e.key === 'Enter' && CMD.items[CMD.sel]) { closeCmd(); go(CMD.items[CMD.sel].go); } }); }
 function closeCmd() { document.getElementById('cmd').innerHTML = ''; }
@@ -1892,7 +1892,7 @@ function searchAll(qraw, limit) {
 function cmdRender(q) { CMD.items = searchAll(q); CMD.sel = 0; paintCmd(); }
 function paintCmd() { var r = document.getElementById('cmd-r'); if (!r) return; r.innerHTML = CMD.items.length ? CMD.items.map(function (it, i) { return '<div class="cmd-i ' + (i === CMD.sel ? 'on' : '') + '" data-a="cmd-go" data-go="' + it.go + '"><span class="ic">' + ic(it.ic, 15) + '</span><div><b class="b" style="font-weight:600">' + esc(it.t) + '</b><div class="muted small">' + esc(it.s) + '</div></div><span class="k">↵</span></div>'; }).join('') : '<div class="empty">Sin resultados</div>'; }
 
- 
+
 var GUION = [
   { t: 'Inicio: la torta de OT', go: '#/?home=1', spot: 'pie', min: '2 min',
     said: "Ejemplo de proceso para explorar en esta demostración.",
@@ -1994,10 +1994,10 @@ function presenterView() {
     '<div class="lst">' + GUION.map(function (x, j) { return '<div class="' + (j === i ? 'on' : '') + '" data-a="pres-remote" data-i="' + j + '"><b>' + (j + 1) + '.</b> ' + x.t + ' <span style="float:right;color:#9AA6B8">' + x.min + '</span></div>'; }).join('') + '</div></div></div>';
 }
 
- 
- 
 
- 
+
+
+
 VIEWS[''] = function () {
   var sc = S.emp, k = CUR_YM;
   var act = D.ots.filter(function (o) { return inScope(o.emp) && ['por_aprobar', 'por_ejecutar', 'en_ejecucion', 'esperando_oc', 'lista_facturar'].indexOf(o.st) >= 0 || (inScope(o.emp) && D.st[o.st] && D.st[o.st].custom); });
@@ -2041,7 +2041,7 @@ ACT['pie-amt'] = function (d) { S.ui.pieAmt = d.v === '1'; S._keepScroll = true;
 ACT['pie-all'] = function (d) { S.ui.pieAll = d.v === '1'; S._keepScroll = true; render(); };
 ACT.excl = function () { S.excl = !S.excl; saveUI(); S._keepScroll = true; render(); };
 
- 
+
 function quoteState(q) { var m = { borrador: ['Borrador', ''], enviada: ['Enviada', 'b'], aceptada: ['Aceptada', 'k'], rechazada: ['Rechazada', 'c'], vencida: ['Vencida', ''] }[q.estado]; return '<span class="tag ' + m[1] + '">' + m[0] + '</span>'; }
 function validez(q) { if (q.estado !== 'enviada' && q.estado !== 'borrador') return '<span class="muted">—</span>'; var r = q.fecha + q.validez - TODAY; return r < 0 ? '<span class="tag c">Vencida</span>' : r <= 5 ? '<span class="tag w">Vence en ' + r + ' d</span>' : '<span class="muted">' + r + ' días</span>'; }
 VIEWS.cotizaciones = function () {
@@ -2149,7 +2149,7 @@ ACT['nq-pick-ok'] = function () { var q = parseFloat((document.getElementById('n
 ACT['nq-del'] = function (d) { S.ui.nq.items.splice(+d.i, 1); nqModal(); };
 ACT['nq-save'] = function () { var nq = S.ui.nq; if (!nq.items.length) { toast('Agrega al menos un ítem', true); return; } var num = D.custom.nextQuote; closeModal(); dispatch({ type: 'createQuote', cl: nq.cl, items: nqPrice(nq.items) }, 'Cotización ' + num + ' creada y enviada'); go('#/cotizaciones/' + num); };
 
- 
+
 function otFilter() {
   var q = S.route.q;
   return D.ots.filter(function (o) {
@@ -2247,7 +2247,7 @@ function bindKanban() {
   });
 }
 
- 
+
 var MS_USER = { por_ejecutar: "Valentina Ríos", lista_facturar: "Isabel Navarro", facturada: "Josefa Díaz", anulada: "Valentina Ríos" };
 function msUser(o, k) { var l = (o.log || []).filter(function (x) { return x.t.indexOf(D.st[k] ? D.st[k].name : '@@') >= 0; }).pop(); if (l) return l.u; if (k === 'por_aprobar') return o.vend; if (k === 'en_ejecucion' || k === 'esperando_oc') return D.res[o.enc].name; return MS_USER[k] || 'Sistema'; }
 function lifeline(o) {
@@ -2390,10 +2390,10 @@ function otHistory(o) {
   return '<div class="card"><div class="cb">' + ev.map(function (e) { return '<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line2)"><span style="width:10px;height:10px;border-radius:50%;background:' + e.c + ';flex:none"></span><span class="small muted" style="width:86px">' + fd(e.d) + '</span><b class="b" style="font-weight:500;flex:1">' + esc(e.t) + (e.live ? ' <span class="tag o">hoy, en vivo</span>' : '') + '</b><span class="small muted">' + esc(e.u) + '</span></div>'; }).join('') + '</div></div>';
 }
 
- 
- 
 
- 
+
+
+
 VIEWS.recursos = function () {
   var q = S.route.q, mode = q.modo || 'semana', type = q.tipo || 'all';
   var anchor = q.d ? +q.d : TODAY; var w0 = anchor - weekday(anchor);
@@ -2429,7 +2429,7 @@ VIEWS.recursos = function () {
     });
     cal += '</div>';
   }
-   
+
   var wk = []; for (var j = 0; j < 7; j++) wk.push(w0 + j);
   var load = D.people.filter(function (p) { return p.area === 'Operaciones'; }).map(function (p) { var n = uniq(D.assign.filter(function (a) { return a.res === p.id && a.d >= wk[0] && a.d <= wk[6]; }).map(function (a) { return a.ot; })).length; return { label: p.name + ' <span class="muted xs">' + p.spec + '</span>', v: n, color: n > 10 ? 'var(--warn)' : 'var(--navy)' }; }).sort(function (a, b) { return b.v - a.v; });
   var areas = ['IX', 'X', 'XI'].map(function (rg) { var n = uniq(D.assign.filter(function (a) { return a.d >= wk[0] && a.d <= wk[6] && D.ot[a.ot] && D.site[D.ot[a.ot].site].region === rg; }).map(function (a) { return a.ot; })).length; return { label: 'Región ' + rg, v: n, color: 'var(--teal)' }; });
@@ -2448,7 +2448,7 @@ function bindCalDrag() {
   });
 }
 
- 
+
 VIEWS.facturacion = function () {
   var tab = S.route.q.tab || 'vincular';
   var esp = D.ots.filter(function (o) { return inScope(o.emp) && o.st === 'esperando_oc'; }).sort(function (a, b) { return a.ms.esperando_oc - b.ms.esperando_oc; });
@@ -2510,7 +2510,7 @@ function billIssued(inv) {
 INPUTS.pago = function (v) { S.tbl.inv && (S.tbl.inv.page = 0); go('#/facturacion?tab=emitidas' + (v ? '&pago=' + v : '')); };
 ACT['inv-xls'] = function () { var rows = D.invoices.filter(function (x) { return inScope(x.emp); }); XLSX_LITE.download('Facturas_' + empLabel().replace(/\s/g, '_') + '.xlsx', [{ name: 'Facturas', rows: [['Empresa', 'Folio', 'Fecha', 'Cliente', 'RUT', 'Glosa', 'OT', 'OC', 'UF', 'Valor UF', 'Neto', 'IVA', 'Total', 'Vencimiento', 'Estado pago', 'Entre empresas']].concat(rows.map(function (x) { return [COMPANIES[x.emp].name, x.folio, fd(x.fecha), clName(x.cl), D.cli[x.cl].rut, x.glosa, x.ots.join(', '), x.ocRef || '', x.ufTotal, x.ufValor, x.neto, x.iva, x.total, fd(x.vence), invStatus(x), x.interco ? 'Sí' : 'No']; })) }]); toast('Excel exportado: ' + rows.length + ' facturas'); };
 
- 
+
 ACT['oc-reg'] = function (d) {
   var o = D.ot[+d.n]; var c = D.cli[o.cl];
   modal(mdHead('Registrar OC · OT ' + o.num, esc(clName(o.cl)) + ' · ' + esc(siteName(o.site)) + ' · ' + uf(o.uf)) + '<div class="md-b"><div class="grid g2"><div class="field"><label>N° de OC</label><input class="input" id="oc-num" value="' + (4500000 + o.num * 7 % 99991) + '"></div><div class="field"><label>Fecha</label><input class="input" type="date" id="oc-fecha" value="' + iso(TODAY) + '"></div><div class="field"><label>Monto (UF)</label><input class="input" id="oc-uf" value="' + dec2(o.uf) + '"></div><div class="field"><label>Adjunto</label><div class="pdfcard" style="cursor:default"><span class="ic">PDF</span><span class="small">OC_cliente_' + o.num + '.pdf</span></div></div></div><div class="small muted">Portal de OC del cliente: ' + esc(c.portalOC) + '. Al registrar la OC, la OT pasa a <b>Lista para facturar</b>.</div></div><div class="md-f"><button class="btn" data-a="ov-close">Cancelar</button><button class="btn btn-p" data-a="oc-save" data-n="' + o.num + '">Registrar OC</button></div>', 'sm');
@@ -2528,7 +2528,7 @@ ACT['bill-send'] = function (d) {
 };
 ACT['bill-ok'] = function (d) { closeModal(); S._keepScroll = true; dispatch({ type: 'sendToBilling', ot: +d.n }, 'OT ' + d.n + ' enviada a facturación. Emite la factura en el sistema actual y vincúlala aquí.'); };
 
- 
+
 function bulkBuild() {
   var first = S.route.q.ot ? +S.route.q.ot : null;
   var cands = D.ots.filter(function (o) { return o.st === 'lista_facturar' && inScope(o.emp) && !o.unlinkedTarget; })
@@ -2587,7 +2587,7 @@ function bulkStart(fl, sample) {
   var rows = res.rows, files = fl && fl.length ? Array.prototype.map.call(fl, function (f) { return f.name; }) : null;
   if (files && files.length === 1 && /\.(csv|xlsx?|txt)$/i.test(files[0])) files = null, sample = 'csv';
   if (files) {
-     
+
     var ok = rows.filter(function (r) { return r.st === 'ok'; }), rev = rows.filter(function (r) { return r.st === 'rev'; }), dup = rows.filter(function (r) { return r.st === 'dup'; });
     var n = files.length, pick = [];
     if (n >= 3) pick = rev.concat(dup); else if (n === 2) pick = rev.slice(0, 1);
@@ -2644,7 +2644,7 @@ ACT['ai-link-inv'] = function (d) {
   modal(mdHead('Vincular factura ' + invLabel(x), 'La glosa no trae número de OT · sugerencia de la IA') + '<div class="md-b">' + aiResult(o, { inv: x.id }) + '</div>', 'lg');
 };
 
- 
+
 function resolveTrace(qraw) {
   var q = String(qraw || '').trim(); if (!q) return null;
   var m;
@@ -2701,10 +2701,10 @@ function quoteTree(q, hlOT) {
   return '<div class="card p" data-spot="tree"><div class="row mb"><h3>Árbol de la cotización ' + q.num + '</h3><span class="muted small">' + esc(clName(q.cl)) + ' · ' + uf(b.total) + ' · facturado ' + uf(b.facturado) + ' · saldo ' + uf(b.saldo) + '</span><div class="sp"></div><a class="btn btn-sm" href="#/cotizaciones/' + q.num + '">Abrir cotización</a></div>' + (ots.length ? ots.map(function (o) { return '<div style="margin-bottom:10px;' + (o.num === hlOT ? 'outline:2px solid var(--orange-l);outline-offset:4px;border-radius:12px' : '') + '">' + chainView(o, true) + '</div>'; }).join('') : '<div class="empty">La cotización no tiene OT generadas.</div>') + '</div>';
 }
 
- 
- 
 
- 
+
+
+
 function salesLines() {
   var out = [];
   D.invoices.forEach(function (x) {
@@ -2758,7 +2758,7 @@ function buildReport(id) {
     return { cols: ['Encargado', 'OT finalizadas', 'UF finalizadas', 'En ejecución hoy', 'Atrasadas'], types: ['t', 'n', 'uf', 'n', 'n'], rows: rows8, chart: hbars(rows8.map(function (r) { return { label: esc(r[0]), v: r[2] }; }), { fmt: uf }), total: true };
   }
 }
- 
+
 var RC = { main: '#3F4E65', hl: "#E8622C", soft: '#C9CFD8', ok: '#2E9E6B', warn: '#D99A1E', ser: '#E07A3A', crit: '#D64545' };
 function mShort(n) { var a = Math.abs(n); if (a >= 1e9) return (n / 1e9).toFixed(1).replace('.', ',') + ' mil M'; if (a >= 1e6) return Math.round(n / 1e6) + ' M'; if (a >= 1e3) return Math.round(n / 1e3) + ' mil'; return sep(n); }
 function rHero(items) { return '<div class="rhero">' + items.map(function (x) { return '<div><div class="v' + (x[2] ? ' ' + x[2] : '') + '">' + x[1] + '</div><div class="l">' + x[0] + '</div></div>'; }).join('') + '</div>'; }
@@ -2851,7 +2851,7 @@ INPUTS.repf = function (v, d) { setQ(d.k, d.k === 'per' && v === '12' ? null : v
 ACT.rep = function (d) { var q = Object.assign({}, S.route.q, { r: d.v }); go('#/reportes?' + Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&')); };
 ACT['rep-xls'] = function () { var id = S.route.q.r || 'ventas-mes', meta = REPORTS.find(function (r) { return r[0] === id; }), R = buildReport(id); XLSX_LITE.download('Reporte_' + id + '_' + empLabel().replace(/\s/g, '_') + '.xlsx', [{ name: meta[1], rows: [R.cols].concat(R.rows.map(function (r) { return r.map(function (v, i) { return R.types[i] === '%' && v != null ? Math.round(v * 1000) / 10 : v; }); })) }]); toast('Reporte "' + meta[1] + '" exportado a Excel'); };
 
- 
+
 function closing(k) {
   var end = ymStart(ymAdd(k, 1)) - 1, ufEnd = ufAt(end);
   var r = { k: k, end: end, ufEnd: ufEnd, fact: {}, prov: {}, cart: {}, cxc: {}, prev: {} };
@@ -2904,8 +2904,8 @@ ACT['cierre-xls'] = function (d) {
   XLSX_LITE.download('Cierre_' + ymLabel(k).replace(' ', '_') + "_Litoral_Clevr Laboratorio.xlsx", sheets); toast('Paquete de cierre listo');
 };
 
- 
- 
+
+
 var LLM_ENABLED = false;
 var SUGGESTED = ['¿Cuántas OT tengo por ejecutar esta semana?', '¿Cuánto tengo por facturar, por empresa?', '¿Qué OT están terminadas hace más de 30 días sin OC?', '¿Dónde está la cotización 10406?', '¿Qué embarcaciones y equipos están ocupados la próxima semana?', '¿Cuánto facturamos en noviembre comparado con octubre?', '¿Qué clientes nos deben más?'];
 function answer(question) {
@@ -2968,7 +2968,7 @@ function askQ(text) {
   }, 650);
 }
 
- 
+
 VIEWS.configuracion = function () {
   var tab = S.route.q.tab || 'estados';
   var tabs = [['estados', 'Estados de OT'], ['servicios', 'Catálogo de servicios'], ['recursos', 'Recursos'], ['usuarios', 'Usuarios y roles'], ['empresas', 'Empresas']];
@@ -3010,7 +3010,7 @@ function cfgCompanies() {
   return '<div class="grid g2">' + ['LA', 'LL'].map(function (e) { var c = COMPANIES[e]; var sv = D.services.filter(function (s) { return s.emp === e; }); return '<div class="card"><div class="ch"><span style="width:12px;height:12px;border-radius:3px;background:' + c.color + '"></span><h3>' + c.name + '</h3><div class="r">' + empChip(e) + '</div></div><div class="cb"><div class="xfield"><span>RUT</span><b>' + c.rut + '</b><span>Giro</span><b>' + c.giro + '</b><span>Rol</span><b>' + c.role + '</b></div><div class="small b mt">Servicios que presta (' + sv.length + ')</div><div class="row wrap mt8" style="gap:6px">' + sv.map(function (s) { return '<span class="tag">' + esc(s.short) + '</span>'; }).join('') + '</div></div></div>'; }).join('') + "</div><div class=\"card p mt small\">Regla de negocio: Clevr Operaciones cotiza y Clevr Laboratorio factura los servicios de laboratorio. El consolidado suma ambas empresas y permite excluir las transacciones entre ellas.</div>";
 }
 
- 
+
 VIEWS['hoja-de-ruta'] = function () {
   var hoy = [
     ['users', 'Dos empresas, un mismo negocio', "Elena Rivera emite las cotizaciones y Clevr Laboratorio SpA emite las facturas. Atienden segmentos distintos, pero en la práctica es la misma operación."],
@@ -3061,10 +3061,10 @@ VIEWS['hoja-de-ruta'] = function () {
   return ph('Hoja de ruta', 'Lo que nos contaron, lo que pidieron y cómo funciona la plataforma.') + sec1 + sec2 + sec3 + sec4;
 };
 
- 
- 
 
- 
+
+
+
 function nextStep(o) {
   var m = {
     por_aprobar: ['Aprobar la OT', 'La OT se creó desde la cotización ' + o.q + '. Operaciones la revisa y la aprueba para programarla.', '<button class="btn btn-p btn-sm" data-a="ot-move" data-n="' + o.num + '" data-to="por_ejecutar">Aprobar OT</button>'],
@@ -3078,7 +3078,7 @@ function nextStep(o) {
   return '<div class="nextstep mb ' + (o.st === 'facturada' ? 'done' : '') + '"><span class="ns-ic">' + ic(o.st === 'facturada' ? 'ok' : 'chevR', 16) + '</span><div style="flex:1"><div class="xs ns-k">' + (o.st === 'facturada' ? 'Listo' : 'Próximo paso') + '</div><b class="b">' + m[0] + '</b><div class="small">' + m[1] + '</div></div><div class="row" style="gap:6px">' + m[2] + '</div></div>';
 }
 
- 
+
 VIEWS.clientes = function () {
   if (S.route.parts[1]) return clientDetail(S.route.parts[1]);
   var rc = receivables(D, S.emp).byClient;
@@ -3113,11 +3113,11 @@ function clientDetail(id) {
     '<div class="card"><div class="ch"><h3>Últimas OT</h3><div class="r"><a class="btn btn-sm" href="#/ot?vista=tabla&cl=' + id + '">Ver todas</a></div></div><div class="tw"><table class="t"><thead><tr><th>OT</th><th>Sitio</th><th>Servicio</th><th>Estado</th><th class="r">UF</th></tr></thead><tbody>' + ots.slice(0, 8).map(function (o) { return '<tr class="click" data-go="#/ot/' + o.num + '"><td><b class="b">' + o.num + '</b></td><td>' + esc(siteName(o.site)) + '</td><td>' + esc(svcShort(o.svc)) + '</td><td>' + stChip(o.st) + '</td><td class="r">' + uf(o.uf) + '</td></tr>'; }).join('') + (ots.length ? '' : '<tr><td colspan="5"><div class="empty">Sin OT todavía. Crea una cotización para este cliente.</div></td></tr>') + '</tbody></table></div></div></div></div>';
 }
 
- 
+
 function fld(label, inner, extra) { return '<div class="field" ' + (extra || '') + '><label>' + label + '</label>' + inner + '</div>'; }
 function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
 
- 
+
 ACT['cl-new'] = function (d) {
   S.ui.clBack = d && d.back;
   modal(mdHead('Nuevo cliente', 'Queda disponible al instante para cotizar, crear sitios y registrar OC') + '<div class="md-b"><div class="grid g2">' +
@@ -3140,7 +3140,7 @@ ACT['cl-save'] = function () {
   if (S.ui.clBack === 'nq') { ACT['q-new']({ cl: id }); } else { go('#/clientes/' + id); setTimeout(function () { ACT['site-new']({ cl: id }); }, 250); }
 };
 
- 
+
 ACT['site-new'] = function (d) {
   var cl = (d && d.cl) || (S.ui.nq && S.ui.nq.cl) || D.clients[0].id; S.ui.siteBack = d && d.back;
   var reg = (D.cli[cl].regions || ['X'])[0];
@@ -3166,7 +3166,7 @@ ACT['site-save'] = function () {
   else go('#/clientes/' + cl);
 };
 
- 
+
 ACT['ot-new'] = function () {
   var pend = D.quotes.filter(function (q) { if (q.estado !== 'aceptada' || !inScope(q.emp)) return false; var have = (D.otsByQuote[q.num] || []).map(function (o) { return o.item; }); return q.items.some(function (it, i) { return have.indexOf(i) < 0; }); }).sort(function (a, b) { return b.fechaEstado - a.fechaEstado; });
   var env = D.quotes.filter(function (q) { return q.estado === 'enviada' && inScope(q.emp); }).sort(function (a, b) { return a.fecha - b.fecha; }).slice(0, 5);
@@ -3176,7 +3176,7 @@ ACT['ot-new'] = function () {
     '<div class="small muted mt">¿Trabajo sin cotización? Crea primero una cotización rápida: <button class="lg-link" data-a="q-new">Nueva cotización</button></div></div>', 'lg');
 };
 
- 
+
 ACT['oc-new'] = function (d) {
   var cands = function (cl) { return D.ots.filter(function (o) { return o.cl === cl && !o.oc && inScope(o.emp) && ['por_aprobar', 'por_ejecutar', 'en_ejecucion', 'esperando_oc'].indexOf(o.st) >= 0; }).sort(function (a, b) { return (b.st === 'esperando_oc') - (a.st === 'esperando_oc') || a.num - b.num; }); };
   var clients = D.clients.filter(function (c) { return cands(c.id).length; }).sort(function (a, b) { return cands(b.id).filter(function (o) { return o.st === 'esperando_oc'; }).length - cands(a.id).filter(function (o) { return o.st === 'esperando_oc'; }).length || (a.name < b.name ? -1 : 1); });
@@ -3205,7 +3205,7 @@ ACT['ocn-save'] = function () {
   S.ui.ocn = null;
 };
 
- 
+
 ACT['inv-new'] = function (d) {
   var cands = function (emp, cl) { return D.ots.filter(function (o) { return o.st === 'lista_facturar' && o.emp === emp && (!cl || o.cl === cl) && !o.unlinkedTarget; }); };
   var st = S.ui.invn = (d && d.keep && S.ui.invn) || { emp: S.emp === 'LL' ? 'LL' : 'LA', cl: null, sel: {} };
@@ -3232,13 +3232,13 @@ ACT['invn-save'] = function () {
   S.ui.invn = null; go('#/trazabilidad?q=' + st.emp + '-' + folio);
 };
 
- 
+
 ACT['user-new'] = function () {
   modal(mdHead('Nuevo usuario', 'Recibe un correo para configurar su contraseña y su autenticador (2FA)') + '<div class="md-b"><div class="grid g2">' + fld('Nombre', '<input class="input" id="un-name" value="Paula Mansilla">') + fld('Correo', "<input class=\"input\" id=\"un-mail\" value=\"equipo.014@example.com\">") + fld('Área', '<select class="sel" id="un-area"><option>Operaciones</option><option>Laboratorio</option><option>Consultoría</option><option>Administración</option><option>Comercial</option></select>') + fld('Rol (qué ve)', '<select class="sel" id="un-role">' + ROLES.map(function (r) { return '<option>' + r + '</option>'; }).join('') + '</select>') + '</div></div><div class="md-f"><button class="btn" data-a="ov-close">Cancelar</button><button class="btn btn-p" data-a="user-save">' + ic('check', 14) + 'Crear usuario</button></div>', 'sm');
 };
 ACT['user-save'] = function () { var name = v('un-name'), mail = v('un-mail').toLowerCase(); if (!name || mail.indexOf('@') < 0) { toast('Completa nombre y correo', true); return; } if (D.users.some(function (u) { return u.email === mail; })) { toast('Ese correo ya existe', true); return; } closeModal(); S._keepScroll = true; dispatch({ type: 'addUser', u: { id: 'UN' + D.users.length, name: name, email: mail, area: v('un-area'), role: v('un-role'), title: v('un-area'), nuevo: true } }, 'Usuario ' + name + ' creado · puede entrar con su correo y autenticador'); };
 
- 
+
 VIEWS['ordenes-compra'] = function () {
   var f = S.route.q.est || '';
   function stOf(oc) { var ots = oc.ots.map(function (n) { return D.ot[n]; }).filter(Boolean); if (ots.every(function (o) { return o.st === 'facturada'; })) return 'facturada'; if (ots.some(function (o) { return o.st === 'lista_facturar'; })) return 'lista'; return 'curso'; }
@@ -3261,17 +3261,17 @@ VIEWS['ordenes-compra'] = function () {
 };
 INPUTS.ocest = function (val) { if (S.tbl.ocs) S.tbl.ocs.page = 0; go('#/ordenes-compra' + (val ? '?est=' + val : '')); };
 
- 
- 
 
- 
+
+
+
 IC.cart = '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5l2-8H6"/>';
 IC.ledger = '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18M12 8h5M12 12h5M12 16h3"/>';
 IC.pin = '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>';
 IC.pay = '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>';
 IC.sign = '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 17c1.5-2 2.5-2 3 0s1.5 2 3 0 2-1 3 0"/>';
 
- 
+
 NAV = [
   ['Módulo 1 · Gestión de OT', [['', 'home', 'Inicio'], ['clientes', 'users', 'Clientes y sitios'], ['cotizaciones', 'file', 'Cotizaciones'], ['ot', 'ot', 'Órdenes de trabajo'], ['mapa', 'pin', 'Mapa de OT'], ['recursos', 'cal', 'Recursos y programación'], ['ordenes-compra', 'check', 'Órdenes de compra'], ['facturacion', 'bill', 'Facturación'], ['trazabilidad', 'link', 'Trazabilidad']]],
   ['Módulo 2 · Contabilidad', [['compras', 'cart', 'Compras'], ['contabilidad', 'ledger', 'Contabilidad']]],
@@ -3283,17 +3283,17 @@ ROLE_STAR.Administración = ['facturacion', 'compras', 'contabilidad', 'liquidac
 ROLE_STAR.Gerencia = ['', 'mapa', 'cierre', 'contabilidad'];
 ROLE_STAR.Operaciones = ['ot', 'mapa', 'recursos', 'asistencia'];
 
- 
+
 var _buildSeedOT = buildSeed;
 buildSeed = function () { var d = _buildSeedOT(); geoSites(d); d.erp = buildERP(d); return d; };
 
- 
+
 var COMUNA_LL = {
   Villarrica: [-39.28, -72.23], 'Pucón': [-39.27, -71.98], Curarrehue: [-39.36, -71.59], Melipeuco: [-38.85, -71.69], Cunco: [-38.93, -72.03], 'Curacautín': [-38.44, -71.89], Lonquimay: [-38.45, -71.37], 'Vilcún': [-38.67, -72.23],
   'Puerto Montt': [-41.55, -72.98], Calbuco: [-41.77, -73.13], 'Hualaihué': [-42.0, -72.6], 'Cochamó': [-41.55, -72.35], 'Quellón': [-43.12, -73.62], Chonchi: [-42.62, -73.72], Castro: [-42.48, -73.7], Dalcahue: [-42.38, -73.6], 'Puerto Varas': [-41.32, -72.9], Llanquihue: [-41.26, -72.95], Puyehue: [-40.68, -72.55], Quemchi: [-42.14, -73.45],
   'Aysén': [-45.35, -72.9], Cisnes: [-44.72, -72.85], Guaitecas: [-43.9, -73.65], Coyhaique: [-45.57, -72.07], 'Río Ibáñez': [-46.29, -71.93]
 };
- 
+
 var GEO_CES = {
   Huito: [-41.765, -73.115, 'Calbuco'], Caicaén: [-41.805, -73.165, 'Calbuco'], Pargua: [-41.805, -73.43, 'Calbuco'], Ilque: [-41.655, -73.03, 'Puerto Montt'],
   Quillaipe: [-41.575, -72.79, 'Puerto Montt'], Metri: [-41.625, -72.745, 'Puerto Montt'], Lenca: [-41.66, -72.705, 'Puerto Montt'], Chaicas: [-41.69, -72.655, 'Cochamó'],
@@ -3324,7 +3324,7 @@ function geoSites(d) {
       var pool = s.type === 'Lago' ? GEO_POOL[(zone === 'XI' ? 'X' : zone) + '|Lago'] : GEO_POOL[zone + '|Tierra'];
       a = pool[h % pool.length];
     }
-     
+
     var j = s.type === 'CES' ? 0.012 : 0.018;
     s.lat = round4(a[0] + ((h % 97) / 97 - 0.5) * j); s.lon = round4(a[1] + ((Math.floor(h / 97) % 89) / 89 - 0.5) * j * 1.4);
     s.comuna = a[2];
@@ -3364,14 +3364,14 @@ function siteMapSVG(list, sel) {
   g += M.regs.map(function (R) { var n = regN[R.r] || 0; return '<path d="' + R.d + '" fill="' + (n ? '#FFFFFF' : '#F4F4F1') + '" stroke="#9AA6B5" stroke-width="0.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"><title>Región de ' + REG_NM[R.r] + ' · ' + n + ' OT</title></path>'; }).join('');
   if (z === 'sur') [['IX', -38.35, -71.2], ['XIV', -39.95, -72.15], ['X', -41.05, -72.05], ['XI', -46.75, -71.55]].forEach(function (l) { var p = mapXY(l[1], l[2]); g += '<text x="' + p[0].toFixed(0) + '" y="' + p[1].toFixed(0) + '" font-size="8.5" font-weight="700" letter-spacing=".8" fill="#8793A3" text-anchor="middle">' + REG_NM[l[0]].toUpperCase() + '</text>'; });
   [['Temuco', -38.74, -72.6], ['Villarrica', -39.28, -72.23], ['Puerto Montt', -41.47, -72.94], ['Castro', -42.48, -73.76], ['Quellón', -43.12, -73.62], ['Puerto Aysén', -45.4, -72.69], ['Coyhaique', -45.57, -72.07]].forEach(function (c) { if (z === 'sur' && (c[0] === 'Villarrica' || c[0] === 'Quellón' || c[0] === 'Puerto Aysén')) return; var p = mapXY(c[1], c[2]); g += '<rect x="' + (p[0] - 2.2 / f).toFixed(2) + '" y="' + (p[1] - 2.2 / f).toFixed(2) + '" width="' + u(4.4) + '" height="' + u(4.4) + '" fill="#5B697D"/><text x="' + (p[0] + 5 / f).toFixed(2) + '" y="' + (p[1] - 4 / f).toFixed(2) + '" font-size="' + u(8) + '" fill="#5B697D" paint-order="stroke" stroke="#fff" stroke-width="' + u(2.5) + '">' + c[0] + '</text>'; });
-   
+
   var order = ['por_aprobar', 'por_ejecutar', 'esperando_oc', 'lista_facturar', 'facturada', 'en_ejecucion'], cl = [], thr = (z === 'sur' ? 9 : 11) / f;
   Object.keys(bySite).forEach(function (sid) {
     var s = D.site[sid], p = mapXY(s.lat, s.lon);
     var c = cl.find(function (c) { return Math.hypot(c.x - p[0], c.y - p[1]) < thr; });
     if (c) { c.ids.push(sid); c.x = (c.x * (c.ids.length - 1) + p[0]) / c.ids.length; c.y = (c.y * (c.ids.length - 1) + p[1]) / c.ids.length; } else cl.push({ x: p[0], y: p[1], ids: [sid] });
   });
-   
+
   var rad = function (c) { return (c.ids.length === 1 ? (z === 'sur' ? 5 : 6.5) : Math.min(13, 7.5 + c.ids.length * 0.7) + 3) / f; };
   for (var guard = 0; guard < 40; guard++) {
     var merged = false;
@@ -3425,7 +3425,7 @@ VIEWS.mapa = function () {
     '<div class="mapgrid"><div class="card" data-spot="geomap"><div class="cb"><div class="row wrap" style="gap:0"><div class="seg mb" style="flex-wrap:wrap">' + Object.keys(MAP_Z).map(function (k) { return '<button class="' + ((S.route.q.z || 'sur') === k ? 'on' : '') + '" data-a="map-z" data-v="' + k + '">' + MAP_Z[k][0] + '</button>'; }).join('') + '</div>' + (window.L ? '<div class="seg mb" style="margin-left:8px">' + [['map', 'Mapa'], ['sat', 'Satélite']].map(function (b) { return '<button class="' + ((S.ui.mapBase || 'map') === b[0] ? 'on' : '') + '" data-a="map-base" data-v="' + b[0] + '">' + b[1] + '</button>'; }).join('') + '</div></div><div id="lmap" class="lmap"></div>' : '</div>' + siteMapSVG(list, sel) + '<div class="small muted mt8">Sin internet se muestra el mapa simplificado.</div>') + '<div class="legend small mt8">' + legend + '</div></div></div><div>' + right + '</div></div>';
 };
 
- 
+
 var LMAP = null;
 window.__leafletReady = function () { if (typeof S !== 'undefined' && S.user && S.route.parts[0] === 'mapa') render(); };
 if (window.L) setTimeout(window.__leafletReady, 0);
@@ -3460,7 +3460,7 @@ function initLMap(list, sel) {
       var n = c.ids.length;
       if (n === 1) { dot(c.ids[0], [D.site[c.ids[0]].lat, D.site[c.ids[0]].lon]); return; }
       if (zm >= 8) {
-         
+
         var R = 13 + n * 2.2, center = map.layerPointToLatLng(c.p);
         c.ids.forEach(function (sid, i) {
           var ang = -Math.PI / 2 + i * 2 * Math.PI / n, ll = map.layerPointToLatLng(L.point(c.p.x + R * Math.cos(ang), c.p.y + R * Math.sin(ang)));
@@ -3470,7 +3470,7 @@ function initLMap(list, sel) {
         L.circleMarker(center, { radius: 2.5, color: "#3F4E65", weight: 0, fillColor: "#3F4E65", fillOpacity: .7, interactive: false }).addTo(layer);
         return;
       }
-       
+
       var cnt = {}; c.ids.forEach(function (sid) { var col = colorOf(sid); cnt[col] = (cnt[col] || 0) + 1; });
       var acc = 0, stops = Object.keys(cnt).map(function (col) { var a0 = acc; acc += cnt[col] / n * 360; return col + ' ' + a0.toFixed(1) + 'deg ' + acc.toFixed(1) + 'deg'; }).join(',');
       var sz = Math.min(46, 30 + n), ll = c.ids.map(function (id) { return [D.site[id].lat, D.site[id].lon]; });
@@ -3488,7 +3488,7 @@ ACT['map-f'] = function (d) { var q = Object.assign({}, S.route.q, { f: d.v }); 
 INPUTS['map-svc'] = function (v) { setQ('svc', v); };
 ACT['map-import'] = function () { toast('En la versión real se carga el shape / KMZ de Subpesca y cada sitio toma sus coordenadas por código de centro'); };
 
- 
+
 var IMM = 539000, UTM = 69800, RET_HON = 0.1525;
 var PROVEEDORES = [
   ['PV01', 'Combustibles del Sur Ltda.', 76412330, 'Combustible', '5.1.05 Combustibles'],
@@ -3529,7 +3529,7 @@ function buildERP(d) {
   CATALOGO.forEach(function (c) { E.cat[c[0]] = { id: c[0], name: c[1], unit: c[2], prov: c[3], price: c[4] }; });
   var act = d.ots.filter(function (o) { return o.st === 'por_ejecutar' || o.st === 'en_ejecucion'; }).sort(function (a, b) { return a.start - b.start; });
   var ops = d.people.filter(function (p) { return p.area === 'Operaciones'; }), lab = d.people.filter(function (p) { return p.area === 'Laboratorio'; });
-   
+
   var reqDefs = [
     [ops[4], ['I01', 4, 'I02', 3, 'I06', 2], 'pendiente', 0], [lab[2], ['I04', 2, 'I05', 6], 'pendiente', 1], [ops[1], ['I13', 2, 'I08', 300], 'pendiente', 1],
     [ops[6], ['I09', 4, 'I10', 3], 'pendiente', 2], [ops[10], ['I14', 2], 'pendiente', 3], [lab[0], ['I11', 1], 'oc', 5],
@@ -3542,14 +3542,14 @@ function buildERP(d) {
     E.reqs.push(q);
     if (x[2] === 'oc' || x[2] === 'recibido') { var ocn = mkOC(E, q, null, TODAY - x[3] + 1); ocn.estado = x[2] === 'recibido' ? 'facturada' : 'emitida'; }
   });
-   
+
   for (var k = 0; k < 9; k++) {
     var it = pk(CATALOGO), o2 = act[(k * 5 + 2) % act.length], qty = it[2] === 'litro' ? r(150, 400) : it[2] === 'día' || it[2] === 'noche' ? r(2, 6) : r(1, 6);
     var oc = { num: E.nextOC++, fecha: TODAY - r(14, 40), prov: it[3], ot: o2.num, req: null, items: [{ it: it[0], qty: qty, price: it[4] }], estado: k < 6 ? 'facturada' : 'recibida' };
     oc.neto = oc.items.reduce(function (s, x) { return s + x.qty * x.price; }, 0); E.ocs.push(oc);
   }
   E.ocs.sort(function (a, b) { return b.num - a.num; });
-   
+
   var fol = 18240;
   for (var n = 0; n < 46; n++) {
     var p = PROVEEDORES[n % 7 === 0 ? 5 : n % 5 === 0 ? 8 : r(0, 11)], emp = p[3].indexOf('aborator') >= 0 || p[0] === 'PV03' || p[0] === 'PV04' || p[0] === 'PV10' ? 'LL' : 'LA';
@@ -3559,11 +3559,11 @@ function buildERP(d) {
     if (ocm) ocm.fc = f.id;
     E.fc.push(f);
   }
-   
+
   [['Ricardo Saavedra', 'Buzo comercial externo · OT en Aysén', 1450000], ['Paulina Leiva', 'Análisis GIS de batimetría', 980000], ['Martín Gallegos', 'Muestreador de apoyo (temporada alta)', 720000], ['Josefina Arancibia', 'Revisión técnica de informes ambientales', 650000], ['Diego Henríquez', 'Soporte de ecosonda y ROV', 540000], ['Valeria Cofré', 'Traducción de informes ASC', 380000]].forEach(function (h, i) {
     E.hon.push({ id: 'BH' + (412 + i), name: h[0], rut: rutFmt(12000000 + Math.floor(R() * 9000000)), concepto: h[1], bruto: h[2], ret: Math.round(h[2] * RET_HON), fecha: TODAY - 2 - i * 3, emp: i === 3 || i === 5 ? 'LL' : 'LA' });
   });
-   
+
   var people = d.people.filter(function (p) { return p.id !== 'P20'; }).map(function (p) { return { id: p.id, name: p.name, area: p.area, spec: p.spec, region: p.region }; });
   people.push({ id: 'P23', name: 'Pamela Vargas', area: 'Laboratorio', spec: 'Técnica de laboratorio', region: null });
   people.push({ id: 'P24', name: 'Rosa Mansilla', area: 'Administración', spec: 'Contadora', region: null });
@@ -3591,7 +3591,7 @@ function reqNeto(q) { return q.items.reduce(function (s, x) { return s + x.qty *
 function provName(id) { return D.erp.prov[id] ? D.erp.prov[id].name : '—'; }
 function empName(id) { var e = D.erp.emps.find(function (x) { return x.id === id; }); if (e) return e.name; return D.res[id] ? D.res[id].name : id; }
 
- 
+
 REDUCERS.erpReqNew = function (D, a) { var E = D.erp; E.reqs.unshift({ id: E.nextReq++, fecha: TODAY, por: a.por, area: a.area, ot: a.ot || null, items: a.items, estado: 'pendiente', urg: a.urg || 'Normal', nota: a.nota || '', nuevo: true }); };
 REDUCERS.erpReqToOC = function (D, a) { var E = D.erp, q = E.reqs.find(function (x) { return x.id === a.id; }); if (!q || q.estado !== 'pendiente') return; var oc = mkOC(E, q, a.prov); if (a.prices) oc.items.forEach(function (x, i) { if (a.prices[i]) x.price = a.prices[i]; }); oc.neto = oc.items.reduce(function (s, x) { return s + x.qty * x.price; }, 0); oc.nuevo = true; q.estado = 'oc'; };
 REDUCERS.erpReqReject = function (D, a) { var q = D.erp.reqs.find(function (x) { return x.id === a.id; }); if (q && q.estado === 'pendiente') q.estado = 'rechazado'; };
@@ -3609,13 +3609,13 @@ REDUCERS.erpSyncSII = function (D, a) {
 REDUCERS.erpPostAll = function (D, a) { D.erp.fc.forEach(function (f) { if (f.estado === 'por_contabilizar') f.estado = 'contabilizada'; }); };
 REDUCERS.erpPayClose = function (D, a) { D.erp.payClosed[a.k] = true; };
 
- 
+
 function monthDays(k) { var a = ymStart(k), b = ymStart(ymAdd(k, 1)); var r = []; for (var x = a; x < b; x++) r.push(x); return r; }
- 
+
 var FERIADOS = [dayOf('2026-11-01'), dayOf('2026-12-08'), dayOf('2026-12-25'), dayOf('2027-01-01')];
 function isEmb(e) { return e.jornada.indexOf('1×1') >= 0; }
- 
- 
+
+
 var _atCache = {};
 function attendance(e, k) {
   var ck = e.id + '|' + k + '|' + ACTIONS_LOG.length; if (_atCache[ck]) return _atCache[ck];
@@ -3626,8 +3626,8 @@ function attendance(e, k) {
     var mine = {}; D.assign.forEach(function (a) { if (a.res === e.id) mine[a.d] = a.ot; });
     var regOT = function (d) { var o = D.ots.find(function (o) { return o.start <= d && o.fin >= d && D.site[o.site] && D.site[o.site].region === e.region && D.svc[o.svc] && D.svc[o.svc].boat; }) || D.ots.find(function (o) { return o.start <= d && o.fin >= d && D.site[o.site] && D.site[o.site].region === e.region; }); return o ? o.num : null; };
     while (x <= last && n < (jefe ? 2 : 3)) {
-      var len = 3 + Math.floor(hsh(e.id + k + 'L' + n) * 3);  
-      if (k === 202612 && e.id === 'P06' && n === 1) len = 9;  
+      var len = 3 + Math.floor(hsh(e.id + k + 'L' + n) * 3);
+      if (k === 202612 && e.id === 'P06' && n === 1) len = 9;
       if (x - 1 >= first && map[x - 1] === 'T') map[x - 1] = 'P';
       var ot = null; for (var j = 0; j < len; j++) if (mine[x + j]) { ot = mine[x + j]; break; } if (!ot) ot = regOT(x);
       for (j = 0; j < len && x + j <= last; j++) { map[x + j] = 'E'; otOf[x + j] = ot; }
@@ -3685,7 +3685,7 @@ function qset(route, key, v) { var q = Object.assign({}, S.route.q); if (v == nu
 var REQ_TAG = { pendiente: '<span class="tag w">Pendiente</span>', oc: '<span class="tag b">OC emitida</span>', recibido: '<span class="tag k">Recibido</span>', rechazado: '<span class="tag c">Rechazado</span>' };
 var OC_TAG = { emitida: '<span class="tag b">Emitida</span>', recibida: '<span class="tag w">Recibida · sin factura</span>', facturada: '<span class="tag k">Facturada</span>' };
 
- 
+
 VIEWS.compras = function () {
   var E = D.erp, tab = S.route.q.tab || 'req';
   var reqs = E.reqs.filter(function (q) { return !q.ot || inScope(D.ot[q.ot] ? D.ot[q.ot].emp : 'LA'); });
@@ -3767,7 +3767,7 @@ ACT['req-new-ok'] = function () {
   closeModal(); dispatch(a, 'Requerimiento REQ-' + D.erp.nextReq + ' enviado a administración'); go('#/compras?tab=req');
 };
 
- 
+
 VIEWS.contabilidad = function () {
   var k = +(S.route.q.m || 202611), tab = S.route.q.tab || 'resultados', R = results(k, S.emp);
   var tabs = [['resultados', 'Estado de resultados'], ['balance', 'Balance'], ['impuestos', 'IVA y F29'], ['cobrar', 'Por cobrar y por pagar'], ['diario', 'Libro diario'], ['mayor', 'Libro mayor'], ['conciliacion', 'Conciliación bancaria'], ['comprobantes', 'Comprobantes'], ['honorarios', 'Honorarios']];
@@ -3834,7 +3834,7 @@ function contHon(k, R) {
   return '<div class="card"><div class="ch"><h3>Boletas de honorarios recibidas</h3><div class="r small muted">retención ' + pctf(RET_HON, 2) + ' (año 2026)</div></div><div class="tw"><table class="t"><thead><tr><th>Boleta</th><th>Prestador</th><th>Concepto</th><th class="r">Bruto</th><th class="r">Retención</th><th class="r">Líquido</th></tr></thead><tbody>' + h.map(function (x) { return '<tr><td><b class="b">' + x.id + '</b><span class="sm">' + fd(x.fecha) + '</span></td><td>' + esc(x.name) + '<span class="sm">' + x.rut + '</span></td><td class="small">' + esc(x.concepto) + '</td><td class="r">' + clp(x.bruto) + '</td><td class="r">' + clp(x.ret) + '</td><td class="r"><b>' + clp(x.bruto - x.ret) + '</b></td></tr>'; }).join('') + '</tbody><tfoot><tr><td colspan="3"><b>Total</b></td><td class="r"><b>' + clp(h.reduce(function (s, x) { return s + x.bruto; }, 0)) + '</b></td><td class="r"><b>' + clp(h.reduce(function (s, x) { return s + x.ret; }, 0)) + '</b></td><td class="r"><b>' + clp(h.reduce(function (s, x) { return s + x.bruto - x.ret; }, 0)) + '</b></td></tr></tfoot></table></div></div>';
 }
 
- 
+
 var BANK = { LA: '1.1.01 Banco de Chile cta. cte.', LL: '1.1.02 Banco BCI cta. cte.' };
 var BANK_NM = { LA: 'Banco de Chile · cta. cte. 00-123-45678-09', LL: 'Banco BCI · cta. cte. 61-458-221' };
 var PLAN = ['1.1.01 Banco de Chile cta. cte.', '1.1.02 Banco BCI cta. cte.', '1.1.03 Clientes', '1.1.04 Fondo fijo (caja chica)', '1.1.05 Anticipos a proveedores', '1.1.06 IVA crédito fiscal', '1.1.07 PPM por recuperar', '1.1.08 Depósitos a plazo',
@@ -3893,7 +3893,7 @@ function asientosEmp(k, emp) {
   return (_asC[ck] = out);
 }
 function asientos(k) { var a = []; ['LA', 'LL'].forEach(function (e) { if (empIn(e)) a = a.concat(asientosEmp(k, e)); }); return a.sort(function (x, y) { return x.fecha - y.fecha || x.n - y.n; }); }
-function saldos(k, emps) {  
+function saldos(k, emps) {
   var s = {};
   emps.forEach(function (e) {
     Object.keys(OPEN[e]).forEach(function (c) { s[c] = (s[c] || 0) + OPEN[e][c]; });
@@ -3903,7 +3903,7 @@ function saldos(k, emps) {
 }
 function oDiv(o) { var x = ORIG[o]; return '<span class="tag ' + x[1] + '">' + (o === 'man' || o === 'conc' ? '' : 'Automático · ') + x[0] + '</span>'; }
 
- 
+
 function contDiario(k) {
   var all = asientos(k), f = S.route.q.or || 'todos', list = f === 'todos' ? all : all.filter(function (a) { return f === 'man' ? (a.origen === 'man' || a.origen === 'conc') : a.origen === f; });
   var cnt = function (o) { return all.filter(function (a) { return o === 'man' ? (a.origen === 'man' || a.origen === 'conc') : a.origen === o; }).length; };
@@ -3916,7 +3916,7 @@ function contDiario(k) {
 ACT['dia-f'] = function (d) { qset('contabilidad', 'or', d.v === 'todos' ? null : d.v); };
 ACT['led-go'] = function (d) { var q = Object.assign({}, S.route.q, { tab: 'mayor', cta: d.c }); delete q.or; go('#/contabilidad?' + Object.keys(q).map(function (x) { return x + '=' + encodeURIComponent(q[x]); }).join('&')); };
 
- 
+
 function contMayor(k) {
   var emps = ['LA', 'LL'].filter(empIn), ini = saldos(k, emps), all = asientos(k), mov = {};
   all.forEach(function (a) { a.lines.forEach(function (l) { var m = mov[l[0]] = mov[l[0]] || { d: 0, h: 0, rows: [] }; m.d += l[1]; m.h += l[2]; m.rows.push({ a: a, d: l[1], h: l[2], ot: l[3] }); }); });
@@ -3938,7 +3938,7 @@ ACT['led-xls'] = function (d) {
   XLSX_LITE.download('Mayor_' + c.slice(0, 6) + '_' + k + '.xlsx', [{ name: 'Mayor', rows: rows }]); toast('Libro mayor exportado a Excel');
 };
 
- 
+
 function cartola(k, emp) {
   var B = BANK[emp], end = ymStart(ymAdd(k, 1)) - 1, mv = [], key = k + '|' + emp;
   asientosEmp(k, emp).forEach(function (a) { if (a.bank && !a.transit && !a.bank.manual) mv.push({ id: 'A' + a.n, fecha: a.fecha + (a.origen === 'banco' && a.bank.amt > 0 ? 0 : (a.n % 3 === 0 ? 1 : 0)), desc: a.bank.desc, amt: a.bank.amt, st: 'auto', a: a }); });
@@ -3999,7 +3999,7 @@ ACT['conc-vch'] = function (d) { var x = concRow(d.k, d.id), emp = d.k.split('|'
   var lines = x.kind === 'com' ? [{ c: x.cta, d: neto, h: 0 }, { c: '1.1.06 IVA crédito fiscal', d: amt - neto, h: 0 }, { c: BANK[emp], d: 0, h: amt }] : [{ c: x.cta, d: amt, h: 0 }, { c: BANK[emp], d: 0, h: amt }];
   S.ui.vch = { emp: emp, tipo: 'Egreso', fecha: iso(Math.min(ymStart(ymAdd(+d.k.split('|')[0], 1)) - 1, x.fecha)), glosa: x.desc.charAt(0) + x.desc.slice(1).toLowerCase() + ' · ' + BANK_NM[emp].split(' · ')[0], lines: lines.map(function (l) { return { c: l.c, d: l.d || '', h: l.h || '', ot: '' }; }), conc: d.k + '|' + d.id }; vchModal(); };
 
- 
+
 var VCH_TPL = [
   ['Provisión de vacaciones', 'Traspaso', [['5.1.12 Vacaciones del personal', 1850000, 0], ['2.1.12 Provisión de vacaciones', 0, 1850000]]],
   ['Rendición de caja chica', 'Egreso', [['5.1.08 Viáticos y alojamiento', 128400, 0], ['5.1.03 Materiales e insumos de terreno', 64300, 0], ['1.1.04 Fondo fijo (caja chica)', 0, 192700]]],
@@ -4052,7 +4052,7 @@ ACT['cont-xls'] = function (d) {
   ]); toast('Excel exportado: estado de resultados, F29 y compras');
 };
 
- 
+
 var AT_CODES = { E: ['Embarcado / terreno', '#3F4E65', '#fff'], P: ['Preparación de equipos', '#FBE3D6', '#B9522B'], L: ['Libre compensatorio', '#DDF1E6', '#237A52'], T: ['Trabajado en tierra', '#F3F3EF', '#8A94A3'], F: ['Feriado', '#E9F0F9', '#33639F'], V: ['Vacaciones', '#EFEBFA', '#5A40A8'], M: ['Licencia médica', '#FBEAEA', '#B23838'] };
 VIEWS.remuneraciones = function () {
   if (S.route.parts[1]) return empDetail(S.route.parts[1]);
@@ -4099,7 +4099,7 @@ INPUTS['ctr-tipo'] = function (v) { S.ui.ctr.tipo = v; ctrModal(); };
 ACT['ctr-dl'] = function () { closeModal(); toast('Contrato listo. En la versión real se envía a firma electrónica y queda en la ficha'); };
 
 
- 
+
 var DIAS_L = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 function fdLong(d) { var t = dateOf(d); return DIAS_L[weekday(d)] + ' ' + t.getUTCDate() + ' de ' + MESES[t.getUTCMonth()]; }
 function dayInfo(e, d) { var a = attendance(e, ym(d)); return { c: a.map[d] || '', ot: a.ots[d] || null }; }
@@ -4125,7 +4125,7 @@ function hoyManana(emps) {
     '<div class="card"><div class="ch"><div><h3>Mañana · ' + fdLong(m) + '</h3><div class="sub">' + (wkM ? (weekday(m) >= 5 ? 'Fin de semana' : 'Feriado') + ': solo el personal embarcado' : 'Lo que cambia respecto de hoy') + '</div></div></div><div class="cb">' + man + '</div></div></div>';
 }
 
- 
+
 function empExtra(e) {
   var h = function (k) { return hsh(e.id + k); }, i = D.erp.emps.indexOf(e);
   var com = e.region === 'XI' ? ['Coyhaique', 'Puerto Aysén'] : e.region === 'IX' ? ['Temuco', 'Pucón'] : ['Puerto Montt', 'Puerto Varas', 'Calbuco'];
@@ -4164,7 +4164,7 @@ function empDetail(id) {
   X.certs.forEach(function (c) { if (c[1] < TODAY) alerts.push(['crit', c[0] + ' vencido', 'Venció el ' + fd(c[1]) + '. No debería salir a terreno hasta renovarlo.']); else if (c[1] <= TODAY + 30) alerts.push(['warn', c[0] + ' vence en ' + (c[1] - TODAY) + ' días', 'Vence el ' + fd(c[1]) + '. Agendar la renovación.']); });
   if (e.fin && e.fin <= TODAY + 45) alerts.push(['warn', 'Contrato a plazo fijo vence el ' + fd(e.fin), 'Renovar, pasar a indefinido o preparar el finiquito.']);
   if (isEmb(e) && at.c.saldo > 5) alerts.push(['warn', at.c.saldo + ' días libres pendientes', 'Conviene darle los libres antes de programarle otra salida.']);
-   
+
   var head = '<div class="doc mb" style="padding:18px 22px"><div class="row" style="gap:16px;align-items:center;flex-wrap:wrap"><span class="av lg">' + initials(e.name) + '</span><div style="min-width:0"><div style="font-size:22px;font-weight:600;color:var(--navy)">' + esc(e.name) + '</div><div class="small muted">' + esc(e.spec) + ' · ' + e.area + (e.region ? ' · región ' + e.region : '') + ' · ' + e.rut + '</div><div class="row mt8" style="gap:6px;flex-wrap:wrap">' + empChip(e.emp) + '<span class="tag">' + e.tipo + '</span>' + (isEmb(e) ? '<span class="tag" style="background:#E7EAF0;color:#3F4E65">' + ic('boat', 12) + ' Turno 1×1</span>' : '') + '</div></div><div class="sp"></div>' +
     '<div class="today-box"><div><span class="small muted">Hoy ' + fdLong(TODAY).split(' ').slice(1).join(' ') + '</span>' + dayChip(e, TODAY) + '</div><div><span class="small muted">Mañana</span>' + dayChip(e, TODAY + 1) + '</div></div></div></div>';
   var al = alerts.map(function (a) { return '<div class="al ' + a[0] + ' mb" style="cursor:default"><span class="ic">' + ic('alert', 15) + '</span><div><b>' + a[1] + '</b><span>' + a[2] + '</span></div></div>'; }).join('');
@@ -4172,7 +4172,7 @@ function empDetail(id) {
     (isEmb(e) ? kpi('Embarcado en ' + MESES[CUR_YM % 100 - 1], at.c.E + ' días', at.c.L + ' libres tomados', { color: '#2F8F9D', icon: 'boat' }) + kpi('Libres por compensar', Math.max(0, at.c.saldo), 'ganados y aún no tomados', { color: at.c.saldo > 5 ? "#E8622C" : '#2E9E6B' })
       : kpi('Días trabajados en ' + MESES[CUR_YM % 100 - 1], at.c.T, 'en el mes', { color: '#2F8F9D', icon: 'cal' }) + kpi('Licencias del mes', at.c.M, at.c.M ? 'días' : 'sin licencias', { color: '#2E9E6B' })) +
     kpi('Vacaciones disponibles', String(vacDisp).replace('.', ',') + ' días', 'hábiles · ' + vacTom + ' tomados este mes', { color: '#7A5BC7' }) + '</div>';
-   
+
   var days = monthDays(CUR_YM);
   var cal = '<div class="mcal">' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(function (x) { return '<div class="mch">' + x + '</div>'; }).join('') + Array(weekday(days[0])).fill('<div></div>').join('') + days.map(function (d) { var c = at.map[d] || '', C = AT_CODES[c]; return '<div class="mcd' + (d === TODAY ? ' td' : '') + (d > TODAY ? ' fut' : '') + '" title="' + fd(d) + ' · ' + DAY_TXT[c] + (at.ots[d] ? ' · OT ' + at.ots[d] : '') + '" style="' + (C && c !== 'T' ? 'background:' + C[1] + ';color:' + C[2] : '') + '"><b>' + dateOf(d).getUTCDate() + '</b><span>' + (c && c !== 'T' ? c : '') + '</span></div>'; }).join('') + '</div>';
   var sal = salidas(e), salH = sal.length ? '<div class="tw"><table class="t"><thead><tr><th>Salida</th><th class="r">Días</th><th>OT</th><th>Sitio</th><th></th></tr></thead><tbody>' + sal.slice().reverse().map(function (s) { var o = s.ot && D.ot[s.ot], st = s.fin < TODAY ? '<span class="tag">realizada</span>' : s.ini > TODAY ? '<span class="tag b">programada</span>' : '<span class="tag o">a bordo</span>'; return '<tr><td>' + fd(s.ini) + ' → ' + fd(s.fin) + '</td><td class="r"><b>' + (s.fin - s.ini + 1) + '</b></td><td>' + (o ? '<a class="b" href="#/ot/' + s.ot + '">' + s.ot + '</a><span class="sm">' + esc(svcShort(o.svc)) + '</span>' : '<span class="muted">—</span>') + '</td><td class="small">' + (o ? esc(siteName(o.site)) + '<span class="sm">' + esc(clName(o.cl)) + '</span>' : '') + '</td><td class="r">' + st + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="small muted">No sale a terreno: trabaja en tierra de lunes a viernes.</div>';
@@ -4241,7 +4241,7 @@ ACT['lq-view'] = function (d) {
     '<div class="row mt"><div class="sp"></div><button class="btn" data-a="ov-close">Cerrar</button><button class="btn btn-p" data-a="ctr-dl">' + ic('mail', 14) + 'Enviar al trabajador</button></div></div>', 'lg');
 };
 
- 
+
 GUION.splice(GUION.length - 3, 0,
   { t: 'Mapa de OT', go: '#/mapa?f=semana', spot: 'geomap', min: '1 min', said: "Ejemplo de proceso para explorar en esta demostración.", how: ['Cada sitio con sus coordenadas (se cargan desde el shape / KMZ de Subpesca).', 'El color del punto es el estado de la OT.', 'Clic en un punto: datos del sitio, sus OT y el botón para abrir Google Maps o Google Earth.', 'Filtro "En terreno esta semana" para ver las salidas.'], q: 'Cada OT en su punto del mapa. Un clic y la abro en Google Earth.' },
   { t: 'Compras', go: '#/compras', spot: 'kpis', min: '1,5 min', said: "Ejemplo de proceso para explorar en esta demostración.", how: ['El muestreador o el laboratorio pide lo que necesita, asociado a su OT.', 'Administración aprieta "Generar OC": proveedor y precio ya vienen sugeridos.', 'Las facturas de compra llegan del SII y la IA las cruza con su OC y les pone la cuenta.', 'Así cada OT sabe cuánto costó.'], q: 'El muestreador pide, administración solo confirma proveedor y precio, y la factura del SII se cruza sola con la OC.' },

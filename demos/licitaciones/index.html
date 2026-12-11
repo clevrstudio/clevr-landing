@@ -222,8 +222,8 @@ code{background:#EEF1F7;padding:2px 6px;border-radius:6px;font-size:12.5px;color
 <div id="root"></div><div class="toasts" id="toasts"></div>
 <script>var LOGO = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyODAgMTAwIj48dGV4dCB4PSI1IiB5PSI3OCIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9Ijg4IiBmb250LXdlaWdodD0iODAwIiBsZXR0ZXItc3BhY2luZz0iLTYiIGZpbGw9IiNGRkZGRkYiPkNsZXY8dHNwYW4gZmlsbD0iI0U4NjIyQyI+cjwvdHNwYW4+PC90ZXh0Pjwvc3ZnPg==";</script>
 <script>
- 
- 
+
+
 var HOY = new Date('2026-12-11T09:40:00-03:00');
 
 var REGIONES = ['Arica y Parinacota', 'Tarapacá', 'Antofagasta', 'Atacama', 'Coquimbo', 'Valparaíso', 'Metropolitana', "O'Higgins", 'Maule', 'Ñuble', 'Biobío', 'La Araucanía', 'Los Ríos', 'Los Lagos', 'Aysén', 'Magallanes'];
@@ -266,9 +266,9 @@ var PROVEEDORES = [
   { id: 'P5', nombre: 'Alimentos del Valle S.A.', rubro: 'Alimentos', plazo: 7, nota: 4.4 }
 ];
 
- 
- 
- 
+
+
+
 var LICS = [
   { id: '2341-118-LE26', nombre: 'Adquisición de cajas de alimentos para familias vulnerables', org: 'Ilustre Municipalidad de Puente Alto', region: 'Metropolitana', comuna: 'Puente Alto', tipo: 'LE', monto: 31500000, dc: 6, dp: -3, nueva: false, estado: 'analizada',
     desc: 'Se requiere la adquisición de 1.500 cajas de alimentos no perecibles para el programa de ayuda social de la Dirección de Desarrollo Comunitario.',
@@ -338,9 +338,9 @@ var LICS = [
     items: [{ onu: '47121700', desc: 'Contenedor 1.100 L instalado', cant: 220, un: 'Unidad', costo: null }] }
 ];
 
- 
- 
- 
+
+
+
 var HISTORICO = (function () {
   var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
   function pick(a) { return a[Math.floor(rnd() * a.length)]; }
@@ -392,7 +392,7 @@ var HISTORICO = (function () {
 function famItem(desc) { var d = desc.toLowerCase(); if (/lápiz|lapiz/.test(d)) return 'lapiz'; if (/resma/.test(d)) return 'resma'; if (/papel hig/.test(d)) return 'papel'; if (/escob/.test(d)) return 'escoba'; if (/detergente/.test(d)) return 'aseo'; if (/canasta/.test(d)) return 'canasta'; if (/caja de alimentos/.test(d)) return 'caja'; return null; }
 function familia(l) { return famItem(l.items[0].desc) || 'caja'; }
 
- 
+
 var ANALISIS = {
   '2341-118-LE26': {
     docs: [{ n: 'Bases_Administrativas_2341-118-LE26.pdf', p: 38 }, { n: 'Bases_Tecnicas_Anexo_A_Composicion_Caja.pdf', p: 6 }, { n: 'Anexos_1_al_4.docx', p: 9 }],
@@ -419,7 +419,7 @@ var ANALISIS = {
     plazoOferta: 7
   }
 };
- 
+
 function analisisGenerico(l) {
   var ins = /instal/i.test(l.nombre + l.desc);
   return {
@@ -441,7 +441,7 @@ function analisisGenerico(l) {
 function plural(u) { return /ón$/.test(u) ? u.replace(/ón$/, 'ones') : /[dlr]$/.test(u) ? u + 'es' : u + 's'; }
 function provById(id) { return PROVEEDORES.find(function (p) { return p.id === id; }); }
 
- 
+
 function evaluar(l, R) {
   var checks = [];
   var enRubro = l.items.filter(function (i) { return R.rubros.some(function (r) { return i.onu.indexOf(r) === 0; }); });
@@ -478,7 +478,7 @@ function evaluar(l, R) {
   return { color: color, checks: checks, motivo: bad.length ? bad[0].t : warn.length ? 'Calza · ojo: ' + warn[0].t.toLowerCase() : 'Calza con todas sus reglas', score: score };
 }
 
- 
+
 function propuesta(l, margen) {
   var lines = l.items.filter(function (i) { return i.costo; }).map(function (i) {
     var precio = Math.round(i.costo / (1 - margen / 100) / 10) * 10;
@@ -494,10 +494,10 @@ function fmtMM(n) { return '$' + (n / 1e6).toFixed(n >= 1e8 ? 0 : 1).replace('.'
 
 if (typeof module !== 'undefined') module.exports = { LICS: LICS, REGLAS_DEFAULT: REGLAS_DEFAULT, evaluar: evaluar, propuesta: propuesta, HISTORICO: HISTORICO, fmtM: fmtM };
 
- 
- 
 
- 
+
+
+
 function sha1(bytes) {
   var ml = bytes.length * 8, w = new Array(80), H = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
   var l = ((bytes.length + 9 + 63) >> 6) << 6, m = new Uint8Array(l); m.set(bytes); m[bytes.length] = 0x80;
@@ -533,11 +533,11 @@ function totp(secretB32, timeMs, step) {
 }
 function totpVerify(secret, code) { var now = Date.now(); for (var w = -1; w <= 1; w++) if (totp(secret, now + w * 30000) === code) return true; return false; }
 function totpRemaining() { return 30 - Math.floor(Date.now() / 1000) % 30; }
- 
+
 function userSecret(u) { var src = "Clevr Mercado Público-" + u.id + '-' + u.email; var h = sha1(new TextEncoder().encode(src)); var s = ''; for (var i = 0; i < 16; i++) s += B32[h[i] & 31]; return s; }
 function otpauthURI(u) { return 'otpauth://totp/' + encodeURIComponent("Clevr Mercado Público:" + u.email) + '?secret=' + userSecret(u) + '&issuer=' + encodeURIComponent("Clevr Mercado Público") + '&digits=6&period=30'; }
 
- 
+
 var QR = (function () {
   var ECC_CW = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26];
   var NUM_BLOCKS = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16];
@@ -555,13 +555,13 @@ var QR = (function () {
     var capBits = dataCW(v) * 8; app(0, Math.min(4, capBits - bb.length)); app(0, (8 - bb.length % 8) % 8);
     for (var pad = 0xEC; bb.length < capBits; pad ^= 0xEC ^ 0x11) app(pad, 8);
     var data = []; for (var i = 0; i < bb.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bb[i + j]; data.push(b); }
-     
+
     var nb = NUM_BLOCKS[v], ec = ECC_CW[v], raw = Math.floor(rawModules(v) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
     var blocks = [], div = rsDivisor(ec);
     for (i = 0, k = 0; i < nb; i++) { var dl = shortLen - ec + (i < nShort ? 0 : 1); var dat = data.slice(k, k + dl); k += dl; var e = rsRem(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(e)); }
     var k;
     var res = []; for (i = 0; i < blocks[0].length; i++) blocks.forEach(function (blk, j) { if (i !== shortLen - ec || j >= nShort) res.push(blk[i]); });
-     
+
     var size = v * 4 + 17, M = [], F = [];
     for (i = 0; i < size; i++) { M.push(new Array(size).fill(false)); F.push(new Array(size).fill(false)); }
     function set(x, y, d) { M[y][x] = d; F[y][x] = true; }
@@ -570,7 +570,7 @@ var QR = (function () {
     finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
     var ap = alignPos(v); ap.forEach(function (ax, ii) { ap.forEach(function (ay, jj) { if ((ii === 0 && jj === 0) || (ii === 0 && jj === ap.length - 1) || (ii === ap.length - 1 && jj === 0)) return; for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(ax + dx, ay + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }); });
     function drawFormat(mask) {
-      var data = (0 << 3) | mask;  
+      var data = (0 << 3) | mask;
       var rem = data; for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537); var bits = ((data << 10) | rem) ^ 0x5412;
       for (i = 0; i <= 5; i++) set(8, i, ((bits >>> i) & 1) !== 0);
       set(8, 7, ((bits >>> 6) & 1) !== 0); set(8, 8, ((bits >>> 7) & 1) !== 0); set(7, 8, ((bits >>> 8) & 1) !== 0);
@@ -581,10 +581,10 @@ var QR = (function () {
     }
     function drawVersion() { if (v < 7) return; var rem = v; for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25); var bits = v << 12 | rem; for (i = 0; i < 18; i++) { var bt = ((bits >>> i) & 1) !== 0, a = size - 11 + i % 3, b2 = Math.floor(i / 3); set(a, b2, bt); set(b2, a, bt); } }
     drawFormat(0); drawVersion();
-     
+
     var bi = 0;
     for (var right = size - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (var vert = 0; vert < size; vert++) for (var jj = 0; jj < 2; jj++) { var x = right - jj, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert; if (!F[y][x] && bi < res.length * 8) { M[y][x] = ((res[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; } } }
-     
+
     for (var yy = 0; yy < size; yy++) for (var xx = 0; xx < size; xx++) if (!F[yy][xx] && (xx + yy) % 2 === 0) M[yy][xx] = !M[yy][xx];
     drawFormat(0);
     return { size: size, m: M };
@@ -599,8 +599,8 @@ var QR = (function () {
 
 if (typeof module !== 'undefined') module.exports = { totp: totp, sha1: sha1, hmacSha1: hmacSha1, base32Decode: base32Decode, QR: QR };
 
- 
- 
+
+
 var LS = "clevr-mercado-publico-demo-v1";
 var S = { user: null, login: { step: 'cred', uid: 'U1', showPhone: true, setup: false }, route: [], tab: 'verde', q: '', tipo: '', fam: 'caja', pf: { per: 12, reg: '', q: '' }, notif: false, proc: {}, fresh: {}, imp: { p: 3, h: 9, pct: 30 } };
 var ST = {}, R = null, LOGS = [];
@@ -614,7 +614,7 @@ function cierre(l) { var d = new Date(HOY), n = l.dc; while (n > 0) { d.setDate(
 function tipoTxt(t) { return { LE: 'Licitación LE', LP: 'Licitación LP', LQ: 'Licitación LQ', L1: 'Licitación L1', COT: 'Compra Ágil' }[t]; }
 function linkMP(l) { return l.tipo === 'COT' ? 'https://buscador.mercadopublico.cl/compra-agil' : 'https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=' + l.id; }
 
- 
+
 var IC = {
   home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
@@ -651,7 +651,7 @@ var IC = {
 };
 function ic(n, s) { s = s || 18; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (IC[n] || '') + '</svg>'; }
 
- 
+
 function initST() {
   ST = {}; LICS.forEach(function (l) {
     var e = l.estado || 'nueva', docs = (e === 'analizada' || e === 'vamos' || e === 'postulada') ? getAnalisis(l).docs.map(function (d) { return d.n; }) : [];
@@ -670,7 +670,7 @@ function mMM(l) { return l.oculto ? 'No informado' : fmtMM(l.monto); }
 function mM(l) { return l.oculto ? 'No informado por el organismo' : fmtM(l.monto); }
 function margenDe(l) { return ST[l.id].margen != null ? ST[l.id].margen : R.margenObj; }
 
- 
+
 var EXTRA = [
   { id: '2610-77-LE26', nombre: 'Adquisición de cajas de alimentos para programa Familias', org: 'Ilustre Municipalidad de La Granja', region: 'Metropolitana', comuna: 'La Granja', tipo: 'LE', monto: 21600000, dc: 8, dp: 0, nueva: true, desc: 'Cajas de alimentos para 1.000 familias del programa municipal.', items: [{ onu: '50192900', desc: 'Caja de alimentos (11 productos)', cant: 1000, un: 'Caja', costo: 14200, prov: 'P1' }] },
   { id: '4501-19-LE26', nombre: 'Suministro e instalación de luminarias LED', org: 'Ilustre Municipalidad de Chillán', region: 'Ñuble', comuna: 'Chillán', tipo: 'LE', monto: 48000000, dc: 10, dp: 0, nueva: true, desc: 'Recambio de luminarias con instalación.', items: [{ onu: '39111500', desc: 'Luminaria LED 100 W instalada', cant: 300, un: 'Unidad', costo: null }] },
@@ -679,14 +679,14 @@ var EXTRA = [
 var EXTRA_ADDED = 0;
 function addExtra(n, silent) { for (var i = EXTRA_ADDED; i < Math.min(n, EXTRA.length); i++) { LICS.unshift(EXTRA[i]); if (!ST[EXTRA[i].id]) ST[EXTRA[i].id] = { estado: 'nueva', docs: [], resp: {}, margen: null }; if (!silent) S.fresh[EXTRA[i].id] = 1; } EXTRA_ADDED = Math.max(EXTRA_ADDED, Math.min(n, EXTRA.length)); }
 
- 
+
 function parseRoute() { S.route = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean).map(decodeURIComponent); }
 function go(h) { location.hash = h; }
 window.addEventListener('hashchange', function () { parseRoute(); S.notif = false; render(); window.scrollTo(0, 0); });
 
 function toast(t) { var el = document.createElement('div'); el.className = 'toast'; el.innerHTML = ic('check', 16) + '<span>' + t + '</span>'; document.getElementById('toasts').appendChild(el); setTimeout(function () { el.style.opacity = '0'; el.style.transition = '.3s'; }, 3200); setTimeout(function () { el.remove(); }, 3600); }
 
- 
+
 var totpTimer = null;
 function loginView() {
   var L = S.login, u = USERS.find(function (x) { return x.id === L.uid; });
@@ -755,7 +755,7 @@ var ACT = {
   'lg-fill': function () { var u = USERS.find(function (x) { return x.id === S.login.uid; }); var c = totp(userSecret(u)); var ins = [].slice.call(document.querySelectorAll('[data-otp]')); c.split('').forEach(function (ch, i) { setTimeout(function () { ins[i].value = ch; if (i === 5) doVerify(); }, 85 * i); }); }
 };
 
- 
+
 var NAV = [
   ['', 'home', 'Inicio'], ['oportunidades', 'search', 'Oportunidades'], ['postulaciones', 'folder', 'Mis postulaciones'],
   ['asesor', 'bot', 'Asesor IA'], ['precios', 'chart', 'Precios históricos'], ['reglas', 'sliders', "Reglas de Clevr Mercado Público"], ['impacto', 'clock', 'Ahorro de tiempo'], ['como', 'info', 'Cómo funciona']
@@ -779,7 +779,7 @@ function notifView(nv) {
     (nv.length ? nv.map(function (l) { return '<div class="it" data-a="open" data-id="' + l.id + '"><span class="sem verde" style="margin-top:4px"></span><div><b class="b">' + esc(l.nombre) + '</b><div class="muted">' + esc(l.org) + ' · cierra ' + fdia(cierre(l)) + '</div></div></div>'; }).join('') : '<div class="it muted">Sin novedades.</div>') + '</div>';
 }
 
- 
+
 function semTag(e) { return '<span class="tag ' + e.color + '"><span class="sem ' + e.color + '" style="width:8px;height:8px;box-shadow:none"></span>' + (e.color === 'verde' ? 'Calza' : 'Descartada') + '</span>'; }
 function estadoTag(l) {
   var e = ST[l.id].estado;
@@ -799,7 +799,7 @@ function tabla(list) {
     (list.length ? list.map(licRow).join('') : '<tr><td colspan="8" class="muted" style="text-align:center;padding:30px">Nada por aquí.</td></tr>') + '</tbody></table>';
 }
 
- 
+
 function vInicio() {
   var c = counts(), u = S.user;
   var verdes = LICS.filter(function (l) { return ev(l).color === 'verde' && ['nueva', 'por_descargar', 'analizada'].indexOf(ST[l.id].estado) >= 0; }).sort(function (a, b) { return a.dc - b.dc; });
@@ -828,7 +828,7 @@ function logLines() {
   return base.concat(LOGS).join('<br>');
 }
 
- 
+
 function vOport() {
   var all = LICS.filter(function (l) { return (!S.tipo || (S.tipo === 'COT' ? l.tipo === 'COT' : l.tipo !== 'COT')) && (!S.q || (l.nombre + l.org + l.id + l.region).toLowerCase().indexOf(S.q.toLowerCase()) >= 0); });
   var v = all.filter(function (l) { return ev(l).color === 'verde'; }), r = all.filter(function (l) { return ev(l).color === 'rojo'; });
@@ -841,7 +841,7 @@ function vOport() {
     '<div class="card">' + tabla(list) + '</div>';
 }
 
- 
+
 function vLic(id) {
   var l = LICS.find(function (x) { return x.id === id; }); if (!l) return '<div class="card bd">No encontrada.</div>';
   var e = ev(l), st = ST[id], A = getAnalisis(l), c = cierre(l), hasInf = ['analizada', 'vamos', 'no_vamos', 'postulada'].indexOf(st.estado) >= 0 && st.docs.length;
@@ -912,7 +912,7 @@ function decisionBox(l) {
   return '<div class="card"><div class="bd"><b class="b">Decidido: no vamos</b><div class="small muted mt8">Queda guardado para aprender de sus decisiones.</div><button class="btn btn-s btn-sm mt" data-a="reabrir" data-id="' + l.id + '">Reabrir</button></div></div>';
 }
 
- 
+
 function vPost() {
   var grupos = [['analizada', 'Informe listo · falta decidir'], ['vamos', 'Vamos · preparando oferta'], ['postulada', 'Postuladas'], ['por_descargar', 'Bases pendientes de subir'], ['no_vamos', 'No vamos']];
   return '<div class="ph"><div><h1>Mis postulaciones</h1><p>Una carpeta por licitación, con el ID de Mercado Público: bases, informe de la IA, propuesta y anexos.</p></div></div>' +
@@ -927,7 +927,7 @@ function vPost() {
     }).join('');
 }
 
- 
+
 function pfRows(k) {
   var P = S.pf, lim = new Date(2026, 11, 9).getTime() - P.per * 30 * 864e5;
   return HISTORICO[k].rows.filter(function (r) { return new Date(r.f).getTime() >= lim && (!P.reg || r.reg === P.reg); });
@@ -950,7 +950,7 @@ function vPrecios() {
     '<div class="card kpi"><small>Mediana</small><div class="v" style="color:var(--blue)">' + fmtM(med) + '</div><div class="s">la mitad se adjudicó bajo este precio</div></div>' +
     '<div class="card kpi"><small>Más alto</small><div class="v">' + fmtM(mx) + '</div><div class="s">por ' + H.un + '</div></div>' +
     "<div class=\"card kpi green\"><small>Ganadas por Clevr Mercado Público</small><div class=\"v\">" + dl.length + ' de ' + rows.length + '</div><div class="s">en el período</div></div></div>';
-   
+
   var hoy = new Date(2026, 11, 9).getTime(), W = 760, Hh = 250, pl = 60, pr = 14, t0 = hoy - P.per * 30 * 864e5, gs = mx > 10000 ? 1000 : 250, lo = Math.floor(mn * 0.98 / gs) * gs, hi = Math.ceil(mx * 1.02 / gs) * gs;
   var x = function (f) { return pl + (new Date(f).getTime() - t0) / (hoy - t0) * (W - pl - pr); }, y = function (p) { return Hh - 30 - (p - lo) / (hi - lo) * (Hh - 50); };
   var gv = []; for (var g0 = lo; g0 <= hi; g0 += gs) gv.push(g0);
@@ -961,7 +961,7 @@ function vPrecios() {
   var dots = rows.map(function (r) { var d = D.test(r.gan); return '<circle cx="' + x(r.f).toFixed(1) + '" cy="' + y(r.p).toFixed(1) + '" r="' + (d ? 7 : 5.5) + '" fill="' + (d ? '#14975A' : "#3F4E65") + '" fill-opacity="' + (d ? .95 : .6) + '" stroke="#fff" stroke-width="1.5"><title>' + r.f.split('-').reverse().join('-') + ' · ' + r.org + '\n' + r.gan + ' · ' + fmtM(r.p) + '</title></circle>'; }).join('');
   var leg = "<span class=\"small row\" style=\"gap:6px\"><span class=\"sem verde\" style=\"width:9px;height:9px;box-shadow:none\"></span>Clevr Mercado Público <span class=\"sem\" style=\"width:9px;height:9px;background:#3F4E65;opacity:.6;margin-left:8px\"></span>Competencia</span>";
   var chart = '<div class="card"><div class="hd"><h3>' + esc(H.nombre) + ' <span class="small muted" style="font-weight:400">· ONU ' + H.onu + '</span></h3><span class="grow"></span>' + leg + '</div><div class="bd chart"><svg viewBox="0 0 ' + W + ' ' + Hh + '">' + grid + ml + medl + dots + '</svg></div></div>';
-   
+
   var cs = {}; rows.forEach(function (r) { (cs[r.gan] = cs[r.gan] || []).push(r.p); });
   var gan = '<div class="card"><div class="hd"><h3>Quién gana</h3></div><div class="bd bars">' + Object.keys(cs).sort(function (a, b) { return cs[b].length - cs[a].length; }).map(function (g) { var v = cs[g].slice().sort(function (a, b) { return a - b; }); return '<div class="br" style="grid-template-columns:1fr 70px 22px"><span class="small" style="' + (D.test(g) ? 'color:var(--ok);font-weight:600' : '') + '">' + esc(g) + '<div class="muted" style="font-weight:400">mediana ' + fmtM(v[Math.floor(v.length / 2)]) + '</div></span><div class="bar"><i style="width:' + cs[g].length / rows.length * 100 + '%;' + (D.test(g) ? 'background:var(--ok)' : '') + '"></i></div><b class="b">' + cs[g].length + '</b></div>'; }).join('') + '</div></div>';
   var tbl = '<div class="card mt"><div class="hd"><h3>Adjudicaciones</h3><span class="grow"></span><button class="btn btn-s btn-sm" data-a="pfcsv">' + ic('download', 15) + ' Descargar Excel</button></div><table class="tbl" style="font-size:13px"><thead><tr><th>Fecha</th><th>Licitación</th><th>Organismo</th><th>Región</th><th>Producto (como lo publicó el organismo)</th><th class="num">Cantidad</th><th>Adjudicado a</th><th class="num">Precio unit.</th></tr></thead><tbody>' +
@@ -969,7 +969,7 @@ function vPrecios() {
   return top + filt + kpis + '<div class="g-main mt20">' + chart + gan + '</div>' + tbl;
 }
 
- 
+
 function vReglas() {
   var c = counts(), E = S.redit || (S.redit = {});
   var hd = function (icon, title, key, sub) {
@@ -1017,10 +1017,10 @@ function vReglas() {
     '<div class="g2">' + reg + rub + mon + des + avi + cos + '</div>';
 }
 
- 
+
 function impacto() {
   var I = S.imp, semana = I.p * I.h * 5 * I.pct / 100;
-   
+
   var parts = [
     { t: 'Buscar y filtrar en Mercado Público', w: 0.40, a: 1.0, que: 'El agente busca y descarta solo', col: "#3F4E65" },
     { t: 'Leer bases (50+ páginas)', w: 0.45, a: 0.75, que: 'La IA lee y resume; ustedes revisan', col: "#E8622C" },
@@ -1037,7 +1037,7 @@ function vImpacto() {
   var op = function (s) { return '<div style="font-size:26px;color:var(--muted);font-weight:300">' + s + '</div>'; };
   var formula = '<div class="row wrap" style="gap:12px;justify-content:center">' + box(I.p, I.p > 1 ? 'personas' : 'persona') + op('×') + box(I.h + ' h', 'jornada diaria') + op('×') + box(5, 'días a la semana') + op('×') + box(I.pct + '%', 'del día buscando y leyendo') + op('=') + box(h1(x.semana) + ' h', 'a la semana hoy', true) + '</div>';
 
-   
+
   var W = 640, H = 330, top = 30, base = 280, maxH = Math.max(x.semana, 1), sc = (base - top) / maxH, bw = 150, X1 = 120, X2 = 400;
   var stack = function (X, key) { var y = base, out = ''; x.parts.forEach(function (p) { var v = key === 'h' ? p.h : p.queda, hh = v * sc; if (hh > 0.5) { y -= hh; out += '<rect x="' + X + '" y="' + y + '" width="' + bw + '" height="' + hh + '" fill="' + p.col + '"' + (key === 'h' ? '' : ' opacity=".9"') + '><title>' + p.t + ': ' + h1(v) + ' h</title></rect>' + (hh > 18 ? '<text x="' + (X + bw / 2) + '" y="' + (y + hh / 2 + 4) + '" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">' + h1(v) + ' h</text>' : ''); } }); return { svg: out, y: y }; };
   var a = stack(X1, 'h'), b = stack(X2, 'queda');
@@ -1067,7 +1067,7 @@ function vImpacto() {
     '<div class="small" style="color:#8FA2CC;padding-top:12px">Ese tiempo se puede usar para postular a más licitaciones, no solo para ahorrar.</div></div></div></div></div>';
 }
 
- 
+
 function vComo() {
   var tbl = [['Nombre, organismo, región, fechas, monto', true], ['Productos y códigos ONU, cantidades', true], ['Adjudicaciones: quién ganó y a qué precio', true], ['Compra Ágil: productos, presupuesto, entrega y cotizaciones', true], ['Bases administrativas y técnicas (PDF)', false], ['Garantías, multas, criterios de evaluación y anexos', false], ['Costos de sus proveedores', "clevr-mercado-publico"]];
   return '<div class="ph"><div><h1>Cómo funciona</h1><p>Lo que hace el agente solo, y el único paso que todavía es de ustedes.</p></div></div>' +
@@ -1076,7 +1076,7 @@ function vComo() {
     '<div class="card"><div class="hd"><h3>Por qué así</h3></div><div class="bd"><div class="chk"><span class="ic ok">' + ic('shield', 13) + '</span><div><b>Conexión oficial y estable</b><span>Usamos la API pública de Mercado Público: no se rompe cuando cambian la página.</span></div></div><div class="chk"><span class="ic ok">' + ic('refresh', 13) + '</span><div><b>Mejora continua incluida</b><span>Si Mercado Público amplía la API para entregar los documentos, lo integramos dentro del servicio mensual y el paso manual desaparece.</span></div></div><div class="chk"><span class="ic ok">' + ic('bell', 13) + '</span><div><b>Avisos</b><span>Cuando aparece una verde, le llega un aviso por correo.</span></div></div><div class="chk"><span class="ic ok">' + ic('lock', 13) + '</span><div><b>Seguridad</b><span>Acceso con doble factor y registro de quién decidió qué.</span></div></div></div></div></div>';
 }
 
- 
+
 function render() {
   var root = document.getElementById('root');
   if (!S.user) { root.innerHTML = loginView(); bindLogin(); return; }
@@ -1194,8 +1194,8 @@ document.addEventListener('keydown', function (e) {
 
 function boot() { load(); parseRoute(); render(); }
 
- 
- 
+
+
 S.chat = [];
 S.typing = false;
 
@@ -1227,7 +1227,7 @@ function famDe(q) {
 function responder(qOrig) {
   var q = norm(qOrig), m;
 
-   
+
   m = qOrig.match(/\d{3,4}-\d{1,4}-[A-Za-z0-9]{2,5}/);
   if (m) {
     var l = LICS.find(function (x) { return x.id.toLowerCase() === m[0].toLowerCase(); });
@@ -1247,7 +1247,7 @@ function responder(qOrig) {
     return h + fuente('API Mercado Público');
   }
 
-   
+
   if (/cierr|vence|semana|urgent|plazo|pronto/.test(q)) {
     var v = verdes().filter(function (l) { return ST[l.id].estado !== 'no_vamos'; }).sort(function (a, b) { return a.dc - b.dc; });
     var sem = v.filter(function (l) { return l.dc <= 5; });
@@ -1257,7 +1257,7 @@ function responder(qOrig) {
       fuente('licitaciones traídas por el agente hoy');
   }
 
-   
+
   if (/descart|roja|rojo|por que no|no sirv|rechaz/.test(q)) {
     var rojas = LICS.filter(function (l) { return ev(l).color === 'rojo'; }), g = {};
     rojas.forEach(function (l) { var k = ev(l).motivo; (g[k] = g[k] || []).push(l); });
@@ -1266,7 +1266,7 @@ function responder(qOrig) {
       "<p>Si quiere que alguna entre, puede cambiar las reglas en <a href=\"#/reglas\">Reglas de Clevr Mercado Público</a> o abrirla y apretar \"Revisarla igual\".</p>" + fuente("reglas de Clevr Mercado Público");
   }
 
-   
+
   if (/gana|competen|compite|rival|adjudic/.test(q)) {
     var f = famDe(q) || 'caja', H = HISTORICO[f], cnt = {};
     H.rows.forEach(function (r) { cnt[r.gan] = (cnt[r.gan] || 0) + 1; });
@@ -1279,7 +1279,7 @@ function responder(qOrig) {
       '<a href="#/precios">Ver precios históricos</a>' + fuente('adjudicaciones de Mercado Público');
   }
 
-   
+
   if (/precio|ofert|cobr|cuanto|valor/.test(q) && famDe(q) || /precio/.test(q)) {
     var f2 = famDe(q) || 'caja', H2 = HISTORICO[f2], ps = H2.rows.map(function (r) { return r.p; }), med = mediana(ps);
     var lic = LICS.find(function (l) { return familia(l) === f2 && ev(l).color === 'verde' && l.items[0].costo; });
@@ -1292,7 +1292,7 @@ function responder(qOrig) {
     return h2 + '<a href="#/precios">Ver gráfico de precios</a>' + fuente('adjudicaciones de Mercado Público + costos de sus proveedores');
   }
 
-   
+
   if (/garantia|boleta|poliza/.test(q)) {
     return '<p>Hay dos garantías comunes en Mercado Público:</p>' + ul([
       '<b>Seriedad de la oferta:</b> asegura que usted mantenga su oferta. Si se pide y por cuánto lo dicen las bases de cada licitación.',
@@ -1300,17 +1300,17 @@ function responder(qOrig) {
     ]) + '<p>Ejemplo: en ' + licLink(LICS.find(function (l) { return l.id === '2341-118-LE26'; })) + ' piden fiel cumplimiento del <b>5% (≈ $1.575.000)</b> y no piden seriedad. Puede ser boleta, póliza o vale vista.</p>' + fuente('Ley de Compras Públicas + bases leídas');
   }
 
-   
+
   if (/muestra/.test(q)) return 'En ' + licLink(LICS.find(function (l) { return l.id === '2341-118-LE26'; })) + ' piden <b>1 caja de muestra</b> en la Oficina de Partes de Puente Alto, a más tardar el <b>17-12-2026 a las 13:00</b>. Si no la entregan, la oferta queda fuera.' + fuente('bases administrativas, punto 8.3');
 
-   
+
   if (/ahorr|hora|tiempo/.test(q)) {
     var I = impacto();
     return 'Con ' + S.imp.p + ' personas que hoy dedican ~' + h1(I.semana) + ' h a la semana a licitaciones, la plataforma les libera <b>' + h1(I.ahorroExacto) + ' horas a la semana</b> (≈ ' + fmtN(Math.round(I.ahorroExacto * 48)) + ' horas al año).' +
       ul(I.parts.map(function (p) { return esc(p.t) + ': <b>−' + h1(p.ah) + ' h</b>'; })) + '<a href="#/impacto">Ver el cálculo completo</a>';
   }
 
-   
+
   if (/margen/.test(q)) return 'Su margen mínimo es <b>' + R.margenMin + '%</b> y el objetivo es <b>' + R.margenObj + "%</b>. Si una propuesta baja del mínimo, la plataforma le avisa en rojo. Lo puede cambiar en <a href=\"#/reglas\">Reglas de Clevr Mercado Público</a>.";
   if (/regla|region|filtro|criterio/.test(q)) return 'Hoy el agente filtra así:' + ul([
     '<b>Regiones:</b> ' + R.regiones.join(', '),
@@ -1320,19 +1320,19 @@ function responder(qOrig) {
     '<b>Palabras excluidas:</b> ' + (R.palabras.join(', ') || 'ninguna')
   ]) + '<a href="#/reglas">Cambiar reglas</a>';
 
-   
+
   if (/grande|mayor|monto|mas plata|mejor/.test(q)) {
     var t = verdes().filter(function (l) { return !l.oculto; }).sort(function (a, b) { return b.monto - a.monto; }).slice(0, 3);
     return 'Las licitaciones verdes de mayor monto son:' + ul(t.map(function (l) { return licLink(l) + ' · ' + esc(l.nombre) + ' — <b>' + fmtMM(l.monto) + '</b>, cierra ' + fdia(cierre(l)); })) + fuente('API Mercado Público');
   }
 
-   
+
   if (/compra agil|agil/.test(q)) return '<b>Compra Ágil</b> es para compras de hasta 100 UTM. Es más rápida: el organismo pide cotizaciones y elige en pocos días, casi siempre por precio. El agente también las revisa y las marca verde o rojo con sus mismas reglas.' + fuente('ChileCompra');
 
-   
+
   if (/document|anexo|requisit|piden|bases/.test(q)) return responder('2341-118-LE26');
 
-   
+
   if (/cuant|resumen|hoy|nueva|pendiente/.test(q)) {
     var c = counts(), pd = LICS.filter(function (l) { return ev(l).color === 'verde' && ST[l.id].estado === 'nueva'; }).length;
     return 'Hoy el agente revisó Mercado Público y trajo <b>' + (c.v + c.r) + ' licitaciones</b>: <b style="color:var(--ok)">' + c.v + ' verdes</b> y <b style="color:var(--bad)">' + c.r + ' rojas</b>. Tiene <b>' + pd + ' verdes sin revisar</b>. <a href="#/oportunidades">Ver oportunidades</a>';

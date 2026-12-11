@@ -403,15 +403,15 @@ input[type=range]{accent-color:var(--navy);width:100%}
   <div id="root"></div>
   <div class="toasts" id="toasts"></div>
   <script>
- 
+
 (function () {
   let seed = 20261116;
   const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
   const pick = a => a[Math.floor(rnd() * a.length)];
 
   const TODAY = '2026-11-16';
-   
-  const FX = { USD: 1, CLP: 1 / 942.5, UF: 39650 / 942.5 };  
+
+  const FX = { USD: 1, CLP: 1 / 942.5, UF: 39650 / 942.5 };
 
   const FUNDS = [
     { id: 'F1', code: 'PE I', name: "Clevr Private Equity I", short: 'Private Equity I', currency: 'USD', strategy: 'Private Equity', vintage: 2021, inception: '2021-03-31', status: 'Período de inversión', color: "#3F4E65", uv0: 100, manager: "Clevr Inversiones AGF", term: '10 años (2031)' },
@@ -420,7 +420,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     { id: 'F4', code: 'VC', name: "Clevr Venture Capital", short: 'Venture Capital', currency: 'USD', strategy: 'Venture Capital', vintage: 2024, inception: '2024-01-31', status: 'Período de inversión', color: '#B8963E', uv0: 100, manager: "Clevr Inversiones AGF", term: '10 años (2034)' },
   ];
 
-   
+
   const quarters = [];
   for (let y = 2021; y <= 2026; y++) for (const md of ['03-31', '06-30', '09-30', '12-31']) {
     const d = `${y}-${md}`; if (d <= '2026-09-30') quarters.push(d);
@@ -433,7 +433,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     quarters.filter(q => q >= f.inception).forEach((q, i) => {
       if (i > 0) {
         let g = drift[f.id] + (rnd() - 0.45) * vol[f.id];
-        if (f.id === 'F1' && i < 4) g = -0.012 + rnd() * 0.004;  
+        if (f.id === 'F1' && i < 4) g = -0.012 + rnd() * 0.004;
         if (f.id === 'F4' && i < 3) g = -0.01 + rnd() * 0.01;
         uv = uv * (1 + g);
       }
@@ -442,7 +442,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     NAV_HISTORY[f.id] = h;
   });
 
-   
+
   function rut(n) {
     let s = 0, m = 2, x = n;
     while (x > 0) { s += (x % 10) * m; x = Math.floor(x / 10); m = m === 7 ? 2 : m + 1; }
@@ -450,7 +450,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     return n.toLocaleString('es-CL') + '-' + dv;
   }
 
-   
+
   const base = [
     ['Inversiones Altamira SpA', 'J', 'Grupo Altamira', 'altamirainversiones.cl', "Tomás Navarro"],
     ['Altamira Capital Ltda.', 'J', 'Grupo Altamira', 'altamirainversiones.cl', "Tomás Navarro"],
@@ -499,10 +499,10 @@ input[type=range]{accent-color:var(--navy);width:100%}
       history: [],
     };
   });
-   
+
   INVESTORS[0].sizeF = 2.2;
 
-   
+
   const COMMITMENTS = [];
   const toCur = (usd, cur) => cur === 'USD' ? Math.round(usd / 25000) * 25000 : cur === 'CLP' ? Math.round(usd * 942.5 / 5e6) * 5e6 : Math.round(usd / FX.UF / 500) * 500;
   const plan = {
@@ -510,19 +510,19 @@ input[type=range]{accent-color:var(--navy);width:100%}
   };
   INVESTORS.forEach((inv, i) => {
     FUNDS.forEach(f => {
-      if (i === 1 && f.id !== 'F1') return;  
+      if (i === 1 && f.id !== 'F1') return;
       if (!plan[f.id](i)) return;
       const usd = (f.id === 'F4' ? 900000 : f.id === 'F2' ? 1300000 : 1600000) * inv.sizeF * (0.7 + rnd() * 0.6);
       COMMITMENTS.push({ investorId: inv.id, fundId: f.id, amount: Math.max(toCur(usd, f.currency), toCur(100000, f.currency)), date: f.inception });
     });
   });
-   
+
   for (let k = COMMITMENTS.length - 1; k >= 0; k--) if (COMMITMENTS[k].investorId === 'I002') COMMITMENTS.splice(k, 1);
 
   const uvAt = (fundId, date) => { const h = NAV_HISTORY[fundId]; let v = h[0].uv; for (const p of h) { if (p.date <= date) v = p.uv; else break; } return v; };
   const roundCur = (x, cur) => cur === 'UF' ? Math.round(x * 100) / 100 : cur === 'CLP' ? Math.round(x) : Math.round(x * 100) / 100;
 
-   
+
   const MOVEMENTS = []; const CALLS = []; const DISTRIBUTIONS = [];
   let mseq = 1; const mid = () => 'MV-' + String(mseq++).padStart(5, '0');
   const users = ["Sofía Andrade", "Tomás Rivera"];
@@ -549,7 +549,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
       CALLS.push({ id: cid, fundId: f.id, number: n + 1, date, due: addDays(date, 21), pct, purpose: pick(['Inversión en nueva compañía de portafolio', 'Follow-on en compañía de portafolio', 'Gastos de administración y comisión', 'Adquisición de activo', 'Desembolso de crédito']), lines, status: 'cerrado' });
     });
   });
-   
+
   (function () {
     const f = FUNDS[3]; const date = '2026-11-03'; const pct = 0.10; const cid = 'CC-VC-04';
     const lines = [];
@@ -566,7 +566,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     CALLS.push({ id: cid, fundId: f.id, number: 4, date, due: '2026-11-24', pct, purpose: 'Ronda Serie A en compañía de portafolio (healthtech)', lines, status: 'abierto' });
   })();
 
-   
+
   const distPlan = {
     F1: [['2025-09-22', .06, 'Venta parcial de compañía de portafolio'], ['2026-06-18', .09, 'Desinversión compañía de portafolio']],
     F2: [['2023-01-20', .035], ['2023-07-20', .036], ['2024-01-19', .037], ['2024-07-19', .036], ['2025-01-20', .038], ['2025-07-18', .037], ['2026-01-20', .038], ['2026-07-20', .039]],
@@ -586,7 +586,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     });
   });
 
-   
+
   [['I009', '2025-05-14', 0.25], ['I016', '2026-04-10', 0.4]].forEach(([inv, date, frac]) => {
     const units = MOVEMENTS.filter(m => m.investorId === inv && m.fundId === 'F2' && m.type === 'aporte' && m.date <= date).reduce((s, m) => s + m.units, 0);
     if (!units) return;
@@ -594,7 +594,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     MOVEMENTS.push({ id: mid(), date, type: 'rescate', fundId: 'F2', investorId: inv, amount: Math.round(u * uv), units: u, uv, status: 'confirmado', ref: 'Solicitud de rescate', user: "Tomás Rivera", support: 'Solicitud de rescate firmada.pdf' });
   });
 
-   
+
   function transfer(from, to, fundId, date, frac, sub, price) {
     const f = FUNDS.find(x => x.id === fundId);
     const units = MOVEMENTS.filter(m => m.fundId === fundId && m.date <= date && (m.investorId === from || m.toInvestorId === from))
@@ -608,7 +608,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
   transfer('I016', 'I004', 'F1', '2026-02-24', 0.5, 'compraventa');
   transfer('I019', 'I010', 'F3', '2026-08-05', 1, 'compraventa');
 
-   
+
   MOVEMENTS.push({ id: mid(), date: '2026-11-13', type: 'rescate', fundId: 'F2', investorId: 'I012', amount: 0, units: 0, uv: 0, status: 'pendiente', ref: 'Solicitud de rescate', user: "Tomás Rivera", support: 'Solicitud rescate Lircay.pdf', pendingFrac: 0.2 });
   MOVEMENTS.push({ id: mid(), date: '2026-11-14', type: 'transferencia', subtype: 'relacionada', fundId: 'F1', investorId: 'I006', toInvestorId: 'I007', units: 0, status: 'pendiente', ref: 'Traspaso entre relacionadas', user: "Tomás Rivera", support: 'Borrador contrato traspaso Quillayes.docx', pendingFrac: 0.5 });
 
@@ -618,7 +618,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     inv.since = first ? first.date : '2026-01-01';
   });
 
-   
+
   const KYC_TYPES = {
     N: [['ci', 'Cédula de identidad', 60], ['domicilio', 'Comprobante de domicilio', 12], ['origen', 'Declaración de origen de fondos', 24], ['pep', 'Declaración PEP', 12], ['perfil', 'Perfil de inversionista (idoneidad)', 24], ['fatca', 'Autocertificación FATCA / CRS', 36]],
     J: [['escritura', 'Escritura de constitución', 0], ['vigencia', 'Certificado de vigencia', 6], ['poderes', 'Poderes del representante legal', 12], ['ci_rep', 'Cédula del representante', 60], ['beneficiarios', 'Declaración de beneficiarios finales', 12], ['origen', 'Declaración de origen de fondos', 24], ['fatca', 'Autocertificación FATCA / CRS', 36]],
@@ -638,7 +638,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     });
   });
 
-   
+
   const histSamples = [
     ['Correo de contacto', "equipo.015@example.com", null],
     ['Cuenta bancaria', 'Banco Estado · Cta. Cte. 23019876', null],
@@ -654,7 +654,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     ];
   });
 
-   
+
   const DOCS = [];
   let dseq = 1; const did = () => 'DOC-' + String(dseq++).padStart(4, '0');
   COMMITMENTS.forEach(c => {
@@ -665,14 +665,14 @@ input[type=range]{accent-color:var(--navy);width:100%}
     const f = FUNDS.find(x => x.id === m.fundId);
     DOCS.push({ id: did(), type: 'traspaso', title: `Contrato de traspaso de cuotas · ${f.short}`, investorId: m.investorId, toInvestorId: m.toInvestorId, fundId: m.fundId, date: addDays(m.date, -5), status: 'firmado', signers: [{ name: 'Cedente', signed: true }, { name: 'Cesionario', signed: true }, { name: "Clevr AGF", signed: true }] });
   });
-   
+
   [['I001', 'F2', 'enviado', [false, false]], ['I011', 'F4', 'enviado', [true, false]], ['I015', 'F4', 'enviado', [false, false]], ['I003', 'F3', 'parcial', [true, false]], ['I021', 'F1', 'borrador', [false, false]]].forEach(([inv, fid, st, sg]) => {
     const f = FUNDS.find(x => x.id === fid);
     DOCS.push({ id: did(), type: 'promesa', title: `Promesa de suscripción de cuotas · ${f.short}`, investorId: inv, fundId: fid, date: addDays(TODAY, -Math.floor(1 + rnd() * 9)), status: st, signers: [{ name: 'Inversionista', signed: sg[0] }, { name: "Clevr AGF", signed: sg[1] }], sentAt: st === 'borrador' ? null : addDays(TODAY, -3) });
   });
   DOCS.push({ id: did(), type: 'traspaso', title: 'Contrato de traspaso de cuotas · Private Equity I', investorId: 'I006', toInvestorId: 'I007', fundId: 'F1', date: '2026-11-14', status: 'borrador', signers: [{ name: 'Cedente', signed: false }, { name: 'Cesionario', signed: false }, { name: "Clevr AGF", signed: false }] });
 
-   
+
   const USERS = [
     { name: "Sofía Andrade", email: "equipo.016@example.com", role: 'admin', twofa: true, last: 'Hoy, 09:14' },
     { name: "Tomás Rivera", email: "equipo.017@example.com", role: 'admin', twofa: true, last: 'Hoy, 08:52' },
@@ -684,7 +684,7 @@ input[type=range]{accent-color:var(--navy);width:100%}
     { name: "Valentina Navarro", email: "equipo.023@example.com", role: 'investor', investorIds: ['I015'], twofa: false, last: 'Invitación pendiente' },
   ];
 
-   
+
   const AUDIT = [
     ['2026-11-16 09:14', "Sofía Andrade", 'Inicio de sesión', 'Verificación en dos pasos OK · Santiago, CL'],
     ['2026-11-15 17:02', "Tomás Rivera", 'Registró pago', 'CC-VC-04 · Inversiones Los Coigües SpA'],
@@ -704,24 +704,24 @@ input[type=range]{accent-color:var(--navy);width:100%}
 
 </script>
   <script>
- 
+
 const D = window.DB;
 
- 
+
 const S = {
-  role: null,             
+  role: null,
   user: null,
-  investorIds: [],        
-  entity: null,           
+  investorIds: [],
+  entity: null,
   loginStep: 'cred',
   loginRole: 'admin',
-  ui: {},                 
-  statements: {},         
+  ui: {},
+  statements: {},
   chat: [],
 };
 const canWrite = () => S.role === 'admin';
 
- 
+
 const ICONS = {
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -770,7 +770,7 @@ const ICONS = {
 };
 const ic = (n, s = 18, sw = 1.8) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`;
 
- 
+
 const NF = {};
 const nf = (d) => NF[d] || (NF[d] = new Intl.NumberFormat('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d }));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -804,7 +804,7 @@ const avCls = id => ['', 'c2', 'c3', 'c4'][parseInt(id.replace(/\D/g, '')) % 4];
 const daysTo = d => Math.round((new Date(d + 'T12:00:00') - new Date(D.TODAY + 'T12:00:00')) / 86400000);
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
- 
+
 const fund = id => D.FUNDS.find(f => f.id === id);
 const inv = id => D.INVESTORS.find(i => i.id === id);
 const toUSD = (x, cur) => x * D.FX[cur];
@@ -812,7 +812,7 @@ const latest = fid => D.NAV_HISTORY[fid][D.NAV_HISTORY[fid].length - 1];
 const prevNav = fid => D.NAV_HISTORY[fid][D.NAV_HISTORY[fid].length - 2];
 const uvAt = (fid, date) => { const h = D.NAV_HISTORY[fid]; let v = h[0].uv; for (const p of h) { if (p.date <= date) v = p.uv; else break; } return v; };
 
- 
+
 let _pos = null;
 function invalidate() { _pos = null; }
 function positions() {
@@ -879,7 +879,7 @@ function fundUnitsAt(fid, date) {
 function navDates() { const s = new Set(); D.FUNDS.forEach(f => D.NAV_HISTORY[f.id].forEach(p => s.add(p.date))); return [...s].sort(); }
 function sortMovements() { D.MOVEMENTS.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0); }
 
- 
+
 function kycSummary(invId) {
   const k = D.KYC[invId] || [];
   const c = { vigente: 0, porvencer: 0, vencido: 0, faltante: 0 };
@@ -891,7 +891,7 @@ function kycSummary(invId) {
 const kycBadge = s => s === 'ok' ? '<span class="badge b-green">Completo</span>' : s === 'warn' ? '<span class="badge b-amber">Por vencer</span>' : '<span class="badge b-red">Pendiente</span>';
 const kycDocBadge = s => ({ vigente: '<span class="badge b-green">Vigente</span>', porvencer: '<span class="badge b-amber">Por vencer</span>', vencido: '<span class="badge b-red">Vencido</span>', faltante: '<span class="badge b-gray">Faltante</span>' }[s]);
 
- 
+
 const MV_LABEL = { aporte: 'Aporte', distribucion: 'Distribución', rescate: 'Rescate', transferencia: 'Transferencia' };
 const MV_BADGE = { aporte: 'b-blue', distribucion: 'b-green', rescate: 'b-amber', transferencia: 'b-violet' };
 const mvBadge = m => `<span class="badge ${MV_BADGE[m.type]}">${MV_LABEL[m.type]}${m.type === 'transferencia' ? (m.subtype === 'relacionada' ? ' · relacionadas' : ' · compraventa') : ''}</span>`;
@@ -908,7 +908,7 @@ function audit(action, detail) {
   D.AUDIT.unshift({ ts, user: S.user.name, action, detail });
 }
 
- 
+
 let modalCleanup = null;
 function openModal({ title, sub = '', body, foot = '', size = '', onMount }) {
   closeModal();
@@ -922,7 +922,7 @@ function openModal({ title, sub = '', body, foot = '', size = '', onMount }) {
 function closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); if (typeof modalCleanup === 'function') modalCleanup(); modalCleanup = null; }
 function setModal(sel, html) { const m = document.getElementById('modal'); if (m) m.querySelector(sel).innerHTML = html; }
 
- 
+
 const CHARTS = {}; let chartSeq = 0;
 function chartSlot(cfg) { const id = 'ch' + (++chartSeq); CHARTS[id] = cfg; return `<div class="chart" data-chart="${id}"></div>`; }
 function niceMax(v) { if (v <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))); const n = v / e; return ([1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => n <= s)) * e; }
@@ -1011,7 +1011,7 @@ function donut(items, { size = 150, thick = 20, center = '', sub = '' } = {}) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="flex:none"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#EEF0F6" stroke-width="${thick}"/>${arcs}<text x="50%" y="47%" text-anchor="middle" font-size="17" font-weight="700" fill="#0F1535">${center}</text><text x="50%" y="61%" text-anchor="middle" font-size="11" fill="#6B7193">${sub}</text></svg>`;
 }
 
- 
+
 const NAV_ADMIN = [
   ['General', [['dashboard', 'Panel general', 'home'], ['assistant', 'Asistente IA', 'sparkle']]],
   ['Inversionistas', [['investors', 'Inversionistas', 'users'], ['kyc', 'KYC', 'shield']]],
@@ -1104,7 +1104,7 @@ function notifications() {
   return out;
 }
 
- 
+
 const DEMO_USERS = {
   admin: { name: "Sofía Andrade", email: "equipo.016@example.com" },
   viewer: { name: "Javier Rivera", email: "equipo.018@example.com" },
@@ -1157,7 +1157,7 @@ function doLogin() {
   }, 650);
 }
 
- 
+
 const ACTIONS = {
   'close-modal': () => closeModal(),
   'login-role': d => { S.loginRole = d.role; render(); },
@@ -1204,7 +1204,7 @@ let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTime
 
 </script>
   <script>
- 
+
 const VIEWS = {}; const VIEWS_AFTER = {};
 const ui = (k, d) => (S.ui[k] === undefined ? (S.ui[k] = d) : S.ui[k]);
 
@@ -1228,7 +1228,7 @@ function consolidatedSeries(filterInv) {
   };
 }
 
- 
+
 VIEWS.dashboard = () => {
   const ps = positions(); const T = totalsUSD(ps);
   const pend = D.MOVEMENTS.filter(m => m.status === 'pendiente');
@@ -1287,7 +1287,7 @@ function fundTable() {
   ${D.FUNDS.map(f => { const t = fundTotals(f.id); const l = latest(f.id), p = prevNav(f.id); const dv = l.uv / p.uv - 1; return `<tr class="click" data-go="fund/${f.id}"><td><div class="cell-main"><div class="fund-mark" style="background:${f.color};width:34px;height:34px;font-size:11px">${f.code}</div><div><b>${f.name}</b><small>${f.strategy} · ${t.investors} inversionistas</small></div></div></td><td><span class="tag">${f.currency}</span></td><td class="r">${moneyC(t.committed, f.currency)}</td><td class="r">${moneyC(t.contributed, f.currency)}</td><td style="min-width:110px"><div class="split"><div class="prog thin" style="flex:1"><span style="width:${t.called * 100}%;background:${f.color}"></span></div><span class="small">${pct(t.called, 0)}</span></div></td><td class="r">${moneyC(t.distributed, f.currency)}</td><td class="r"><b>${moneyC(t.nav, f.currency)}</b></td><td class="r">${uvFmt(l.uv, f.currency)} <span class="delta ${dv >= 0 ? 'up' : 'down'} small">${dv >= 0 ? '▲' : '▼'}${pct(Math.abs(dv))}</span></td><td class="r"><b>${mult(t.tvpi)}</b></td></tr>`; }).join('')}</tbody></table>`;
 }
 
- 
+
 VIEWS.investors = () => {
   const f = ui('invFilter', 'todos'); const q = norm(ui('invQ', ''));
   let list = D.INVESTORS.map(i => ({ i, ps: posOf(i.id), k: kycSummary(i.id) }));
@@ -1404,7 +1404,7 @@ ACTIONS['create-investor'] = () => {
   invalidate(); audit('Creó inversionista', name); closeModal(); S.ui.invTab = 'kyc'; go('investor/' + id); toast('Inversionista creado con su checklist KYC');
 };
 
- 
+
 VIEWS.kyc = () => {
   const items = []; D.INVESTORS.forEach(i => D.KYC[i.id].forEach((d, n) => items.push({ i, d, n })));
   const c = { vigente: 0, porvencer: 0, vencido: 0, faltante: 0 }; items.forEach(x => c[x.d.status]++);
@@ -1433,7 +1433,7 @@ ACTIONS['kyc-upload'] = d => {
 };
 ACTIONS['kyc-save'] = d => { const doc = D.KYC[d.id][+d.n]; doc.status = 'vigente'; doc.uploaded = D.TODAY; doc.expires = document.getElementById('kyc-exp').value; inv(d.id).history.unshift({ date: D.TODAY, user: S.user.name, field: 'Documento KYC', from: null, to: `${doc.label} cargado` }); audit('Cargó documento KYC', `${inv(d.id).name} · ${doc.label}`); closeModal(); render(); toast(`${doc.label} cargado y vigente`); };
 
- 
+
 VIEWS.funds = () => `${pageHead('Fondos y NAV', 'NAV, valor cuota y posiciones por fondo y por inversionista.', `<button class="btn btn-primary" data-action="load-nav" ${wAttr()}>${ic('upload', 16)} Cargar valores cuota</button>`)}
   <div class="grid g2 mb">${D.FUNDS.map(f => { const t = fundTotals(f.id); const l = latest(f.id), p = prevNav(f.id); const dv = l.uv / p.uv - 1; return `<div class="card fund-card" data-go="fund/${f.id}">
     <div class="fc-top"><div class="fund-mark" style="background:${f.color}">${f.code}</div><div><h3 style="font-size:16px;font-weight:600">${f.name}</h3><div class="muted small">${f.strategy} · Vintage ${f.vintage} · ${f.currency}</div></div><span class="badge ${f.status.startsWith('Período') ? 'b-blue' : 'b-green'}" style="margin-left:auto">${f.status}</span></div>
@@ -1481,7 +1481,7 @@ ACTIONS['save-nav'] = () => {
   invalidate(); closeModal(); if (n) { audit('Cargó valor cuota', `Cierre 31-10-2026 · ${n} fondo(s) · conciliado`); toast(`Valor cuota publicado para ${n} fondo(s). NAV y posiciones recalculados.`); } render();
 };
 
- 
+
 VIEWS.movements = (arg) => {
   if (arg === 'pendientes') { S.ui.mvType = 'pendiente'; history.replaceState(null, '', '#/movements'); }
   const t = ui('mvType', 'todos'); const ff = ui('mvFund', 'all'); const lim = ui('mvLim', 50);
@@ -1562,7 +1562,7 @@ ACTIONS['new-movement'] = () => {
   });
 };
 
- 
+
 function callsTable(calls) {
   return `<div class="table-wrap"><table class="t"><thead><tr><th>Capital call</th><th>Fondo</th><th>Emisión</th><th>Vencimiento</th><th class="r">% compromiso</th><th class="r">Monto total</th><th>Recaudado</th><th>Estado</th></tr></thead><tbody>
   ${calls.map(c => { const f = fund(c.fundId); const tot = sum(c.lines, 'amount'), paid = sum(c.lines.filter(l => l.status === 'pagado'), 'amount'); return `<tr class="click" data-go="call/${c.id}"><td><b>${c.id}</b><div class="muted small">${esc(c.purpose)}</div></td><td>${fundTag(f)}</td><td>${fd(c.date)}</td><td>${fd(c.due)}</td><td class="r">${pct(c.pct, 0)}</td><td class="r">${money(tot, f.currency)}</td><td style="min-width:140px"><div class="split"><div class="prog thin green" style="flex:1"><span style="width:${paid / tot * 100}%"></span></div><span class="small">${pct(paid / tot, 0)}</span></div></td><td>${c.status === 'abierto' ? '<span class="badge b-blue">Abierto</span>' : '<span class="badge b-gray">Cerrado</span>'}</td></tr>`; }).join('')}</tbody></table></div>`;
@@ -1650,7 +1650,7 @@ ACTIONS['new-call'] = () => {
   });
 };
 
- 
+
 VIEWS.distributions = () => {
   const tot = sum(D.DISTRIBUTIONS, x => toUSD(x.total, fund(x.fundId).currency)); const y = D.DISTRIBUTIONS.filter(x => x.date >= '2026-01-01');
   return `${pageHead('Distribuciones', 'Distribuciones a inversionistas, calculadas según su participación en cada fondo.', `<button class="btn btn-primary" data-action="new-dist" ${wAttr()}>${ic('plus', 16)} Nueva distribución</button>`)}
@@ -1685,7 +1685,7 @@ ACTIONS['new-dist'] = () => {
   });
 };
 
- 
+
 VIEWS.documents = () => {
   const t = ui('docF', 'todos');
   const list = D.DOCS.filter(d => t === 'todos' ? true : t === 'firma' ? (d.status === 'enviado' || d.status === 'parcial') : d.status === t).slice().sort((a, b) => a.date < b.date ? 1 : -1);
@@ -1765,7 +1765,7 @@ ACTIONS['doc-wizard'] = () => {
   });
 };
 
- 
+
 const PERIODS = ['2026-09-30', '2026-06-30', '2026-03-31', '2025-12-31'];
 const prevQ = d => { const i = D.quarters.indexOf(d); return D.quarters[i - 1] || '2020-12-31'; };
 function stStatus(per, id) { S.statements[per] = S.statements[per] || {}; return S.statements[per][id] || (per === PERIODS[0] ? 'pendiente' : 'enviada'); }
@@ -1824,7 +1824,7 @@ function statementHTML(invId, end) {
   <div class="p-foot">Valores cuota al ${fd(end)} informados por la Administradora. Equivalencias en USD referenciales: USD 1 = $942,5 · UF 1 = $39.650. Este documento es informativo y no constituye una oferta. Clevr Inversiones Administradora General de Fondos S.A. · Av. Isidora Goyenechea 2800, Las Condes, Santiago.</div></div>`;
 }
 
- 
+
 VIEWS.reports = () => {
   const ft = D.FUNDS.map(f => ({ f, t: fundTotals(f.id) }));
   return `${pageHead('Reportes', 'Reportería para la administradora y sus fondos: capital comprometido, aportado y distribuido, NAV y movimientos.', `<button class="btn" data-action="report-pdf">${ic('printer', 16)} Reporte trimestral PDF</button><button class="btn btn-primary" data-action="report-xls">${ic('download', 16)} Exportar Excel</button>`)}
@@ -1855,7 +1855,7 @@ ACTIONS['report-pdf'] = () => {
   openModal({ title: 'Reporte trimestral', sub: 'Vista previa', size: 'xwide', body: `<div style="background:var(--bg);padding:18px;border-radius:12px"><div id="print-area">${html}</div></div>`, foot: `<button class="btn" data-action="close-modal">Cerrar</button><button class="btn btn-primary" onclick="window.print()">${ic('download', 16)} Descargar PDF</button>` });
 };
 
- 
+
 VIEWS.users = () => `${pageHead('Usuarios y perfiles', 'Usuario personal, verificación en dos pasos y permisos por perfil y por inversionista.', `<button class="btn btn-primary" data-action="invite-user">${ic('plus', 16)} Invitar usuario</button>`)}
   <div class="grid g3 mb">${[['key', 'Administrador', 'Control total: carga y aprobación de información, documentos, capital calls y gestión de usuarios.', D.USERS.filter(u => u.role === 'admin').length], ['eye', 'Visualizador', 'Consulta toda la información y descarga reportes, sin poder modificar nada. Ideal para gerencia, directorio o auditoría.', D.USERS.filter(u => u.role === 'viewer').length], ['user', 'Inversionista', 'Ve solo lo suyo: posiciones, movimientos, cartolas, capital calls y documentos firmados.', D.USERS.filter(u => u.role === 'investor').length]].map(([i, t, d, n]) => `<div class="card card-pad"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="li-ico ic-navy">${ic(i, 17)}</div><b style="font-size:15px">${t}</b><span class="badge b-gray plain" style="margin-left:auto">${n} usuarios</span></div><div class="muted small">${d}</div></div>`).join('')}</div>
   <div class="card"><div class="table-wrap"><table class="t"><thead><tr><th>Usuario</th><th>Perfil</th><th>Acceso a</th><th>2FA</th><th>Último acceso</th><th></th></tr></thead><tbody>
@@ -1876,7 +1876,7 @@ VIEWS.audit = () => {
 };
 ACTIONS['export-audit'] = () => downloadCSV("Auditoria_Clevr.csv", [['Fecha', 'Usuario', 'Acción', 'Detalle'], ...D.AUDIT.map(a => [a.ts, a.user, a.action, a.detail])]);
 
- 
+
 const SUGGEST = ['¿Cuánto ha aportado Inversiones Altamira en el Private Equity I?', '¿Quién falta por pagar el capital call de Venture Capital?', '¿Qué inversionistas tienen KYC vencido o por vencer?', 'Resume el NAV de todos los fondos al cierre', 'Redacta un correo recordando el capital call a los pendientes', '¿Cuál es la posición de Family Office Cordillera?'];
 VIEWS.assistant = () => `${pageHead('Asistente IA', 'Consulta los datos reales de la plataforma y redacta comunicaciones. Los números salen de cálculos determinísticos, no de la IA.', `<span class="badge b-green" style="padding:7px 12px">${ic('lock', 13)} IA privada · sus datos no se envían a terceros</span>`)}
   <div class="card chat"><div class="chat-msgs" id="chat-msgs">${S.chat.length ? S.chat.map(chatMsg).join('') : `<div style="margin:auto;text-align:center;max-width:620px"><div class="ai-ico" style="width:52px;height:52px;border-radius:16px;margin:0 auto 14px;background:linear-gradient(140deg,var(--navy),#3653D9);color:#fff;display:grid;place-items:center">${ic('sparkle', 26)}</div><h2 style="font-size:20px;font-weight:600">¿En qué te ayudo hoy?</h2><p class="muted">Pregunta por aportes, posiciones, capital calls, KYC o pide que redacte una comunicación.</p><div class="suggest" style="justify-content:center;margin-top:18px">${SUGGEST.map(s => `<button data-action="ask" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`}</div>
@@ -1939,7 +1939,7 @@ function movesSummary(invId, fid) {
   return `<table><thead><tr><th>Fecha</th><th>Referencia</th><th class="r">Aporte</th></tr></thead><tbody>${ms.map(m => `<tr><td>${fd(m.date)}</td><td>${m.ref}</td><td class="r">${money(m.amount, f.currency)}</td></tr>`).join('')}</tbody></table>`;
 }
 
- 
+
 VIEWS.home = () => {
   const id = S.entity; const i = inv(id); const ps = posOf(id); const T = totalsUSD(ps); const calls = myOpenCalls();
   const ser = consolidatedSeries([id]);
