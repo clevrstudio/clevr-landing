@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Clevr Lab & Health",
+    "descriptor": "Laboratorios y salud",
+    "intro": "Revisión de informes técnicos, datos de facturas y seguimiento de cobranza, con las referencias y reglas de cada equipo.",
+    "path": "/industrias/laboratorios/",
+    "link_label": "Ver aplicaciones para laboratorios"
+  },
+  {
+    "name": "Clevr Real Estate",
+    "descriptor": "Operación inmobiliaria y arriendos",
+    "intro": "Cruce de reportes de arriendos con contratos y facturación, preparación de cargas contables y revisión de pagos.",
+    "path": "/industrias/inmobiliarias-y-gestion-de-activos/#rentas-y-documentos",
+    "link_label": "Ver procesos inmobiliarios"
+  },
+  {
+    "name": "Clevr Investments",
+    "descriptor": "Información de fondos y conciliación",
+    "intro": "Organización de antecedentes de fondos, consultas sobre la cartera registrada y conciliación de movimientos bancarios.",
+    "path": "/industrias/inmobiliarias-y-gestion-de-activos/#fondos-e-informacion",
+    "link_label": "Ver aplicaciones para gestión de activos"
+  },
+  {
+    "name": "Clevr B2B",
+    "descriptor": "Distribución B2B y abastecimiento para retail",
+    "intro": "Portales de autoatención, consultas con IA y captura de órdenes desde correo y PDF para revisar el abastecimiento y la distribución antes del ingreso al ERP.",
+    "path": "/industrias/distribucion-b2b/",
+    "link_label": "Ver aplicaciones para distribución B2B"
+  }
+]

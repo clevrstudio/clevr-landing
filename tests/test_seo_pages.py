@@ -20,11 +20,20 @@ class Page(HTMLParser):
         self.in_title = False
         self.schemas = []
         self.in_schema = False
+        self.ids = set()
+        self.catalog_cards = []
+        self.in_card_heading = False
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get('id'): self.ids.add(attrs['id'])
         if tag == 'h1': self.h1s += 1
+        if tag == 'article' and {'vertical-card', 'catalog-item'} & set(attrs.get('class', '').split()):
+            self.catalog_cards.append({'name': '', 'url': ''})
+        if tag == 'h3' and self.catalog_cards: self.in_card_heading = True
+        if tag == 'a' and self.catalog_cards and not self.catalog_cards[-1]['url']:
+            self.catalog_cards[-1]['url'] = attrs.get('href', '')
         if tag == 'title': self.in_title = True
         if tag == 'meta': self.meta[attrs.get('name', attrs.get('property'))] = attrs.get('content', '')
         if tag == 'link' and attrs.get('rel') == 'canonical': self.canonical.append(attrs.get('href'))
@@ -36,10 +45,12 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == 'title': self.in_title = False
         if tag == 'script': self.in_schema = False
+        if tag == 'h3': self.in_card_heading = False
 
     def handle_data(self, data):
         if self.in_title: self.title += data
         if self.in_schema: self.schemas[-1] += data
+        if self.in_card_heading: self.catalog_cards[-1]['name'] += data
 
 class CrawlablePages(unittest.TestCase):
     def test_catalog_has_all_modules_and_distinct_industries(self):
@@ -90,7 +101,7 @@ class CrawlablePages(unittest.TestCase):
                 if path.parent.name == 'soluciones' or path.parent.name == 'industrias':
                     catalog = next(node for node in graph if node['@type'] == 'ItemList')
                     self.assertEqual(webpage['mainEntity']['@id'], catalog['@id'])
-                    expected = 15 if path.parent.name == 'soluciones' else 7
+                    expected = 15 if path.parent.name == 'soluciones' else 8
                     self.assertEqual(len(catalog['itemListElement']), expected)
                 elif 'soluciones' in path.parts:
                     self.assertEqual(len(entities), 1)
@@ -104,6 +115,30 @@ class CrawlablePages(unittest.TestCase):
                 items = breadcrumb['itemListElement']
                 self.assertEqual([item['position'] for item in items], list(range(1, len(items) + 1)))
                 self.assertEqual(items[-1]['item'], webpage['url'])
+
+    def test_industry_catalog_matches_visible_cards_and_anchor_targets(self):
+        page = Page((ROOT / 'industrias/index.html').read_text())
+        catalog = next(node for node in json.loads(page.schemas[0])['@graph'] if node['@type'] == 'ItemList')
+        entries = catalog['itemListElement']
+        self.assertEqual(len(page.catalog_cards), 8)
+        self.assertEqual([item['position'] for item in entries], list(range(1, 9)))
+        self.assertEqual([(item['name'], item['url']) for item in entries],
+                         [(card['name'], ORIGIN + card['url']) for card in page.catalog_cards])
+        for item in entries:
+            parsed = urlsplit(item['url'])
+            target = Page((ROOT / parsed.path.lstrip('/') / 'index.html').read_text())
+            if parsed.fragment:
+                self.assertIn(parsed.fragment, target.ids)
+        self.assertEqual(sum('inmobiliarias-y-gestion-de-activos' in item['url'] for item in entries), 2)
+
+    def test_vertical_copy_explains_use_cases(self):
+        directory = (ROOT / 'industrias/index.html').read_text()
+        real_estate = (ROOT / 'industrias/inmobiliarias-y-gestion-de-activos/index.html').read_text()
+        self.assertIn('abastecimiento para retail', directory)
+        self.assertIn('Clevr Real Estate: arriendos y operación inmobiliaria', real_estate)
+        self.assertIn('Clevr Investments: gestión de fondos y conciliación bancaria', real_estate)
+        self.assertNotIn('POS', directory)
+        self.assertNotIn('checkout', directory)
 
     def test_sitemap_matches_public_pages_and_root_canonicals(self):
         expected = {ORIGIN + '/', ORIGIN + '/talleres.html'}

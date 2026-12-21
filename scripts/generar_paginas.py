@@ -8,9 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://www.clevr.cl'
 MODULES = json.loads((ROOT / 'contenido/modulos.json').read_text())
 INDUSTRIES = json.loads((ROOT / 'contenido/industrias.json').read_text())
+VERTICALS = json.loads((ROOT / 'contenido/verticales.json').read_text())
 MAPPING = json.loads((ROOT / 'contenido/industria-modulos.json').read_text())
 MODULE_BY_SLUG = {item['slug']: item for item in MODULES}
 INDUSTRY_NAMES = {item['slug']: item['name'] for item in INDUSTRIES}
+other_industries = [item for item in INDUSTRIES if item['slug'] in
+                    ('manufactura', 'centros-de-evaluacion', 'gimnasios', 'educacion')]
 
 groups = [
     ('Finanzas y gestión de activos', [0, 1, 2, 3, 4, 5]),
@@ -57,11 +60,16 @@ def layout(path, title, description, h1, intro, body, section):
         schema['@graph'].append(entity)
     if path in ('/soluciones/', '/industrias/'):
         schema['@graph'][1]['@type'] = 'CollectionPage'
-        items = [MODULES[i] for _, indexes in groups for i in indexes] if path == '/soluciones/' else INDUSTRIES
+        if path == '/soluciones/':
+            catalog_items = [(item['name'], path + item['slug'] + '/')
+                             for _, indexes in groups for item in [MODULES[i] for i in indexes]]
+        else:
+            catalog_items = [(item['name'], item['path']) for item in VERTICALS]
+            catalog_items += [(item['name'], path + item['slug'] + '/') for item in other_industries]
         schema['@graph'][1]['mainEntity'] = {'@id': url + '#catalog'}
         schema['@graph'].append({'@type': 'ItemList', '@id': url + '#catalog',
-            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': item['name'],
-                                 'url': ORIGIN + path + item['slug'] + '/'} for i, item in enumerate(items)]})
+            'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': name,
+                                 'url': ORIGIN + item_path} for i, (name, item_path) in enumerate(catalog_items)]})
     elif path.startswith('/industrias/'):
         slug = path.strip('/').split('/')[-1]
         schema['@graph'][1]['about'] = {'@id': ORIGIN + '/#organization'}
@@ -119,13 +127,22 @@ for module in MODULES:
 for industry in INDUSTRIES:
     related = [MODULES[i] for i in MAPPING[industry['slug']]]
     body = f'<section class="overview"><h2>El proceso en tu industria</h2><p>{e(industry["problem"])}</p></section><section><h2>De la información al trabajo del equipo</h2><ol class="industry-flow">' + ''.join(f'<li><h3>{e(step["title"])}</h3><p>{e(step["text"])}</p></li>' for step in industry['process']) + '</ol></section>'
-    body += '<section><h2>Soluciones que conectan este proceso</h2>' + cards(related, '/soluciones/') + '</section>'
+    if industry['slug'] == 'inmobiliarias-y-gestion-de-activos':
+        body += '<section id="rentas-y-documentos"><h2>Clevr Real Estate: arriendos y operación inmobiliaria</h2><p>Arriendos, documentos y revisión de pagos: compara los reportes con sus respaldos y prepara información para contabilidad.</p>' + cards([MODULES[3], MODULES[2]], '/soluciones/') + '</section>'
+        body += '<section id="fondos-e-informacion"><h2>Clevr Investments: gestión de fondos y conciliación bancaria</h2><p>Información de fondos y conciliación bancaria: organiza los antecedentes de la cartera y contrasta movimientos con registros internos.</p>' + cards([MODULES[5], MODULES[4]], '/soluciones/') + '</section>'
+    else:
+        body += '<section><h2>Soluciones que conectan este proceso</h2>' + cards(related, '/soluciones/') + '</section>'
     body += '<section class="questions" id="preguntas"><h2>Preguntas de tu equipo</h2>' + ''.join(f'<details><summary>{e(q["question"])}</summary><p>{e(q["answer"])}</p></details>' for q in industry['faq']) + '</section>'
     write('/industrias/' + industry['slug'] + '/', layout('/industrias/' + industry['slug'] + '/', industry['title'], industry['description'], industry['h1'], industry['intro'], body, 'Industrias'))
 
 body = ''.join('<section class="catalog-section"><h2>' + e(name) + '</h2>' + cards([MODULES[i] for i in indexes], '/soluciones/') + '</section>' for name, indexes in groups)
 write('/soluciones/', layout('/soluciones/', 'Soluciones de IA y automatización para empresas | Clevr', 'Conoce 15 módulos desarrollados por Clevr: cobranza, conciliación, portales B2B, órdenes de compra, calidad e IA aplicada a tu operación.', 'Soluciones que parten de un proceso real', 'Hemos desarrollado módulos para automatizar procesos, conectar sistemas y trabajar con información. Explora qué hace cada solución y cómo se adapta a la operación de tu empresa.', body, 'Soluciones'))
-write('/industrias/', layout('/industrias/', 'Automatización e IA por industria | Clevr', 'Aplicaciones de IA y automatización para inmobiliarias, laboratorios, distribución, manufactura, evaluación, gimnasios y educación.', 'La misma tecnología. Una operación distinta.', 'Cada industria trabaja con sus propios datos, herramientas y decisiones. Conoce las aplicaciones que hemos desarrollado y encuentra un punto de partida para tu equipo.', '<section><h2>Explora tu industria</h2>' + cards(INDUSTRIES, '/industrias/') + '</section>', 'Industrias'))
+vertical_cards = '<div class="verticals-grid">' + ''.join(
+    f'<article class="vertical-card"><h3>{e(v["name"])}</h3><p class="vertical-descriptor">{e(v["descriptor"])}</p><p>{e(v["intro"])}</p>{link(v["path"], v["link_label"], "text-link")}</article>' for v in VERTICALS) + '</div>'
+body = '<section><h2>Cuatro áreas para empezar</h2>' + vertical_cards + '</section>'
+body += '<section id="otras-aplicaciones"><h2>Otras aplicaciones de Clevr</h2><p>También desarrollamos soluciones para manufactura, evaluación profesional, gimnasios y educación. Un módulo puede servir a más de una industria, según sus datos y procesos.</p>' + cards(other_industries, '/industrias/') + '</section>'
+body += '<section><h2>Soluciones para distintos equipos</h2><p>Explora los 15 módulos, incluyendo herramientas para finanzas, operaciones, ventas y marketing.</p>' + link('/soluciones/', 'Ver todas las soluciones', 'text-link') + '</section>'
+write('/industrias/', layout('/industrias/', 'Automatización e IA por industria | Clevr', 'IA y automatización para laboratorios, inmobiliarias, fondos de inversión y distribución B2B, además de manufactura, evaluación, gimnasios y educación.', 'IA y automatización para cada operación', 'Explora nuestras áreas de trabajo y las aplicaciones por industria. Partimos del proceso que necesita tu equipo, aunque una misma solución pueda utilizarse en distintos sectores.', body, 'Industrias'))
 
 urls = ['/', '/talleres.html', '/soluciones/', '/industrias/'] + ['/soluciones/' + m['slug'] + '/' for m in MODULES] + ['/industrias/' + i['slug'] + '/' for i in INDUSTRIES]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{ORIGIN}{url}</loc></url>\n' for url in urls) + '</urlset>\n')

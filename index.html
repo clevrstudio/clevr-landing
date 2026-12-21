@@ -356,11 +356,23 @@ section{padding:96px 40px}
 .experts-message{display:flex;align-items:center;gap:28px}
 .experts-photo{width:500px;height:375px;margin-left:auto;transform:none;border-radius:18px;overflow:hidden;flex-shrink:0;box-shadow:0 14px 34px rgba(0,0,0,.22)}
 .experts-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.partner-logos{box-sizing:border-box;width:min(340px,100%);margin:22px 0 0;padding:8px 12px;background:#fff;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.16);display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
-.partner-logos img{width:calc((100% - 24px)/3);height:42px;object-fit:contain}
-.partner-logos img[alt="ChileCompra Mercado Público"]{transform:scale(1.25)}
+.partner-logos{box-sizing:border-box;width:max-content;max-width:100%;margin:48px 0 0;padding:0;background:transparent;border-radius:0;box-shadow:none;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:30px;flex-wrap:wrap}
+.partner-logos img{width:auto;height:44px;max-width:130px;object-fit:contain;opacity:.86}
+.partner-logos img[alt="ETM Day"]{height:50px;max-width:120px}
+.partner-logos img[alt="OLAMI JBIZ"]{height:43px;max-width:138px}
+.partner-logos img[alt="ChileCompra Mercado Público"]{height:56px;max-width:144px;opacity:.9;background:#fff;border-radius:4px;padding:3px;box-sizing:border-box}
 @media(max-width:900px){.experts-photo{transform:none}}
-@media(max-width:600px){.experts-message{display:block}.experts-photo{box-sizing:border-box;width:100%;height:auto;aspect-ratio:4/3;margin:22px 0 0;transform:none;border-radius:14px}.partner-logos{width:min(340px,100%);margin:20px 0 0;padding:8px 10px;border-radius:10px;gap:10px}.partner-logos img{width:calc((100% - 20px)/3);height:38px}}
+@media(max-width:600px){.experts-message{display:block}.experts-photo{box-sizing:border-box;width:100%;height:auto;aspect-ratio:4/3;margin:22px 0 0;transform:none;border-radius:14px}.partner-logos{width:100%;margin:40px 0 0;gap:18px;justify-content:center}.partner-logos img[alt="ETM Day"]{height:39px;max-width:95px}.partner-logos img[alt="OLAMI JBIZ"]{height:34px;max-width:110px}.partner-logos img[alt="ChileCompra Mercado Público"]{height:46px;max-width:118px}}
+.solutions-teaser{padding:72px 40px;background:var(--ink);color:#fff}
+.solutions-teaser-inner{max-width:1100px;margin:0 auto}
+.solutions-teaser h2{max-width:780px;margin:0 0 18px;color:#fff;text-align:left;text-align-last:left}
+.solutions-teaser-copy{max-width:720px;color:rgba(255,255,255,.72);margin:0 0 28px;line-height:1.75}
+.solutions-teaser-links{display:flex;gap:12px;flex-wrap:wrap}
+.solutions-teaser-links a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:100px;text-decoration:none;font-weight:700;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.solutions-teaser-primary{background:#c2410c;color:#fff;border:1px solid #c2410c}
+.solutions-teaser-primary:hover{background:#9a3412;border-color:#9a3412;transform:translateY(-1px)}
+.solutions-teaser-secondary{color:#fff;border:1px solid rgba(255,255,255,.36)}
+.solutions-teaser-secondary:hover{color:#fff;border-color:var(--orange);background:rgba(249,115,22,.12)}
 h2{
   font-family:'Space Grotesk',sans-serif;
   font-size:clamp(34px,4.2vw,56px);font-weight:600;color:var(--ink);
@@ -848,6 +860,8 @@ footer p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.9}
   .monitor-base-3d{width:120px;height:10px}
   /* secciones */
   section{padding:56px 20px}
+  .solutions-teaser{padding:56px 20px}
+  .solutions-teaser-links a{flex:1 1 220px}
   .prop-features{gap:32px}
   .pv-feat{padding-left:16px}
   h2{font-size:clamp(28px,7vw,38px);letter-spacing:-1px;text-align:left;text-align-last:auto}
@@ -881,6 +895,7 @@ footer p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.9}
   .integration-column:last-of-type{margin-top:12px}
 }
 @media(max-width:400px){
+  .solutions-teaser-links a{flex-basis:100%}
   h1{font-size:clamp(28px,8vw,40px);letter-spacing:-.5px}
   .wf-conn{width:16px}
   .wf-node{padding:10px 4px}
@@ -975,7 +990,7 @@ footer p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.9}
 <div class="div"></div>
 
 <!-- EXPERTOS SECTION -->
-<section id="explorar-soluciones" style="background:#fff7ed;padding:64px 24px"><div style="max-width:1100px;margin:auto"><h2 style="text-align:left">Explora lo que hemos desarrollado</h2><p style="max-width:720px;color:#465366;margin:20px 0 28px">Cobranza, conciliación, portales B2B, órdenes de compra y calidad con IA. Conoce nuestros 15 módulos y sus aplicaciones en distintas industrias.</p><div style="display:flex;gap:20px;flex-wrap:wrap"><a href="/soluciones/" style="background:#c2410c;color:#fff;border-radius:100px;padding:14px 22px;text-decoration:none;font-weight:700">Ver soluciones</a><a href="/industrias/" style="color:#9a3412;border:1px solid #fed7aa;border-radius:100px;padding:14px 22px;text-decoration:none;font-weight:700">Encontrar mi industria</a></div></div></section>
+<section id="explorar-soluciones" class="solutions-teaser"><div class="solutions-teaser-inner"><h2>Explora lo que hemos desarrollado</h2><p class="solutions-teaser-copy">Cobranza, conciliación, portales B2B, órdenes de compra y calidad con IA. Conoce nuestros 15 módulos y sus aplicaciones en distintas industrias.</p><div class="solutions-teaser-links"><a class="solutions-teaser-primary" href="/soluciones/">Ver soluciones</a><a class="solutions-teaser-secondary" href="/industrias/">Ver áreas y aplicaciones</a></div></div></section>
 <section class="expertos-section" style="background:var(--ink)">
   <div class="container">
     <div class="r" style="max-width:1100px">
